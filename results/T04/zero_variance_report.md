@@ -21,6 +21,7 @@ Không có sai lệch so với báo cáo.
 | `Bwd Avg Bulk Rate` | `0.0` | `0.0` | `0.0` |
 
 - Kiểm tra lại sau khi loại (`data/processed/t04_no_zero_var/cicids2017/`): còn **0** cột phương sai 0 (77 cột, 2,827,876 dòng).
+- Xác minh nguồn gốc cột: cả 8 cột bị loại ở CIC-IDS2017 đều là cột gốc trong header CSV `TrafficLabelling` (`data/raw/cicids2017/*.pcap_ISCX.csv`, không phải cột dẫn xuất từ `T03`).
 
 ## Danh sách cột phương sai bằng 0 — LYCOS-IDS2017 (83 → 80 cột, 1,837,498 dòng)
 
