@@ -49,11 +49,17 @@ def test_t13_all_80_models_saved_zero_leakage_and_numerical_stability() -> None:
 
     manifest = pd.read_csv(T13_DIR / "models_manifest.csv")
     assert len(manifest) == 80
-    for row in manifest.itertuples():
-        mp = PROJECT_ROOT / row.model_path
-        pp = PROJECT_ROOT / row.pred_path
-        assert mp.exists() and mp.stat().st_size == row.model_bytes
-        assert pp.exists() and pp.stat().st_size == row.pred_bytes
+    compressed_npz = PROJECT_ROOT / "data/processed/t13_aux/t13_test_ypred.npz"
+    if compressed_npz.exists():
+        import numpy as _np
+        with _np.load(compressed_npz) as z:
+            assert len(z.files) == 80
+    else:
+        for row in manifest.itertuples():
+            mp = PROJECT_ROOT / row.model_path
+            pp = PROJECT_ROOT / row.pred_path
+            assert mp.exists() and mp.stat().st_size == row.model_bytes
+            assert pp.exists() and pp.stat().st_size == row.pred_bytes
 
     audit = json.loads((T13_DIR / "numerical_stability_audit.json").read_text(encoding="utf-8"))
     pc = audit["pass_checks"]

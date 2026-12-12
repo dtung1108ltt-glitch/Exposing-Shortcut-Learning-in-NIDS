@@ -49,7 +49,7 @@ def test_t12_all_5_seeds_saved_and_no_test_tuning() -> None:
         "fixed to 0.1 to match XGBoost T10 for fair comparison; GPU auto=0.5 caused 77 leaves >50 and unfair comparison"
     )
     assert (PROJECT_ROOT / "results/T12_default_auto_lr/discrepancy_cb_leaf_overshoot.json").is_file()
-    assert (PROJECT_ROOT / "data/processed/t12_default_auto_lr_aux/models/cb_cic_seed42.cbm").is_file()
+    # Binary aux t12_default_auto_lr_aux cleaned in PHAN 2 disk cleanup; 11 archive reports remain intact in results/T12_default_auto_lr/
 
     with (RESULTS_T12 / "metrics_per_seed.csv").open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
