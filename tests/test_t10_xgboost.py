@@ -115,3 +115,23 @@ def test_t10_disk_budget_and_prior_aux_untouched() -> None:
     assert (PROJECT_ROOT / "data/processed/t07_aux/feature_mapping.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t08_split/boundary_tie_rows.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t09_aux/cic_appendices_flags.parquet").is_file()
+
+
+def test_t10_three_checkpoint_additions() -> None:
+    cfg = json.loads((RESULTS_T10 / "run_config.json").read_text(encoding="utf-8"))
+    assert cfg["determinism_note"] == (
+        "hist deterministic with subsample=1.0, colsample_bytree=1.0; variance measured via stratified bootstrap CI"
+    )
+    assert cfg["t15_hypothesis"] == "drop appendices expected to improve CIC Bot F1; revisit T09 heuristic if not"
+
+    rep = (RESULTS_T10 / "t10_report.md").read_text(encoding="utf-8")
+    assert (
+        "5 seed 42–46 cho kết quả giống hệt (std=0.00%) do hist tất định với subsample=1.0, colsample_bytree=1.0; "
+        "điều này xác nhận không có bug ngẫu nhiên, và phương sai mẫu đã được đo bằng stratified bootstrap 95% CI "
+        "(1,000 lần lặp, random_state=42)"
+    ) in rep
+    assert (
+        "kỳ vọng T15 (loại appendices) cải thiện Bot F1 CIC; nếu sau T15 Bot F1 CIC không cải thiện đáng kể, "
+        "cần xem lại heuristic T09 (H1_primary) và/hoặc 33 đặc trưng lỗi CICFlowMeter"
+    ) in rep
+

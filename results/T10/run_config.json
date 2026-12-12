@@ -182,7 +182,9 @@
       "boundary_tie_sensitivity.csv": "67735a4f645eba41e3048b47744f641384a672f9fcf38011a7c909613e8e6a5c",
       "confusion_matrices.json": "58791f246ae1ed2a804da2e634010b3becb3f7cfac4771e63b9aa9472d17b579",
       "models_manifest.csv": "bbd125d5ce7f2be87f23617e3711d13aef86dc40d990168fbe9ac3df9c643b38",
-      "t10_report.md": "a813dc55c9e0f05d747518370d8afa01f2b5a036e3937b51a3a0637143d33d9c"
+      "t10_report.md": "0644c5cd42f4db0465896ac8c9873487b99c7a978db75648a9aa5254a632b2fa"
     }
-  }
+  },
+  "determinism_note": "hist deterministic with subsample=1.0, colsample_bytree=1.0; variance measured via stratified bootstrap CI",
+  "t15_hypothesis": "drop appendices expected to improve CIC Bot F1; revisit T09 heuristic if not"
 }

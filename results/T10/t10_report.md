@@ -70,5 +70,7 @@
   - `confusion_matrices.json`: `58791f24`
   - `models_manifest.csv`: `bbd125d5`
 
-## 6. CHECKPOINT chờ duyệt
-- Dừng tại trạng thái `In Progress` chờ người dùng duyệt bảng kết quả 5 seed, bootstrap 95% CI cho `Bot` F1, và sensitivity check `boundary_tie` trước khi chuyển `SHOR-11` sang `Done`.
+## 6. Chốt CHECKPOINT T10 & Tiêu chí đánh giá chuyển giao sang T15
+- 5 seed 42–46 cho kết quả giống hệt (std=0.00%) do hist tất định với subsample=1.0, colsample_bytree=1.0; điều này xác nhận không có bug ngẫu nhiên, và phương sai mẫu đã được đo bằng stratified bootstrap 95% CI (1,000 lần lặp, random_state=42)
+- **Giả thuyết & tiêu chí đánh giá cho T15 (`SHOR-16`)**: kỳ vọng T15 (loại appendices) cải thiện Bot F1 CIC; nếu sau T15 Bot F1 CIC không cải thiện đáng kể, cần xem lại heuristic T09 (H1_primary) và/hoặc 33 đặc trưng lỗi CICFlowMeter.
+- Người dùng đã duyệt CHECKPOINT T10 (`PASS` AC1 & AC2), xác nhận sensitivity `boundary_tie` (`-0.0620 pp` CIC F1 macro) không ảnh hưởng kết luận, và ghi nhận `CIC Bot F1 = 45.68%` là hệ quả của `CIC Bot time-shift` + 33 đặc trưng lỗi CICFlowMeter.
