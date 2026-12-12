@@ -1,0 +1,53 @@
+{
+  "heuristic_id": "H1_primary_csv_tcp_teardown_v1",
+  "scope": "CSV flow-level approximation without PCAP (per T02 CHECKPOINT decision C)",
+  "target_classes": [
+    "Benign",
+    "DoS/DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack",
+    "Bot"
+  ],
+  "heartbleed_excluded": true,
+  "split_source": "data/processed/t08_split/",
+  "boundary_tie_source": "data/processed/t08_split/boundary_tie_rows.parquet",
+  "primary_rule": {
+    "description": "Short non-PSH, non-RST TCP teardown/residual flows (<=4 total packets, <=64 total payload bytes covering 0-byte frames, 6B/packet Ethernet padding counted by CICFlowMeter, and short TLS close_notify) carrying FIN or ACK flags. On LYCOS-IDS2017 where flag_SYN is valid, additionally require flag_SYN == 0 so legitimate 4-packet SYN/SYN-ACK/ACK/FIN zero-payload handshakes are not misflagged.",
+    "common_conditions": {
+      "is_tcp": "Protocol == 6 (CIC) / ip_prot == 6 (LYCOS)",
+      "max_total_packets": 4,
+      "max_total_payload_bytes": 64,
+      "rst_flag_zero": true,
+      "psh_flag_zero": true,
+      "fin_or_ack_nonzero": true
+    },
+    "dataset_specific": {
+      "CIC-IDS2017": {
+        "require_syn_zero": false,
+        "reason": "T07 empirically proved CIC 'SYN Flag Count' == 'Fwd PSH Flags' on 100% of 2,519,941 rows (CICFlowMeter flag_misassignment bug); therefore SYN cannot be used to filter CIC flows."
+      },
+      "LYCOS-IDS2017": {
+        "require_syn_zero": true,
+        "reason": "LycoSTand computes true TCP SYN count in 'flag_SYN'; genuine post-FIN teardown appendices begin without a SYN handshake (flag_SYN == 0)."
+      }
+    }
+  },
+  "unknown_classification": {
+    "unknown_protocol_0": "Transport protocol == 0 (HOPOPT / unparsed in CSV); TCP status cannot be verified.",
+    "unknown_ambiguous_tcp": "TCP flow matching short non-PSH/non-RST FIN|ACK pattern (<=4 packets; plus flag_SYN == 0 on LYCOS) but carrying >64 payload bytes; without PCAP packet sequence/payload inspection, cannot definitively separate trailing split-flow appendix from a legitimate tiny TCP transfer."
+  },
+  "diagnostic_subflags": {
+    "is_reversed_port": "(Source Port < 1024) AND (Destination Port >= 1024)",
+    "H1_zero_data": "H1_primary AND (act_data_pkt_fwd == 0 / fwd_non_empty_pkt_cnt == 0)",
+    "H1_strict_zero_bytes": "H1_primary AND (total_bytes == 0)",
+    "H1_reversed_port": "H1_primary AND is_reversed_port",
+    "H1_lycos_no_syn_guard": "Exact CIC H1_primary rule applied to LYCOS without flag_SYN == 0 guard"
+  },
+  "limitations": [
+    "CSV-only approximation (no PCAP): cannot observe TCP sequence/ACK numbers, packet order, or raw payload bytes.",
+    "CICFlowMeter bug: 'SYN Flag Count' equals 'Fwd PSH Flags' (T07), so CIC cannot distinguish 4-packet zero-payload SYN/FIN handshakes from pure teardown appendices using SYN.",
+    "CICFlowMeter Ethernet padding: 0-payload TCP ACK/FIN frames may appear as 6B per packet (12B/18B/24B total), motivating the <=64B threshold and causing >64B short ACK/FIN flows to be marked unknown.",
+    "Reversed port (src_port < 1024 & dst_port >= 1024) captures server-initiated Benign appendices but misses client-initiated appendices in Brute Force, Bot, DoS/DDoS, and Web Attack."
+  ]
+}
