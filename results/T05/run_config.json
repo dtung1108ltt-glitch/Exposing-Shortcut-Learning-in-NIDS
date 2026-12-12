@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-12T09:22:22+07:00",
+  "ticket": "SHOR-6/T05",
+  "seed": [],
+  "git_commit": "a4fc4c8",
+  "git_branch": "shor-6-drop-ids",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "strategy": "aux_timestamp_table_plus_column_projection_no_matrix_duplication",
+    "cic_excluded_cols": [
+      "Flow ID",
+      "Source IP",
+      "Source Port",
+      "Destination IP",
+      "Destination Port",
+      "Timestamp"
+    ],
+    "lycos_excluded_cols": [
+      "flow_id",
+      "src_addr",
+      "src_port",
+      "dst_addr",
+      "dst_port",
+      "timestamp"
+    ],
+    "cic_timestamp_normalization": "12h_ADT_to_24h_UTC_(hours_1_to_5_plus_12h_then_plus_3h)",
+    "parquet_compression": "zstd"
+  },
+  "extra": {
+    "duration_sec": 3.93,
+    "disk_and_ram": {
+      "t05_aux_mb": 32.87,
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 2.416,
+      "total_data_gb": 5.838,
+      "within_10gb_budget": true,
+      "disk_free_gb": 24.257,
+      "above_20gb_floor": true,
+      "peak_ram_mb": 659.03
+    },
+    "cic_feature_count": 70,
+    "lycos_feature_count": 73,
+    "artifacts": {
+      "feature_schema": "results\\T05\\feature_schema.json",
+      "timestamp_audit": "results\\T05\\timestamp_audit.json",
+      "report_md": "results\\T05\\t05_report.md"
+    }
+  }
+}
