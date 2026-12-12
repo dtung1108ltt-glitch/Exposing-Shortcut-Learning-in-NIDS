@@ -110,7 +110,15 @@
     "test_used_for_tuning_or_early_stopping": false,
     "appendices_removed": false,
     "boundary_tie_file": "data/processed/t08_split/boundary_tie_rows.parquet",
-    "scope_note": "Full 8 baselines (LR, RF, MLP kept untouched + DT, k-NN, LDA, QDA, SVM added per user choice (ii)) ready for T14/T15."
+    "scope_note": "Full 8 baselines (LR, RF, MLP kept untouched + DT, k-NN, LDA, QDA, SVM added per user choice (ii)) ready for T14/T15.",
+    "a_priori_fixed_hyperparameters": {
+      "confirmed_no_test_or_val_selection": true,
+      "RF": "n_estimators=100, max_depth=20, max_features=sqrt",
+      "DT": "max_depth=20, criterion=gini",
+      "k-NN": "n_neighbors=5, algorithm=brute, metric=euclidean",
+      "QDA_reg_param_decision": "0.01 chosen strictly on X_train only due to LinAlgError at 0.0/1e-4 from duplicate CIC columns; zero test-set usage"
+    },
+    "svm_display_name": "SVM tuyến tính (SGD, hinge)"
   },
   "extra": {
     "duration_sec": 4960.64,
@@ -781,13 +789,18 @@
       "bot_bootstrap_ci.csv": "f1c015090a08e0d2edf4b40aedf4662e87a0f0aa5cf7f83d40302b4d65c44c11",
       "boundary_tie_sensitivity.csv": "8e5c04d87cfadf602f98bf68da0ebf1abfd9b1d20ee9d925b0f9f37268b3cfaf",
       "confusion_matrices.json": "b2339f780acb3fc56b6df945110266f66e14ec17be51022bdf83e7e4ee49ee11",
+      "discrepancy_t13_rq1_gap.json": "02dbae93ef0de5fbc5b363086abdf14ea16c308b81f11064fefe979b59546f24",
       "four_way_comparison.csv": "bc8a94d6aeda4499ba9d61b517f39fdcfe01759e297fcf9d87c43ef01a035a47",
       "metrics_per_seed.csv": "18595ae825e98c1dcb08cb547702d1d34c2b4b441ed25a5967ec45767acc1f1d",
       "metrics_summary_5seeds.csv": "876489f6974307a7ce111d872e49cd0465a400a5ce7e82f66178f0cf33ac1aef",
       "models_manifest.csv": "9753dd4015d03094bfb590ef4dbc5875207dacae56e394328e448d5b6f0b142d",
       "numerical_stability_audit.json": "b4a29dccde5eaeabac79917771236c94aaaab6c4051ac5a18f0b76e2332728cd",
-      "rosay_protocol_comparison.csv": "9bb4e5540a53a0cdd9b6016a05a4d217122a3fc9e086583708d0d4159a55e5c6",
-      "t13_report.md": "44a0ef24f1cb65849d7c4a11b8b15288152a397dac0e84e880f2b3d2d637dcee"
-    }
+      "rosay_protocol_comparison.csv": "efe0d4fe017ca83ba91ef47d60e55696dd4955c2b221a90dd15232dce358a17a",
+      "t13_report.md": "782e57bd4743b7f04bcc0bb1b45073e3a0901cc7462d4c46c6afc424c584cc31"
+    },
+    "ac2_status": "PARTIAL (user_approved_exception_Anubis_PoW)",
+    "lr_unconverged_runs": 0,
+    "lr_convergence_detail": "0/10 unconverged (CIC 5/5 at iter 64/500; LYCOS 5/5 at iter 35/500)",
+    "discrepancy_file": "results/T13/discrepancy_t13_rq1_gap.json"
   }
 }

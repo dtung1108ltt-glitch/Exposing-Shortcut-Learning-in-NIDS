@@ -8,7 +8,20 @@
   - **Chống rò rỉ**: `StandardScaler` chỉ fit trên `X_train` cho `LR`, `MLP`, `LDA`, `QDA`, `SVM`, `k-NN`; `RF` và `DT` dùng đặc trưng gốc; không dùng tập test chọn siêu tham số hay early stopping.
 
 ## Ghi chú CIC Bot F1 = 0% trên LR/MLP
-- Kết quả `CIC Bot F1 = 0.00%` (`[0.00%, 0.00%]`, `TP=0/392`) trên `LR` và `MLP` là hệ quả trực tiếp của **time-shift lớp Bot trên CIC (`46.55%` TCP appendices ở tập train so với `0.00%` ở tập test) kết hợp mất cân bằng cực đoan (`0.08%` Bot) và 33 đặc trưng lỗi CICFlowMeter**, **KHÔNG phải lỗi mô hình hay lỗi tràn số** (trọng số hữu hạn `0` NaN/Inf; trên chính LYCOS-IDS2017 cùng cấu hình, `LR` đạt `Bot F1 = 7.74% [2.63%, 13.75%]` và `MLP` đạt `Bot F1 = 98.99% [97.67%, 100.00%]`, `F1_macro` tăng `+22.43 pp`).
+- **Bot F1 = 0% trên CIC chưa phân biệt được hiệu ứng dịch phân phối theo thời gian và hiệu ứng đặc trưng lỗi; cần đối chứng 5-Fold (xem T14).** Không dùng kết quả này làm bằng chứng cho RQ2. Các trọng số đều hữu hạn (`0` NaN/Inf, không phải lỗi tràn số); trên LYCOS-IDS2017 cùng cấu hình, `LR` đạt `Bot F1 = 7.74% [2.63%, 13.75%]` và `MLP` đạt `Bot F1 = 98.99% [97.67%, 100.00%]`.
+
+## Sai lệch so với báo cáo (`DISCREPANCY-T13-RQ1-MACRO-F1-GAP`, chuyển T22)
+- So với báo cáo hiện tại, Macro-F1 6 lớp tự đo thấp hơn rất nhiều ở nhiều nhóm mô hình (làm thay đổi kết luận RQ1 của báo cáo, chuyển xử lý cho `T22`/`SHOR-23`):
+  - **Boosting trên CIC**: báo cáo `99.86–99.89%`, tự đo `88.81–89.81%` (`XGB 89.81%`, `CB 89.51%`, `LGB 88.81%`).
+  - **RF trên CIC**: báo cáo `99.90%`, tự đo `90.29% ± 0.04%`.
+  - **Baseline tuyến tính trên LYCOS**: `LDA` báo cáo `96.69%`, tự đo `59.98% ± 0.00%`; `SVM tuyến tính (SGD, hinge)` báo cáo `99.51%`, tự đo `57.24% ± 3.74%`.
+- **Giả thuyết nguyên nhân**: lớp `Bot` ở tập test rất ít (`392` CIC / `147` LYCOS) và lệch phân phối theo thời gian; khác giao thức chia tập 6 lớp theo thời gian so với Rosay và cộng sự (`results/T13/discrepancy_t13_rq1_gap.json`).
+
+## Xác nhận giao thức siêu tham số & Quyết định kỹ thuật (`QDA`, `LR`, `RF`, `DT`, `k-NN`)
+- **Siêu tham số cố định trước (`a priori`, KHÔNG chọn bằng validation hay tập test)**: `RF` (`n_estimators=100, max_depth=20, max_features=sqrt`), `DT` (`max_depth=20, criterion=gini`), `k-NN` (`n_neighbors=5, algorithm=brute, metric=euclidean`).
+- **DECISION `QDA` (`reg_param=0.01`)**: chọn **chỉ trên `X_train`** (không chạm `X_test`) vì `reg_param=0.0` và `reg_param=1e-4` gây `LinAlgError` (ma trận hiệp phương sai lớp 0 không đầy hạng trong `sklearn 1.10`) do các cột trùng tuyệt đối trên CIC (`Fwd Header Length.1 == Fwd Header Length`).
+- **Hội tụ `LR`**: **`0/10` lần chạy không hội tụ** (`5/5` seed CIC hội tụ tại vòng `64/500`; `5/5` seed LYCOS hội tụ tại vòng `35/500`, `0` `ConvergenceWarning`).
+- **Trạng thái AC2 (`PARTIAL` — đã duyệt ngoại lệ)**: PDF Rosay et al. (2022) bị chặn Anubis PoW; trong `rosay_protocol_comparison.csv`, cột `rosay_2022_reported` ghi rõ `[chưa xác minh]` và cột `public_substitute_source` nêu rõ nguồn công khai thay thế (`lycos-ids.univ-lemans.fr/result-lycos.html` & `README.md`).
 
 ## Bổ sung baseline
 - Theo quyết định duyệt CHECKPOINT phương án `(ii)` của người dùng, đã giữ nguyên toàn bộ 30 mô hình `LR`, `RF`, `MLP` đã chạy và bổ sung **5 baseline còn lại: `DT`, `k-NN`, `LDA`, `QDA`, `SVM`** (50 mô hình mới, tổng **80 mô hình** cho đủ 8 baseline) trên cùng split T08 và 5 seed `42–46` nhằm đáp ứng trọn vẹn mô tả Jira `SHOR-14` gốc và chuẩn bị dữ liệu đầu vào cho `T14` (`RQ1` cần `LDA`/`DT`) và `T15` (thí nghiệm loại appendices cần `LDA`, `SVM`, `QDA`, `MLP`).
@@ -20,20 +33,20 @@
   - `k-NN`: `n_neighbors=5`, `algorithm='brute'`, `metric='euclidean'`, `weights='uniform'`, `n_jobs=16`, `StandardScaler` (train-only; tất định giữa 5 seed, không nhân bản `X_train` ra đĩa).
   - `LDA`: `solver='svd'`, `StandardScaler` (train-only).
   - `QDA`: `reg_param=0.01`, `tol=1e-4`, `StandardScaler` (train-only; `reg_param=0.01` cần thiết trong `sklearn 1.10` vì cột trùng `Fwd Header Length.1` gây lỗi ma trận suy biến `LinAlgError` ở `reg_param=0.0`).
-  - `SVM`: `SGDClassifier(loss='hinge', penalty='l2', alpha=1e-4, max_iter=100, tol=1e-3, n_jobs=16)` (Linear SVM song song, `StandardScaler` train-only).
+  - `SVM tuyến tính (SGD, hinge)`: `SGDClassifier(loss='hinge', penalty='l2', alpha=1e-4, max_iter=100, tol=1e-3, n_jobs=16)` (Linear SVM song song, `StandardScaler` train-only).
 
 ## 1. Bảng xác nhận tiêu chí PASS & Ràng buộc số học cho 8 baseline (`numerical_stability_audit.json`)
 
 | Mô hình | Đủ số vòng / cây / hội tụ | Kiểm tra tràn số / hội tụ | `Bot` F1 95% CI khác `[0, 0]` (CIC / LYCOS) | `pytest` |
 | :--- | :--- | :--- | :--- | :--- |
-| **LR** | `True` (`n_iter=[35, 64]` / `500`) | `0` NaN/Inf (`max_abs_w=17.2082`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[2.63%, 13.75%]`) | **PASS (73/73)** |
+| **LR** | `True` (`0/10` không hội tụ: CIC `64/500`, LYCOS `35/500`) | `0` NaN/Inf (`max_abs_w=17.2082`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[2.63%, 13.75%]`) | **PASS (73/73)** |
 | **RF** | `True` (`10/10` đủ `100/100` cây) | `0` lá `|value|>50` (`[0.0000, 1.0000]`, `0` NaN/Inf) | `True` (CIC `[47.69%, 51.15%]`; LYCOS `[98.99%, 100.00%]`) | **PASS (73/73)** |
 | **MLP** | `True` (`n_iter=[20]` / `20`) | `0` NaN/Inf (`max_abs_w=3.9842`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[97.67%, 100.00%]`) | **PASS (73/73)** |
 | **DT** | `True` (`10/10` cây, `depth=[20]` <= `20`) | `0` lá `|value|>50` (`[0.0000, 1.0000]`, `0` NaN/Inf) | `True` (CIC `[47.14%, 50.22%]`; LYCOS `[98.99%, 100.00%]`) | **PASS (73/73)** |
 | **k-NN** | `True` (exact `k=5`, `algorithm='brute'`) | Không có weight; `0` NaN/Inf scaler & xác suất | `True` (CIC `[45.11%, 48.34%]`; LYCOS `[96.39%, 99.32%]`) | **PASS (73/73)** |
 | **LDA** | `True` (`solver='svd'` giải tích) | `0` NaN/Inf (`max_abs_w=3878.7151`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[0.90%, 3.59%]`) | **PASS (73/73)** |
 | **QDA** | `True` (`reg_param=0.01` giải tích) | `0` NaN/Inf tham số & xác suất (`max_abs_w=754.7968`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[15.90%, 17.36%]`) | **PASS (73/73)** |
-| **SVM** | `True` (`n_iter=[18, 19, 20, 22, 24, 27, 28, 29]` / `100`) | `0` ConvergenceWarning (`0`), `0` NaN/Inf (`max_abs_w=303.6689`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[1.35%, 10.32%]`) | **PASS (73/73)** |
+| **SVM tuyến tính (SGD, hinge)** | `True` (`n_iter=[18, 19, 20, 22, 24, 27, 28, 29]` / `100`) | `0` ConvergenceWarning (`0`), `0` NaN/Inf (`max_abs_w=303.6689`) | `False` (CIC `[0.00%, 0.00%]`; LYCOS `[1.35%, 10.32%]`) | **PASS (73/73)** |
 
 ## 2. Bảng kết quả 5 seed cho 8 baseline (`mean ± std`, đơn vị %)
 
@@ -53,8 +66,10 @@
 | **LDA** | **LYCOS-IDS2017** | **59.98% ± 0.00%** | 96.23% ± 0.00% | 97.17% ± 0.00% | 91.35% ± 0.00% | 4.78% ± 0.00% | 97.47% ± 0.00% | 99.69% ± 0.00% | 93.57% ± 0.00% | 55.60% ± 0.00% | 11.33% ± 0.00% | **2.23% ± 0.00%** |
 | **QDA** | **CIC-IDS2017** | **47.19% ± 0.00%** | 77.33% ± 0.00% | 82.08% ± 0.00% | 62.80% ± 0.00% | 28.87% ± 0.00% | 83.12% ± 0.00% | 74.43% ± 0.00% | 95.47% ± 0.00% | 13.31% ± 0.00% | 16.82% ± 0.00% | **0.00% ± 0.00%** |
 | **QDA** | **LYCOS-IDS2017** | **69.10% ± 0.00%** | 95.80% ± 0.00% | 96.44% ± 0.00% | 90.46% ± 0.00% | 5.46% ± 0.00% | 97.18% ± 0.00% | 92.26% ± 0.00% | 98.63% ± 0.00% | 92.73% ± 0.00% | 17.20% ± 0.00% | **16.61% ± 0.00%** |
-| **SVM** | **CIC-IDS2017** | **44.05% ± 0.05%** | 91.95% ± 0.05% | 91.12% ± 0.05% | 76.87% ± 0.14% | 1.95% ± 0.06% | 95.05% ± 0.03% | 72.95% ± 0.14% | 96.27% ± 0.18% | 0.05% ± 0.05% | 0.00% ± 0.00% | **0.00% ± 0.00%** |
-| **SVM** | **LYCOS-IDS2017** | **57.24% ± 3.74%** | 99.17% ± 0.09% | 99.03% ± 0.13% | 97.89% ± 0.23% | 0.37% ± 0.01% | 99.47% ± 0.06% | 99.63% ± 0.02% | 98.45% ± 0.04% | 39.85% ± 22.23% | 0.00% ± 0.00% | **6.07% ± 0.70%** |
+| **SVM tuyến tính (SGD, hinge)** | **CIC-IDS2017** | **44.05% ± 0.05%** | 91.95% ± 0.05% | 91.12% ± 0.05% | 76.87% ± 0.14% | 1.95% ± 0.06% | 95.05% ± 0.03% | 72.95% ± 0.14% | 96.27% ± 0.18% | 0.05% ± 0.05% | 0.00% ± 0.00% | **0.00% ± 0.00%** |
+| **SVM tuyến tính (SGD, hinge)** | **LYCOS-IDS2017** | **57.24% ± 3.74%** | 99.17% ± 0.09% | 99.03% ± 0.13% | 97.89% ± 0.23% | 0.37% ± 0.01% | 99.47% ± 0.06% | 99.63% ± 0.02% | 98.45% ± 0.04% | 39.85% ± 22.23% | 0.00% ± 0.00% | **6.07% ± 0.70%** |
+
+> *Ghi chú mô hình tất định*: `± 0.00` ở các mô hình tất định (`k-NN`, `LR`, `LDA`, `QDA`, và `XGBoost hist`) không phản ánh độ bất định thống kê; cần dùng khoảng tin cậy bootstrap (95% CI) thay thế khi so sánh.
 
 ## 3. Bảng Bootstrap 95% CI cho `Bot` F1 của 8 baseline (Stratified `n=1,000`, `random_state=42`, seed 42)
 
@@ -74,8 +89,8 @@
 | **LDA** | **LYCOS-IDS2017** | 147 | **2.23%** | 0.90% | 3.59% | 2.68 pp | `TP=10, FN=137, FP=739` | `[59.68%, 60.29%]` |
 | **QDA** | **CIC-IDS2017** | 392 | **0.00%** | 0.00% | 0.00% | 0.00 pp | `TP=0, FN=392, FP=20159` | `[47.08%, 47.30%]` |
 | **QDA** | **LYCOS-IDS2017** | 147 | **16.61%** | 15.90% | 17.36% | 1.46 pp | `TP=147, FN=0, FP=1476` | `[68.90%, 69.31%]` |
-| **SVM** | **CIC-IDS2017** | 392 | **0.00%** | 0.00% | 0.00% | 0.00 pp | `TP=0, FN=392, FP=0` | `[44.00%, 44.12%]` |
-| **SVM** | **LYCOS-IDS2017** | 147 | **5.30%** | 1.35% | 10.32% | 8.97 pp | `TP=4, FN=143, FP=0` | `[56.89%, 58.66%]` |
+| **SVM tuyến tính (SGD, hinge)** | **CIC-IDS2017** | 392 | **0.00%** | 0.00% | 0.00% | 0.00 pp | `TP=0, FN=392, FP=0` | `[44.00%, 44.12%]` |
+| **SVM tuyến tính (SGD, hinge)** | **LYCOS-IDS2017** | 147 | **5.30%** | 1.35% | 10.32% | 8.97 pp | `TP=4, FN=143, FP=0` | `[56.89%, 58.66%]` |
 
 ## 4. Bảng Sensitivity check `boundary_tie` cho 8 baseline (`boundary_tie_rows.parquet=61d3a2ad`)
 
@@ -151,20 +166,20 @@
 | **QDA** | CIC (`503,991->487,083`) | `f1_Web_Attack` | 16.8224% | 16.1318% | -0.6906 pp |
 | **QDA** | CIC (`503,991->487,083`) | `f1_Bot` | 0.0000% | 0.0000% | +0.0000 pp |
 | **QDA** | LYCOS (`367,500->367,500`; `0` biên) | Tất cả 9 chỉ số | Bất biến | Bất biến | `0.0000 pp` |
-| **SVM** | CIC (`503,991->487,083`) | `f1_macro` | 44.0549% | 43.6903% | -0.3646 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_micro` | 91.9503% | 92.0261% | +0.0757 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_weighted` | 91.1228% | 91.1951% | +0.0724 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_Benign` | 95.0548% | 95.2488% | +0.1940 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_DoS_DDoS` | 72.9509% | 72.2658% | -0.6851 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_PortScan` | 96.2717% | 94.5748% | -1.6969 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_Brute_Force` | 0.0519% | 0.0523% | +0.0004 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_Web_Attack` | 0.0000% | 0.0000% | +0.0000 pp |
-| **SVM** | CIC (`503,991->487,083`) | `f1_Bot` | 0.0000% | 0.0000% | +0.0000 pp |
-| **SVM** | LYCOS (`367,500->367,500`; `0` biên) | Tất cả 9 chỉ số | Bất biến | Bất biến | `0.0000 pp` |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_macro` | 44.0549% | 43.6903% | -0.3646 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_micro` | 91.9503% | 92.0261% | +0.0757 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_weighted` | 91.1228% | 91.1951% | +0.0724 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_Benign` | 95.0548% | 95.2488% | +0.1940 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_DoS_DDoS` | 72.9509% | 72.2658% | -0.6851 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_PortScan` | 96.2717% | 94.5748% | -1.6969 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_Brute_Force` | 0.0519% | 0.0523% | +0.0004 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_Web_Attack` | 0.0000% | 0.0000% | +0.0000 pp |
+| **SVM tuyến tính (SGD, hinge)** | CIC (`503,991->487,083`) | `f1_Bot` | 0.0000% | 0.0000% | +0.0000 pp |
+| **SVM tuyến tính (SGD, hinge)** | LYCOS (`367,500->367,500`; `0` biên) | Tất cả 9 chỉ số | Bất biến | Bất biến | `0.0000 pp` |
 
 ## 5. Bảng so sánh đầy đủ 11 mô hình (3 Boosting + 8 Baseline) — CIC-IDS2017
 
-| Chỉ số | XGB (`T10`) | LGB (`T11`) | CB (`T12`) | LR | RF | MLP | DT | k-NN | LDA | QDA | SVM | Tốt hơn |
+| Chỉ số | XGB (`T10`) | LGB (`T11`) | CB (`T12`) | LR | RF | MLP | DT | k-NN | LDA | QDA | SVM tuyến tính (SGD, hinge) | Tốt hơn |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | `f1_macro` | 89.81% ± 0.00% | 88.81% ± 1.10% | 89.51% ± 0.23% | 46.19% ± 0.00% | 90.29% ± 0.04% | 60.96% ± 0.27% | 90.10% ± 0.19% | 89.46% ± 0.00% | 45.54% ± 0.00% | 47.19% ± 0.00% | 44.05% ± 0.05% | **RF** |
 | `f1_micro` | 99.75% ± 0.00% | 99.69% ± 0.06% | 99.65% ± 0.10% | 94.09% ± 0.00% | 99.76% ± 0.00% | 98.68% ± 0.31% | 99.50% ± 0.34% | 99.70% ± 0.00% | 83.98% ± 0.00% | 77.33% ± 0.00% | 91.95% ± 0.05% | **RF** |
@@ -179,9 +194,11 @@
 | `f1_Bot` | 45.68% ± 0.00% | 39.18% ± 6.41% | 47.06% ± 1.28% | 0.00% ± 0.00% | 49.21% ± 0.26% | 0.00% ± 0.00% | 48.70% ± 0.10% | 46.64% ± 0.00% | 0.00% ± 0.00% | 0.00% ± 0.00% | 0.00% ± 0.00% | **RF** |
 | `Bot F1 (95% CI)` | 45.68% `[44.10%, 47.26%]` | 46.58% `[44.93%, 48.10%]` | 47.34% `[45.66%, 48.97%]` | 0.00% `[0.00%, 0.00%]` | 49.43% `[47.69%, 51.15%]` | 0.00% `[0.00%, 0.00%]` | 48.58% `[47.14%, 50.22%]` | 46.64% `[45.11%, 48.34%]` | 0.00% `[0.00%, 0.00%]` | 0.00% `[0.00%, 0.00%]` | 0.00% `[0.00%, 0.00%]` | **RF** |
 
+> *Ghi chú mô hình tất định*: `± 0.00` ở các mô hình tất định (`k-NN`, `LR`, `LDA`, `QDA`, và `XGBoost hist`) không phản ánh độ bất định thống kê; cần dùng khoảng tin cậy bootstrap (95% CI) thay thế khi so sánh.
+
 ## 6. Bảng so sánh đầy đủ 11 mô hình (3 Boosting + 8 Baseline) — LYCOS-IDS2017
 
-| Chỉ số | XGB (`T10`) | LGB (`T11`) | CB (`T12`) | LR | RF | MLP | DT | k-NN | LDA | QDA | SVM | Tốt hơn |
+| Chỉ số | XGB (`T10`) | LGB (`T11`) | CB (`T12`) | LR | RF | MLP | DT | k-NN | LDA | QDA | SVM tuyến tính (SGD, hinge) | Tốt hơn |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | `f1_macro` | 98.83% ± 0.00% | 99.19% ± 0.03% | 99.11% ± 0.09% | 67.37% ± 0.00% | 99.36% ± 0.02% | 83.39% ± 0.39% | 98.90% ± 0.13% | 98.83% ± 0.00% | 59.98% ± 0.00% | 69.10% ± 0.00% | 57.24% ± 3.74% | **RF** |
 | `f1_micro` | 99.95% ± 0.00% | 99.95% ± 0.00% | 99.95% ± 0.00% | 99.52% ± 0.00% | 99.96% ± 0.00% | 99.82% ± 0.01% | 99.94% ± 0.00% | 99.92% ± 0.00% | 96.23% ± 0.00% | 95.80% ± 0.00% | 99.17% ± 0.09% | **RF** |
@@ -195,6 +212,8 @@
 | `f1_Web_Attack` | 96.98% ± 0.00% | 96.64% ± 0.14% | 96.35% ± 0.64% | 4.31% ± 0.00% | 97.56% ± 0.11% | 4.80% ± 0.00% | 95.84% ± 0.41% | 96.80% ± 0.00% | 11.33% ± 0.00% | 17.20% ± 0.00% | 0.00% ± 0.00% | **RF** |
 | `f1_Bot` | 97.67% ± 0.00% | 99.66% ± 0.00% | 99.66% ± 0.00% | 7.74% ± 0.00% | 99.66% ± 0.00% | 97.33% ± 2.38% | 99.26% ± 0.55% | 98.00% ± 0.00% | 2.23% ± 0.00% | 16.61% ± 0.00% | 6.07% ± 0.70% | **LightGBM/CatBoost/RF** |
 | `Bot F1 (95% CI)` | 97.67% `[95.77%, 99.32%]` | 99.66% `[98.99%, 100.00%]` | 99.66% `[98.99%, 100.00%]` | 7.74% `[2.63%, 13.75%]` | 99.66% `[98.99%, 100.00%]` | 98.99% `[97.67%, 100.00%]` | 99.66% `[98.99%, 100.00%]` | 98.00% `[96.39%, 99.32%]` | 2.23% `[0.90%, 3.59%]` | 16.61% `[15.90%, 17.36%]` | 5.30% `[1.35%, 10.32%]` | **LightGBM/CatBoost/RF/DT** |
+
+> *Ghi chú mô hình tất định*: `± 0.00` ở các mô hình tất định (`k-NN`, `LR`, `LDA`, `QDA`, và `XGBoost hist`) không phản ánh độ bất định thống kê; cần dùng khoảng tin cậy bootstrap (95% CI) thay thế khi so sánh.
 
 ## 7. Bảng tài nguyên thực thi cập nhật (4 chiều: 3 Boosting + 8 Baseline)
 
@@ -224,6 +243,8 @@
 | **LDA** | LYCOS-IDS2017 | 59.98% ± 0.00% | 96.23% ± 0.00% | 4.7755% ± 0.0000% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
 | **QDA** | CIC-IDS2017 | 47.19% ± 0.00% | 77.33% ± 0.00% | 28.8685% ± 0.0000% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
 | **QDA** | LYCOS-IDS2017 | 69.10% ± 0.00% | 95.80% ± 0.00% | 5.4572% ± 0.0000% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
-| **SVM** | CIC-IDS2017 | 44.05% ± 0.05% | 91.95% ± 0.05% | 1.9454% ± 0.0608% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
-| **SVM** | LYCOS-IDS2017 | 57.24% ± 3.74% | 99.17% ± 0.09% | 0.3729% ± 0.0075% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
+| **SVM tuyến tính (SGD, hinge)** | CIC-IDS2017 | 44.05% ± 0.05% | 91.95% ± 0.05% | 1.9454% ± 0.0608% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
+| **SVM tuyến tính (SGD, hinge)** | LYCOS-IDS2017 | 57.24% ± 3.74% | 99.17% ± 0.09% | 0.3729% ± 0.0075% | `[chưa xác minh]` | Khác split (6 lớp theo thời gian vs nhị phân/cân bằng); PDF Rosay 2022 bị chặn Anubis PoW |
 
+
+> *Ghi chú mô hình tất định*: `± 0.00` ở các mô hình tất định (`k-NN`, `LR`, `LDA`, `QDA`, và `XGBoost hist`) không phản ánh độ bất định thống kê; cần dùng khoảng tin cậy bootstrap (95% CI) thay thế khi so sánh.
