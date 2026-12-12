@@ -1,0 +1,75 @@
+{
+  "duplicate_pairs": {
+    "Average Packet Size": {
+      "canonical": "Packet Length Mean",
+      "max_abs_diff": 1228.0,
+      "neq_rows": 2191178,
+      "total_rows": 2519941,
+      "mean_abs_diff": 21.087574234806223,
+      "pct_neq": 86.9535
+    },
+    "Avg Fwd Segment Size": {
+      "canonical": "Fwd Packet Length Mean",
+      "max_abs_diff": 1.8189894035458565e-12,
+      "neq_rows": 54142,
+      "total_rows": 2519941,
+      "mean_abs_diff": 4.390598038247788e-16,
+      "pct_neq": 2.1485
+    },
+    "Avg Bwd Segment Size": {
+      "canonical": "Bwd Packet Length Mean",
+      "max_abs_diff": 1.0000003385357559e-06,
+      "neq_rows": 37766,
+      "total_rows": 2519941,
+      "mean_abs_diff": 9.923245542134164e-12,
+      "pct_neq": 1.4987
+    },
+    "Fwd Header Length.1": {
+      "canonical": "Fwd Header Length",
+      "max_abs_diff": 0.0,
+      "neq_rows": 0,
+      "total_rows": 2519941,
+      "mean_abs_diff": 0.0,
+      "pct_neq": 0.0
+    }
+  },
+  "flag_identities": {
+    "SYN Flag Count==Fwd PSH Flags": {
+      "max_abs_diff": 0.0,
+      "neq_rows": 0,
+      "total_rows": 2519941
+    },
+    "CWE Flag Count==Fwd URG Flags": {
+      "max_abs_diff": 0.0,
+      "neq_rows": 0,
+      "total_rows": 2519941
+    }
+  },
+  "subflow_equals_total": {
+    "Subflow Fwd Packets": {
+      "ref": "Total Fwd Packets",
+      "eq_rows": 2519941,
+      "total_rows": 2519941
+    },
+    "Subflow Fwd Bytes": {
+      "ref": "Total Length of Fwd Packets",
+      "eq_rows": 2519941,
+      "total_rows": 2519941
+    },
+    "Subflow Bwd Packets": {
+      "ref": "Total Backward Packets",
+      "eq_rows": 2519941,
+      "total_rows": 2519941
+    },
+    "Subflow Bwd Bytes": {
+      "ref": "Total Length of Bwd Packets",
+      "eq_rows": 2519803,
+      "total_rows": 2519941
+    }
+  },
+  "down_up_ratio_non_int": {
+    "cic": 0,
+    "lycos": 651867
+  },
+  "pkt_len_mean_offby1_closer_rows": 1186589
+}

@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "reported_name": "sbytes",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_pkt_len_tot",
+      "actual_exists_in_lycos": true,
+      "note": "UNSW-NB15 naming, not present in LYCOS-IDS2017"
+    },
+    {
+      "reported_name": "sintpkt",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_iat_mean",
+      "actual_exists_in_lycos": true,
+      "note": "UNSW-NB15 naming, not present in LYCOS-IDS2017"
+    },
+    {
+      "reported_name": "smeansz",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_pkt_len_mean",
+      "actual_exists_in_lycos": true,
+      "note": "UNSW-NB15 naming, not present in LYCOS-IDS2017"
+    },
+    {
+      "reported_name": "fwd_header_len",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_pkt_hdr_len_tot",
+      "actual_exists_in_lycos": true,
+      "note": "Shortened name, actual LycoSTand column is fwd_pkt_hdr_len_tot"
+    },
+    {
+      "reported_name": "flow_iat_mean",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "iat_mean",
+      "actual_exists_in_lycos": true,
+      "note": "Prefixed name, actual LycoSTand column is iat_mean"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-12-12T09:39:13+07:00",
+  "ticket": "SHOR-8/T07",
+  "seed": [],
+  "git_commit": "e56e4b4",
+  "git_branch": "shor-8-feature-map",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "strategy": "aux_mapping_and_flags_in_t07_aux_no_matrix_copy",
+    "label_scope": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "heartbleed_guard": "assert_zero_in_kept_rows",
+    "parquet_compression": "zstd"
+  },
+  "extra": {
+    "duration_sec": 5.14,
+    "scope_check": {
+      "CIC-IDS2017": {
+        "kept_rows": 2519941,
+        "kept_classes": [
+          "Benign",
+          "Bot",
+          "Brute Force",
+          "DoS/DDoS",
+          "PortScan",
+          "Web Attack"
+        ],
+        "heartbleed_in_kept": 0
+      },
+      "LYCOS-IDS2017": {
+        "kept_rows": 1837487,
+        "kept_classes": [
+          "Benign",
+          "Bot",
+          "Brute Force",
+          "DoS/DDoS",
+          "PortScan",
+          "Web Attack"
+        ],
+        "heartbleed_in_kept": 0
+      }
+    },
+    "disk_and_ram": {
+      "t07_aux_mb": 0.017,
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 2.442,
+      "total_data_gb": 5.864,
+      "within_10gb_budget": true,
+      "disk_free_gb": 24.23,
+      "above_20gb_floor": true,
+      "peak_ram_mb": 2240.72
+    },
+    "mapping_summary": {
+      "cic_active_features": 70,
+      "lycos_active_features": 73,
+      "mapped_1to1_pairs": 64,
+      "cic_duplicates": 4,
+      "unmapped_cic_lycos_zero_var": 2,
+      "unmapped_lycos_cic_zero_var": 7,
+      "unmapped_lycos_only": 2,
+      "buggy_active_cic": 26,
+      "buggy_total_empirically_verified": 33
+    },
+    "t07_aux_checksums": {
+      "feature_mapping.parquet": "7c260cb13f7a86a317f6005430cc91dd918feef18cd581dadee368f50ce1bc60",
+      "error_flags.parquet": "2aeda5a91faaff21ca3b4955e9d1d4462b82e399e81eda87fa18cba971d09293"
+    },
+    "artifacts": {
+      "mapping_csv": "results\\T07\\mapping.csv",
+      "report_md": "results\\T07\\t07_report.md"
+    }
+  }
+}

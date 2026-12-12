@@ -1,0 +1,26 @@
+{
+  "has_discrepancy": true,
+  "discrepancies": [
+    {
+      "id": "DISCREPANCY-T07-LYCOS-NAMES",
+      "ref_note": "F2",
+      "reported": "5 tên cột LYCOS trong báo cáo: sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean",
+      "measured": "0/5 tên cột tồn tại trong LYCOS-IDS2017 (tên thật: fwd_pkt_len_tot, fwd_iat_mean, fwd_pkt_len_mean, fwd_pkt_hdr_len_tot, iat_mean; thêm lưu ý CSV dùng flag_SYN viết hoa khác flag_syn trong PDF)",
+      "evidence": "results/T07/report_lycos_names_check.json"
+    },
+    {
+      "id": "DISCREPANCY-T07-DUPLICATE-PAIRS",
+      "ref_note": "T07_4_pairs",
+      "reported": "Average Packet Size = Packet Length Mean; Fwd Segment Size Avg; Bwd Segment Size Avg",
+      "measured": "Average Packet Size != Packet Length Mean trên 2,191,178 dòng (86.9535%, max_abs_diff=1228) do lỗi N vs N+1; tên cột thật là Avg Fwd Segment Size và Avg Bwd Segment Size",
+      "evidence": "results/T07/duplicate_pairs_audit.json"
+    },
+    {
+      "id": "DISCREPANCY-T07-BUGGY-COUNT-34",
+      "ref_note": "F7",
+      "reported": "34 đặc trưng tính sai",
+      "measured": "33 đặc trưng CIC lỗi có bằng chứng thực nghiệm trực tiếp (26 cột hoạt động T05 + 7 cột phương sai 0 ở T04 có đối ứng LYCOS khác 0); chênh -1 so với 34 và danh sách gốc đầy đủ trong toàn văn PDF Rosay et al. (2022) giữ [chưa xác minh]",
+      "evidence": "results/T07/mapping.csv"
+    }
+  ]
+}
