@@ -7,6 +7,8 @@ data/processed/*
 # Virtual environments & caches
 .venv/
 .venv_verify/
+.tmp/
+.uv-cache/
 __pycache__/
 *.py[cod]
 *$py.class

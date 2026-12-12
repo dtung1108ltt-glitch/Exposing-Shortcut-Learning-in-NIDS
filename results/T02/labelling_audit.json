@@ -1,0 +1,52 @@
+{
+  "file": "data\\raw\\lycos_official\\lycos-ids2017\\labelling.py",
+  "size_bytes": 17525,
+  "sha256": "0e9d08f69657e73b5e24e707f2ddcc06cd5e40fbdf8e64be61ea1836d96aa9a1",
+  "line_count": 498,
+  "imports": [
+    "glob",
+    "logging",
+    "multiprocessing",
+    "numpy",
+    "os",
+    "pandas",
+    "time"
+  ],
+  "suspicious_calls": [],
+  "file_io_calls": [
+    {
+      "line": 64,
+      "call": "logging.FileHandler"
+    },
+    {
+      "line": 89,
+      "call": "pd.read_csv"
+    },
+    {
+      "line": 113,
+      "call": "df.to_csv"
+    },
+    {
+      "line": 443,
+      "call": "read_csv"
+    },
+    {
+      "line": 463,
+      "call": "os.makedirs"
+    },
+    {
+      "line": 465,
+      "call": "os.makedirs"
+    }
+  ],
+  "path_or_url_literals": [
+    "\n    Initialize logger so that errors are logged in error.log, all messages\n    are logged in all.log printed in console\n\n    Parameters\n    ----------\n    output_dir: str\n        String corresponding to the path of the log file\n\n    Returns\n    -------\n    None\n    ",
+    "./lycos-ids2017/",
+    "./pcap_lycos/",
+    "./python_logs/",
+    ".csv",
+    "_info.log"
+  ],
+  "is_clean_by_ast": true,
+  "archive_zip_comment": "65b9f2fea8195b8c5220ae1a4191d03ea65619bb"
+}

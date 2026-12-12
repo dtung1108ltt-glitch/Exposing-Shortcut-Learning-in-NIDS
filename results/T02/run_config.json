@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-12-12T08:52:39+07:00",
+  "ticket": "SHOR-3/T02",
+  "seed": [],
+  "git_commit": "0aa1abf",
+  "git_branch": "shor-3-data",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "archive_url": "https://maupiti-git.univ-lemans.fr/lycos/lycos-ids2017/archive/master.zip",
+    "archive_sha256": "7457f65587fe609fbe983672c12577bb9a07996e6920f8e4a183b8a24a51cf1e",
+    "archive_commit_hash": "65b9f2fea8195b8c5220ae1a4191d03ea65619bb",
+    "labelling_sha256": "0e9d08f69657e73b5e24e707f2ddcc06cd5e40fbdf8e64be61ea1836d96aa9a1",
+    "parquet_compression": "zstd",
+    "label_dtype": "category",
+    "skip_blank_lines": false
+  },
+  "extra": {
+    "duration_sec": 139.41,
+    "disk_and_ram": {
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 1.345,
+      "total_data_gb": 4.767,
+      "within_10gb_budget": true,
+      "disk_free_gb": 25.332,
+      "above_20gb_floor": true,
+      "peak_ram_mb": "[chưa xác minh]"
+    },
+    "cic_summary": {
+      "file_count": 8,
+      "num_cols": 85,
+      "total_csv_rows": 3119345,
+      "total_parquet_rows": 3119345,
+      "total_all_na_rows": 288602,
+      "all_rows_match": true
+    },
+    "lycos_summary": {
+      "file_count": 5,
+      "num_cols": 83,
+      "total_raw_lycostand_rows": 2090609,
+      "total_csv_rows": 1837498,
+      "total_parquet_rows": 1837498,
+      "all_rows_match": true
+    },
+    "artifacts": {
+      "manifest_csv": "results\\T02\\dataset_manifest.csv",
+      "datacard_cic": "results\\T02\\datacard_cicids2017.md",
+      "datacard_lycos": "results\\T02\\datacard_lycosids2017.md"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "outer_archive": {
+    "status": "downloaded",
+    "url": "https://maupiti-git.univ-lemans.fr/lycos/lycos-ids2017/archive/master.zip",
+    "path": "D:\\Exposing Shortcut Learning in NIDS\\data\\raw\\lycos-ids2017-master.zip",
+    "size_bytes": 532484362,
+    "sha256": "7457f65587fe609fbe983672c12577bb9a07996e6920f8e4a183b8a24a51cf1e",
+    "free_before_gb": 30.102,
+    "free_after_gb": 29.605,
+    "duration_sec": 395.61,
+    "checksum_note": "tự tính, không có checksum chính thức"
+  },
+  "cic_inner_extract": {
+    "zip_count": 8,
+    "total_extracted_bytes": 1203105382,
+    "records": [
+      {
+        "zip_name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.zip",
+        "zip_size_bytes": 20199144,
+        "zip_sha256": "a854093146b5fa281a4b4e69dff411221c188dbd48c5344c57f8a9d00a5cc018",
+        "extracted_csvs": [
+          {
+            "csv_name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+            "size_bytes": 96101069,
+            "sha256": "1f779b4f0d78f9225554c4de53b5a2c07912b60dcd136ee4c5c1d0d2496b7cc4"
+          }
+        ]
+      },
+      {
+        "zip_name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.zip",
+        "zip_size_bytes": 16732221,
+        "zip_sha256": "df65aa9845df58ec967cbe2c095499b5add1cb4e8949a8e900fbc830231dc488",
+        "extracted_csvs": [
+          {
+            "csv_name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+            "size_bytes": 101874777,
+            "sha256": "7e2ddaa80a5849ba629463296b6128436c161b4a32e8034bb5beae06b0c45e08"
+          }
+        ]
+      },
+      {
+        "zip_name": "Friday-WorkingHours-Morning.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Friday-WorkingHours-Morning.pcap_ISCX.zip",
+        "zip_size_bytes": 19194610,
+        "zip_sha256": "108d4b270625437c97eee808127f7ad0c8d233928d25882189ed29865b97c33e",
+        "extracted_csvs": [
+          {
+            "csv_name": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Friday-WorkingHours-Morning.pcap_ISCX.csv",
+            "size_bytes": 75386737,
+            "sha256": "c061cd98f39d8054aeaed6244a5129a20b3985983d0d022b860ae8aa07fe8d21"
+          }
+        ]
+      },
+      {
+        "zip_name": "Monday-WorkingHours.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Monday-WorkingHours.pcap_ISCX.zip",
+        "zip_size_bytes": 71569906,
+        "zip_sha256": "d3a0fbd89ac6c8ae33d45079882f8b9bd7f625f5393bccb8da8317ff3dda66bf",
+        "extracted_csvs": [
+          {
+            "csv_name": "Monday-WorkingHours.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Monday-WorkingHours.pcap_ISCX.csv",
+            "size_bytes": 268649908,
+            "sha256": "96f26aea87d513073769b48ce204c2921791149e1c6225f7db65a3fed7973820"
+          }
+        ]
+      },
+      {
+        "zip_name": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.zip",
+        "zip_size_bytes": 23809933,
+        "zip_sha256": "d70215a1481d6a5f3219a6ba47d0c5f8b8c893d1a3f21e725529ee0e6b3606ae",
+        "extracted_csvs": [
+          {
+            "csv_name": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+            "size_bytes": 108723183,
+            "sha256": "d74238e054023c8bd4d8056650463cadb25c100fb0e26ebd4272c07b5c022c4b"
+          }
+        ]
+      },
+      {
+        "zip_name": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.zip",
+        "zip_size_bytes": 17316270,
+        "zip_sha256": "c07ee31db4aed39960b23e60f756ac0729e06c5299b0369982aacd7ce79db893",
+        "extracted_csvs": [
+          {
+            "csv_name": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+            "size_bytes": 92030223,
+            "sha256": "e3deaff483d18b53b100a441dff9b8919416df8876b4edcc0f0d1e4bf48397d0"
+          }
+        ]
+      },
+      {
+        "zip_name": "Tuesday-WorkingHours.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Tuesday-WorkingHours.pcap_ISCX.zip",
+        "zip_size_bytes": 46075335,
+        "zip_sha256": "34bbcdd7a20eebc106cf587d0a5e73bed272d12dcce0ade7ed29b35168b147ec",
+        "extracted_csvs": [
+          {
+            "csv_name": "Tuesday-WorkingHours.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Tuesday-WorkingHours.pcap_ISCX.csv",
+            "size_bytes": 174696560,
+            "sha256": "ae9c88e10c41a8eb1ff454ae98bc513454925097d0b0b57180f94e79de445815"
+          }
+        ]
+      },
+      {
+        "zip_name": "Wednesday-workingHours.pcap_ISCX.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\cicids2017\\csv_files\\Wednesday-workingHours.pcap_ISCX.zip",
+        "zip_size_bytes": 68978771,
+        "zip_sha256": "82fb2d49e744161c818dee3b7ae6a5b855c4395eb622363315e507a300562038",
+        "extracted_csvs": [
+          {
+            "csv_name": "Wednesday-workingHours.pcap_ISCX.csv",
+            "csv_path": "data\\raw\\cicids2017\\Wednesday-workingHours.pcap_ISCX.csv",
+            "size_bytes": 285642925,
+            "sha256": "ed538e85b84181e8897dedb3d37d365982f44b27eccd67c477581a8b65f3d170"
+          }
+        ]
+      }
+    ]
+  },
+  "lycos_inner_extract": {
+    "zip_count": 5,
+    "total_extracted_bytes": 1405449026,
+    "records": [
+      {
+        "zip_name": "Friday-WorkingHours.pcap_lycos.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\pcap_lycos\\Friday-WorkingHours.pcap_lycos.zip",
+        "zip_size_bytes": 53090213,
+        "zip_sha256": "2054be242677f4126e27da6cfb3d7611d1b1f2d9c6d2459c656dacf147a25ac0",
+        "extracted_csvs": [
+          {
+            "csv_name": "Friday-WorkingHours.pcap_lycos.csv",
+            "csv_path": "data\\raw\\lycos_pcap_lycos\\Friday-WorkingHours.pcap_lycos.csv",
+            "size_bytes": 360714194,
+            "sha256": "ed0fe97c5dc7f9d864e6cfd4664a63e22dc869e8672bf7e5a319827ce10865f7"
+          }
+        ]
+      },
+      {
+        "zip_name": "Monday-WorkingHours.pcap_lycos.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\pcap_lycos\\Monday-WorkingHours.pcap_lycos.zip",
+        "zip_size_bytes": 48888946,
+        "zip_sha256": "353004a5503cad5c60d8efe26ab95752b021329254c4f035ad2399628337263f",
+        "extracted_csvs": [
+          {
+            "csv_name": "Monday-WorkingHours.pcap_lycos.csv",
+            "csv_path": "data\\raw\\lycos_pcap_lycos\\Monday-WorkingHours.pcap_lycos.csv",
+            "size_bytes": 248628061,
+            "sha256": "d5be29b120b08f46b648231adab3467141a20290cbf06333f0a69f34c70c16ea"
+          }
+        ]
+      },
+      {
+        "zip_name": "Thursday-WorkingHours.pcap_lycos.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\pcap_lycos\\Thursday-WorkingHours.pcap_lycos.zip",
+        "zip_size_bytes": 39691780,
+        "zip_sha256": "81e98ffcc0141c9a7bb2686c31af57367fbbb33401f03e78dfdc6a9fd47b6c2f",
+        "extracted_csvs": [
+          {
+            "csv_name": "Thursday-WorkingHours.pcap_lycos.csv",
+            "csv_path": "data\\raw\\lycos_pcap_lycos\\Thursday-WorkingHours.pcap_lycos.csv",
+            "size_bytes": 239795724,
+            "sha256": "cc2e297f04183b3d362d81bb98684efcac1c48d78e4055b8f416010c9604db2f"
+          }
+        ]
+      },
+      {
+        "zip_name": "Tuesday-WorkingHours.pcap_lycos.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\pcap_lycos\\Tuesday-WorkingHours.pcap_lycos.zip",
+        "zip_size_bytes": 42118313,
+        "zip_sha256": "f86c47defd159772dc717ce5b717369c04d0ad460d4e76fd6056ec38fbaa7405",
+        "extracted_csvs": [
+          {
+            "csv_name": "Tuesday-WorkingHours.pcap_lycos.csv",
+            "csv_path": "data\\raw\\lycos_pcap_lycos\\Tuesday-WorkingHours.pcap_lycos.csv",
+            "size_bytes": 215809835,
+            "sha256": "98f0ead672be43bd00aae39cd975a691594541676456c3d4e97ca05c72e52d7f"
+          }
+        ]
+      },
+      {
+        "zip_name": "Wednesday-WorkingHours.pcap_lycos.zip",
+        "zip_path": "data\\raw\\lycos_official\\lycos-ids2017\\pcap_lycos\\Wednesday-WorkingHours.pcap_lycos.zip",
+        "zip_size_bytes": 65605779,
+        "zip_sha256": "8b5360de4c8bc99c0958390a2a27d131d097e3293a9f910996eca7e6cfc924a1",
+        "extracted_csvs": [
+          {
+            "csv_name": "Wednesday-WorkingHours.pcap_lycos.csv",
+            "csv_path": "data\\raw\\lycos_pcap_lycos\\Wednesday-WorkingHours.pcap_lycos.csv",
+            "size_bytes": 340501212,
+            "sha256": "d1858ecc12df7a9dfcca6db3f2d942fa87c8f7816d12362a3884606b2386ceff"
+          }
+        ]
+      }
+    ]
+  }
+}

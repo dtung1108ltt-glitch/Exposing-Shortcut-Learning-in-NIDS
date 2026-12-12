@@ -1,0 +1,55 @@
+{
+  "labelling_script": "data\\raw\\lycos_official\\lycos-ids2017\\labelling.py",
+  "labelling_sha256": "0e9d08f69657e73b5e24e707f2ddcc06cd5e40fbdf8e64be61ea1836d96aa9a1",
+  "archive_commit_hash": "65b9f2fea8195b8c5220ae1a4191d03ea65619bb",
+  "duration_sec": 75.75,
+  "days": [
+    {
+      "day_file": "Monday-WorkingHours.pcap_lycos.csv",
+      "raw_rows": 367181,
+      "labelled_rows": 367181,
+      "dropped_rows": 0,
+      "duration_sec": 14.7,
+      "labelled_sha256": "e700869a87a724bdf91ef557a34f0c2ab4e466dfa03dba7db7ab67f6dc67f699",
+      "labelled_size_bytes": 178741337
+    },
+    {
+      "day_file": "Tuesday-WorkingHours.pcap_lycos.csv",
+      "raw_rows": 319637,
+      "labelled_rows": 319637,
+      "dropped_rows": 0,
+      "duration_sec": 12.73,
+      "labelled_sha256": "882c3dd6d1af48ac32d85ae456bf8f3eb61a6095236bbe18adee55eb19d49d06",
+      "labelled_size_bytes": 154868147
+    },
+    {
+      "day_file": "Wednesday-WorkingHours.pcap_lycos.csv",
+      "raw_rows": 495237,
+      "labelled_rows": 495237,
+      "dropped_rows": 0,
+      "duration_sec": 19.88,
+      "labelled_sha256": "73ffe98724be6b6969a1c06a7da0b2c4c722203e37e202cea74728ed7fd56917",
+      "labelled_size_bytes": 248902757
+    },
+    {
+      "day_file": "Thursday-WorkingHours.pcap_lycos.csv",
+      "raw_rows": 361527,
+      "labelled_rows": 112481,
+      "dropped_rows": 249046,
+      "duration_sec": 7.57,
+      "labelled_sha256": "91e8e6243c78f9a82d0900d9340f1d6b5fd44851f8a21b0c9db46d49607ff0f3",
+      "labelled_size_bytes": 54334764
+    },
+    {
+      "day_file": "Friday-WorkingHours.pcap_lycos.csv",
+      "raw_rows": 547027,
+      "labelled_rows": 542962,
+      "dropped_rows": 4065,
+      "duration_sec": 20.3,
+      "labelled_sha256": "227fa096e96561dcac8a37b860d31c6f8496c57c88039997d966b06a567bc438",
+      "labelled_size_bytes": 249910327
+    }
+  ],
+  "total_raw_rows": 2090609,
+  "total_labelled_rows": 1837498
+}

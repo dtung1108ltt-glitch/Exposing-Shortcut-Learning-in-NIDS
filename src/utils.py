@@ -38,6 +38,7 @@ REQUIRED_PACKAGES: tuple[tuple[str, str], ...] = (
     ("shap", "shap"),
     ("scikit-learn", "sklearn"),
     ("pandas", "pandas"),
+    ("pyarrow", "pyarrow"),
     ("numpy", "numpy"),
     ("scipy", "scipy"),
     ("matplotlib", "matplotlib"),
