@@ -125,3 +125,21 @@ def test_t11_disk_budget_and_prior_aux_untouched() -> None:
     assert (PROJECT_ROOT / "data/processed/t08_split/boundary_tie_rows.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t09_aux/cic_appendices_flags.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t10_aux/models/xgb_cic_seed42.ubj").is_file()
+
+
+def test_t11_two_checkpoint_additions() -> None:
+    rep = (RESULTS_T11 / "t11_report.md").read_text(encoding="utf-8")
+    s1 = (
+        "CIC Bot F1 dao động mạnh giữa 5 seed (33.04%–46.58%) do biến động Precision (19.79%–30.38%); "
+        "đây là hệ quả của time-shift + 33 đặc trưng lỗi, không phải lỗi mô hình; kỳ vọng T15 (loại appendices) "
+        "cải thiện — nếu không, cần xem lại heuristic T09"
+    )
+    s2 = (
+        "LightGBM ổn định vượt XGBoost trên LYCOS (+0.36 pp F1_macro, +1.99 pp Bot F1) nhưng kém hơn trên CIC "
+        "(−1.01 pp F1_macro, −6.49 pp Bot F1); đây là kết quả khoa học hợp lệ, không phải lỗi cấu hình — "
+        "cả 2 mô hình đều dùng cùng split, cùng seed, cùng baseline đặc trưng; kết quả này sẽ được dùng trong "
+        "bảng so sánh 3 chiều ở T12"
+    )
+    assert s1 in rep
+    assert s2 in rep
+

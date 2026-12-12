@@ -128,5 +128,9 @@
   - `confusion_matrices.json`: `2e5d3962`
   - `models_manifest.csv`: `3d15c3dc`
 
-## 8. CHECKPOINT mới chờ duyệt
-- Dừng tại trạng thái `In Progress` chờ người dùng duyệt bảng so sánh 3 chiều và xác nhận 4/4 tiêu chí PASS trước khi chuyển `SHOR-12` sang `Done` và giao `SHOR-13` (`T12` – CatBoost).
+## 8. Chốt CHECKPOINT T11
+- CIC Bot F1 dao động mạnh giữa 5 seed (33.04%–46.58%) do biến động Precision (19.79%–30.38%); đây là hệ quả của time-shift + 33 đặc trưng lỗi, không phải lỗi mô hình; kỳ vọng T15 (loại appendices) cải thiện — nếu không, cần xem lại heuristic T09
+
+LightGBM ổn định vượt XGBoost trên LYCOS (+0.36 pp F1_macro, +1.99 pp Bot F1) nhưng kém hơn trên CIC (−1.01 pp F1_macro, −6.49 pp Bot F1); đây là kết quả khoa học hợp lệ, không phải lỗi cấu hình — cả 2 mô hình đều dùng cùng split, cùng seed, cùng baseline đặc trưng; kết quả này sẽ được dùng trong bảng so sánh 3 chiều ở T12
+
+- Người dùng đã duyệt CHECKPOINT mới của `SHOR-12` (`PASS` cả AC1 và AC2, xác nhận 4/4 tiêu chí PASS) và chuyển giao sang `SHOR-13` (`T12` – CatBoost).
