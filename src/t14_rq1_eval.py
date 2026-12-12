@@ -524,7 +524,13 @@ def main() -> None:
                 "item": "Boosting Macro-F1 (6 lớp) trên CIC-IDS2017",
                 "reported": "99.86–99.89%",
                 "measured_temporal": f"88.81–89.81% (XGB {temporal_lookup[('CIC-IDS2017','XGBoost')]['f1_macro_6cls_mean']*100:.2f}%, CB {temporal_lookup[('CIC-IDS2017','CatBoost')]['f1_macro_6cls_mean']*100:.2f}%, LGB {temporal_lookup[('CIC-IDS2017','LightGBM')]['f1_macro_6cls_mean']*100:.2f}%)",
-                "measured_temporal_5cls_no_bot": f"98.37–98.65% (bỏ Bot)",
+                "measured_temporal_5cls_no_bot": (
+                    f"{min(temporal_lookup[('CIC-IDS2017', m)]['f1_macro_5cls_no_bot_mean'] for m in ('XGBoost', 'LightGBM', 'CatBoost'))*100:.2f}"
+                    f"–{max(temporal_lookup[('CIC-IDS2017', m)]['f1_macro_5cls_no_bot_mean'] for m in ('XGBoost', 'LightGBM', 'CatBoost'))*100:.2f}% "
+                    f"(XGB {temporal_lookup[('CIC-IDS2017','XGBoost')]['f1_macro_5cls_no_bot_mean']*100:.2f}%, "
+                    f"LGB {temporal_lookup[('CIC-IDS2017','LightGBM')]['f1_macro_5cls_no_bot_mean']*100:.2f}%, "
+                    f"CB {temporal_lookup[('CIC-IDS2017','CatBoost')]['f1_macro_5cls_no_bot_mean']*100:.2f}%; bỏ Bot)"
+                ),
                 "measured_cv5": f"{cv5_cic['XGBoost']['cv5_f1_macro_6cls_mean']*100:.2f}% / {cv5_cic['LightGBM']['cv5_f1_macro_6cls_mean']*100:.2f}% / {cv5_cic['CatBoost']['cv5_f1_macro_6cls_mean']*100:.2f}%",
                 "deferred_to": "SHOR-23/T22",
             },
@@ -631,7 +637,7 @@ def main() -> None:
                 f"`[{r['fpr_ci95_low']*100:.4f}%, {r['fpr_ci95_high']*100:.4f}%]` |"
             )
         lines.append("")
-    lines.append("> *Ghi chú mô hình tất định*: `± 0.00%` ở các mô hình tất định (`XGBoost hist`, `k-NN`, `LR`, `LDA`, `QDA`) không phản ánh độ bất định thống kê; cần dùng khoảng tin cậy bootstrap 95% CI (`n=1,000`, `random_state=42`) khi so sánh.")
+    lines.append("> *Ghi chú mô hình tất định & 95% CI*: `± 0.00%` ở các mô hình tất định (`XGBoost hist`, `k-NN`, `LR`, `LDA`, `QDA`) không phản ánh độ bất định thống kê; cần dùng khoảng tin cậy bootstrap 95% CI (`n=1,000`, `random_state=42`). Khoảng tin cậy bootstrap 95% CI trong Bảng 1 và Bảng 5 đo độ bất định lấy mẫu tập test trên ma trận nhầm lẫn **`seed=42`** (đồng nhất với T10–T13), còn cột `mean ± std` đo biến thiên giữa 5 seed huấn luyện (`42–46`); do đó ở các mô hình có phương sai theo seed đáng kể (như `LightGBM`, `DT`, `MLP` trên CIC), trung bình 5 seed có thể nằm ngoài khoảng 95% CI của riêng `seed=42`.")
     lines.append("")
 
     # Table 2: Macro-F1 Decomposition (6cls vs 5cls no Bot)

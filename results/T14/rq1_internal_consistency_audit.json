@@ -1,0 +1,778 @@
+{
+  "n_runs_checked": 110,
+  "all_consistent": true,
+  "max_abs_diff": 0.0,
+  "tolerance": 1e-09,
+  "checks": [
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "XGBoost",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "XGBoost",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "XGBoost",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "XGBoost",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "XGBoost",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LightGBM",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LightGBM",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LightGBM",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LightGBM",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LightGBM",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "CatBoost",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "CatBoost",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "CatBoost",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "CatBoost",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "CatBoost",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "RF",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "RF",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "RF",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "RF",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "RF",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "DT",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "DT",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "DT",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "DT",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "DT",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "k-NN",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "k-NN",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "k-NN",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "k-NN",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "k-NN",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "MLP",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "MLP",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "MLP",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "MLP",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "MLP",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LR",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LR",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LR",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LR",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LR",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LDA",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LDA",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LDA",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LDA",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "LDA",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "QDA",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "QDA",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "QDA",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "QDA",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "QDA",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "XGBoost",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "XGBoost",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "XGBoost",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "XGBoost",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "XGBoost",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LightGBM",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LightGBM",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LightGBM",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LightGBM",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LightGBM",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "CatBoost",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "CatBoost",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "CatBoost",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "CatBoost",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "CatBoost",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "RF",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "RF",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "RF",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "RF",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "RF",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "DT",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "DT",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "DT",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "DT",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "DT",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "k-NN",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "k-NN",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "k-NN",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "k-NN",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "k-NN",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "MLP",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "MLP",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "MLP",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "MLP",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "MLP",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LR",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LR",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LR",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LR",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LR",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LDA",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LDA",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LDA",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LDA",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "LDA",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "QDA",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "QDA",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "QDA",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "QDA",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "QDA",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 42,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 43,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 44,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 45,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "model": "SVM tuyến tính (SGD, hinge)",
+      "seed": 46,
+      "max_abs_diff": 0.0,
+      "consistent": true
+    }
+  ]
+}

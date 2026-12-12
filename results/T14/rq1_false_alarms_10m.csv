@@ -1,0 +1,7 @@
+dataset,model,assumption,fpr_mean,fpr_std,fpr_ci95_low,fpr_ci95_high,false_alarms_per_10m_mean,false_alarms_per_10m_std,false_alarms_per_10m_ci95_low,false_alarms_per_10m_ci95_high,cic_to_lycos_reduction_factor
+CIC-IDS2017,XGBoost,"10,000,000 luồng 100% BENIGN (FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công)",0.002618,0.0,0.002468,0.002786,26180.0,0.0,24680.0,27860.0,13.78
+CIC-IDS2017,LightGBM,"10,000,000 luồng 100% BENIGN (FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công)",0.003425,0.000812,0.002343,0.002654,34250.0,8120.0,23430.0,26540.0,23.14
+CIC-IDS2017,CatBoost,"10,000,000 luồng 100% BENIGN (FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công)",0.00366,0.00127,0.003354,0.003708,36600.0,12700.0,33540.0,37080.0,20.33
+LYCOS-IDS2017,XGBoost,"10,000,000 luồng 100% BENIGN (FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công)",0.00019,0.0,0.00014,0.000244,1900.0,0.0,1400.0,2440.0,13.78
+LYCOS-IDS2017,LightGBM,"10,000,000 luồng 100% BENIGN (FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công)",0.000148,1.9e-05,8.6e-05,0.000172,1480.0,190.0,860.0,1720.0,23.14
+LYCOS-IDS2017,CatBoost,"10,000,000 luồng 100% BENIGN (FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công)",0.00018,2.4e-05,0.000104,0.00019,1800.0,240.0,1040.0,1900.0,20.33
