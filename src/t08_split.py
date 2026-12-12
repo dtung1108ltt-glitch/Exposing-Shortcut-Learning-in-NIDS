@@ -63,6 +63,7 @@ def build_dataset_split(
     # 1. Intra-class Chronological 80/20 split (primary)
     chrono_split = np.full(n_total, "", dtype=object)
     per_class_rows: list[dict[str, Any]] = []
+    boundary_tie_pos_list: list[np.ndarray] = []
 
     ts_arr = kept["timestamp_epoch_us"].to_numpy(dtype=np.int64, copy=False)
     rid_arr = kept["row_id"].to_numpy(dtype=np.int64, copy=False)
@@ -95,6 +96,10 @@ def build_dataset_split(
         is_tie = max_train_ts == min_test_ts
         tie_train = int((ts_arr[train_pos] == max_train_ts).sum()) if is_tie else 0
         tie_test = int((ts_arr[test_pos] == min_test_ts).sum()) if is_tie else 0
+        if is_tie:
+            tie_train_pos = train_pos[ts_arr[train_pos] == max_train_ts]
+            tie_test_pos = test_pos[ts_arr[test_pos] == min_test_ts]
+            boundary_tie_pos_list.append(np.concatenate([tie_train_pos, tie_test_pos]))
 
         per_class_rows.append(
             {
@@ -179,6 +184,35 @@ def build_dataset_split(
     out_sha = sha256_file(out_split_path)
     out_size = out_split_path.stat().st_size
 
+    # Extract lightweight boundary-tie index DataFrame (no feature matrix duplication)
+    if boundary_tie_pos_list:
+        tie_pos = np.sort(np.concatenate(boundary_tie_pos_list))
+        tie_df = pd.DataFrame(
+            {
+                "dataset": pd.Series([dataset_name] * len(tie_pos), dtype="string"),
+                "row_id": rid_arr[tie_pos],
+                "file_idx": fidx_arr[tie_pos],
+                "file_row_idx": frow_arr[tie_pos],
+                "timestamp_epoch_us": ts_arr[tie_pos],
+                "class_id": y_ids[tie_pos],
+                "label_6class": kept["label_6class"].iloc[tie_pos].reset_index(drop=True),
+                "chrono_split": pd.Categorical(chrono_split[tie_pos], categories=["train", "test"]),
+            }
+        )
+    else:
+        tie_df = pd.DataFrame(
+            {
+                "dataset": pd.Series([], dtype="string"),
+                "row_id": np.array([], dtype=np.int64),
+                "file_idx": np.array([], dtype=np.int8),
+                "file_row_idx": np.array([], dtype=np.int32),
+                "timestamp_epoch_us": np.array([], dtype=np.int64),
+                "class_id": np.array([], dtype=np.int8),
+                "label_6class": pd.Categorical([], categories=TARGET_CLASSES),
+                "chrono_split": pd.Categorical([], categories=["train", "test"]),
+            }
+        )
+
     del out_df, kept
     gc.collect()
 
@@ -198,6 +232,7 @@ def build_dataset_split(
         },
         "per_class_rows": per_class_rows,
         "cv5_rows": cv5_rows,
+        "boundary_tie_df": tie_df,
     }
 
 
@@ -205,6 +240,7 @@ def write_report(
     results_dir: Path,
     cic_res: dict[str, Any],
     lyc_res: dict[str, Any],
+    boundary_tie_meta: dict[str, Any],
     disk_and_ram: dict[str, Any],
 ) -> Path:
     def _tbl(rows: list[dict[str, Any]]) -> str:
@@ -215,23 +251,25 @@ def write_report(
             for r in rows
         )
 
-    md = f"""# Báo cáo chia dữ liệu theo thời gian và kiểm tra rò rỉ — T08 (`SHOR-9`, CHECKPOINT)
+    md = f"""# Báo cáo chia dữ liệu theo thời gian và kiểm tra rò rỉ — T08 (`SHOR-9`)
 
 - **Thời điểm chạy**: `{now_vn_iso()}`
-- **Quy ước chia tập**:
+- **Quy ước chia tập (đã chốt CHECKPOINT)**:
   - **Split chính**: Intra-class Chronological Split **80/20** (sắp xếp tăng dần ổn định theo `(timestamp_epoch_us, row_id)` từng lớp trong 6 nhóm sạch sau T06, `cut = floor(0.8 * n_class)`).
   - **Split đối chứng**: 5-Fold `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` lưu cùng bảng chỉ mục (`cv5_fold ∈ 0..4`, chỉ dùng đối chứng).
 - **Chiến lược lưu trữ (không nhân bản ma trận)**: chỉ lưu bảng chỉ mục tại `data/processed/t08_split/` (tổng chỉ **{disk_and_ram['t08_split_mb']} MiB**), không chạm `t05_aux/`, `t06_aux/`, `t07_aux/`.
   - CIC-IDS2017: `{cic_res['split_path']}` (`sha256={cic_res['split_sha256'][:12]}`, train={cic_res['train_total']:,}, test={cic_res['test_total']:,}).
   - LYCOS-IDS2017: `{lyc_res['split_path']}` (`sha256={lyc_res['split_sha256'][:12]}`, train={lyc_res['train_total']:,}, test={lyc_res['test_total']:,}).
+  - Danh sách chỉ mục các luồng cùng phút biên (`boundary_tie`): `{boundary_tie_meta['path']}` (`sha256={boundary_tie_meta['sha256']}`, rút gọn `{boundary_tie_meta['sha256'][:8]}`, tổng **{boundary_tie_meta['total_rows']:,}** dòng = {boundary_tie_meta['train_rows']:,} train + {boundary_tie_meta['test_rows']:,} test trên CIC; 0 dòng trên LYCOS; kích thước {boundary_tie_meta['size_kb']} KiB).
 
 ## Kiểm tra chống rò rỉ (Leakage Audit)
 - **Trùng `row_id` giữa train và test**: CIC = **{cic_res['row_id_overlap']}**, LYCOS = **{lyc_res['row_id_overlap']}** (PASS).
 - **Trùng cặp `(file_idx, file_row_idx)`**: CIC = **{cic_res['file_row_pair_overlap']}**, LYCOS = **{lyc_res['file_row_pair_overlap']}** (PASS).
 - **`max(Timestamp train) <= min(Timestamp test)` trên mọi lớp (6/6)**: CIC = **`{cic_res['all_classes_temporal_valid']}`**, LYCOS = **`{lyc_res['all_classes_temporal_valid']}`** (PASS).
-- **Cảnh báo lớp thiểu số ở tập test**:
+- **Cảnh báo lớp thiểu số ở tập test & đề xuất đánh giá**:
   - **CIC-IDS2017**: `Bot` = **{cic_res['minority_test_counts']['Bot']:,}** mẫu test, `Web Attack` = **{cic_res['minority_test_counts']['Web Attack']:,}** mẫu test, `Brute Force` = **{cic_res['minority_test_counts']['Brute Force']:,}** mẫu test.
-  - **LYCOS-IDS2017**: `Bot` = **{lyc_res['minority_test_counts']['Bot']:,}** mẫu test (nhỏ nhất — cần lưu ý phương sai ở các ticket đánh giá), `Web Attack` = **{lyc_res['minority_test_counts']['Web Attack']:,}** mẫu test, `Brute Force` = **{lyc_res['minority_test_counts']['Brute Force']:,}** mẫu test.
+  - **LYCOS-IDS2017**: `Bot` = **{lyc_res['minority_test_counts']['Bot']:,}** mẫu test, `Web Attack` = **{lyc_res['minority_test_counts']['Web Attack']:,}** mẫu test, `Brute Force` = **{lyc_res['minority_test_counts']['Brute Force']:,}** mẫu test.
+  - **Rủi ro lớp thiểu số (`LYCOS Bot = 147` mẫu test)**: Lớp `Bot` trên LYCOS chỉ còn **147** mẫu ở tập test nên ước lượng điểm F1 dễ có phương sai lớn; **đề xuất ở T10 (`SHOR-11`) và các ticket đánh giá báo cáo confidence interval (khoảng tin cậy 95% bằng bootstrap) cho F1 lớp `Bot` thay vì chỉ báo cáo ước lượng điểm**.
 
 ## Bảng chi tiết Intra-class Chronological 80/20 — CIC-IDS2017 ({cic_res['total_rows']:,} dòng)
 
@@ -245,10 +283,11 @@ def write_report(
 | :--- | ---: | ---: | ---: | :--- | :--- | ---: | :--- | ---: |
 {_tbl(lyc_res['per_class_rows'])}
 
-## Ghi chú về trùng mốc thời gian biên (`boundary_tie`)
-- Trên **CIC-IDS2017**, `Timestamp` có độ phân giải **1 phút** (T3–T6) và 1 giây (T2), nên tại đúng phút cắt 80/20 có thể xuất hiện các luồng cùng phút ở cả cuối tập train và đầu tập test (`max(Timestamp train) == min(Timestamp test)`, vẫn thỏa `max <= min` nhưng không nghiêm ngặt `<`).
-- Trên **LYCOS-IDS2017**, `timestamp` có độ phân giải **1 microsecond**, nên kiểm tra `strict_lt` cho biết mức tách thời gian gần như nghiêm ngặt tuyệt đối.
-- **CHECKPOINT duyệt split**: Dừng ở trạng thái `In Progress` để người dùng xác nhận giữ nguyên split `floor(0.8 * n)` hiện tại hay yêu cầu điều chỉnh biên phút trùng trên CIC trước khi chuyển `SHOR-9` sang `Done`.
+## Ghi chú về trùng mốc thời gian biên (`boundary_tie`) và chốt CHECKPOINT
+- CIC có boundary_tie do Timestamp độ phân giải 1 phút; đã thỏa max(train) <= min(test) nhưng không strict <; sẽ báo cáo sensitivity check ở T10/T11 (loại luồng cùng phút biên) để đánh giá ảnh hưởng rò rỉ tinh vi
+- Danh sách `row_id` các luồng cùng phút biên đã được lưu chỉ mục (không nhân bản ma trận) tại `{boundary_tie_meta['path']}` (`sha256={boundary_tie_meta['sha256']}`, `{boundary_tie_meta['total_rows']:,}` dòng trên CIC, `0` dòng trên LYCOS) để các bước sensitivity check sau dùng trực tiếp, không tính lại.
+- Trên **LYCOS-IDS2017**, `timestamp` có độ phân giải **1 microsecond**, tách nghiêm ngặt `max(train) < min(test)` trên cả 6/6 lớp (`0` dòng trùng biên).
+- **Quyết định CHECKPOINT**: Người dùng đã duyệt giữ nguyên phân chia `floor(0.8 * n_class)` cho cả hai bộ dữ liệu, chấp nhận `LYCOS Bot = 147` mẫu test và `boundary_tie` trên CIC thỏa `max(train) <= min(test)`.
 
 ## Tài nguyên & ngân sách đĩa
 - RAM đỉnh (`PeakWorkingSetSize`): **{disk_and_ram['peak_ram_mb']} MiB**
@@ -321,10 +360,42 @@ def main() -> None:
         for r in cic_res["cv5_rows"] + lyc_res["cv5_rows"]:
             w.writerow(r)
 
+    # Write boundary_tie_rows.parquet (lightweight row_id index, no feature matrix copy)
+    tie_all = pd.concat(
+        [cic_res.pop("boundary_tie_df"), lyc_res.pop("boundary_tie_df")],
+        ignore_index=True,
+    )
+    tie_path = split_dir / "boundary_tie_rows.parquet"
+    pq.write_table(pa.Table.from_pandas(tie_all, preserve_index=False), tie_path, compression="zstd")
+    tie_sha = sha256_file(tie_path)
+    tie_size_bytes = tie_path.stat().st_size
+    boundary_tie_meta = {
+        "path": str(tie_path.relative_to(PROJECT_ROOT)).replace("\\", "/"),
+        "sha256": tie_sha,
+        "size_bytes": tie_size_bytes,
+        "size_kb": round(tie_size_bytes / 1024, 2),
+        "total_rows": int(len(tie_all)),
+        "train_rows": int((tie_all["chrono_split"] == "train").sum()),
+        "test_rows": int((tie_all["chrono_split"] == "test").sum()),
+        "by_dataset": {
+            ds: int((tie_all["dataset"] == ds).sum()) for ds in ("CIC-IDS2017", "LYCOS-IDS2017")
+        },
+        "by_class_cic": {
+            cls: {
+                "train": int(((tie_all["dataset"] == "CIC-IDS2017") & (tie_all["label_6class"] == cls) & (tie_all["chrono_split"] == "train")).sum()),
+                "test": int(((tie_all["dataset"] == "CIC-IDS2017") & (tie_all["label_6class"] == cls) & (tie_all["chrono_split"] == "test")).sum()),
+            }
+            for cls in TARGET_CLASSES
+        },
+    }
+    del tie_all
+    gc.collect()
+
     # Write leakage_audit.json
     leakage = {
         "CIC-IDS2017": {k: v for k, v in cic_res.items() if k not in ("cv5_rows",)},
         "LYCOS-IDS2017": {k: v for k, v in lyc_res.items() if k not in ("cv5_rows",)},
+        "boundary_tie_rows": boundary_tie_meta,
     }
     leak_path = results_dir / "leakage_audit.json"
     leak_path.write_text(json.dumps(leakage, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -346,7 +417,7 @@ def main() -> None:
         "peak_ram_mb": peak_ram_mb,
     }
 
-    report_path = write_report(results_dir, cic_res, lyc_res, disk_and_ram)
+    report_path = write_report(results_dir, cic_res, lyc_res, boundary_tie_meta, disk_and_ram)
     dur_sec = round(time.perf_counter() - t0, 2)
 
     save_run_config(
@@ -364,6 +435,7 @@ def main() -> None:
         extra={
             "duration_sec": dur_sec,
             "disk_and_ram": disk_and_ram,
+            "boundary_tie_rows": boundary_tie_meta,
             "cic_summary": {
                 "total_rows": cic_res["total_rows"],
                 "train_total": cic_res["train_total"],

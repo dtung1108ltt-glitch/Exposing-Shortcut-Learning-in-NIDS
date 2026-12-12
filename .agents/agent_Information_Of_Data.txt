@@ -1,0 +1,169 @@
+AGENT_INFORMATION_OF_DATA: SỔ ĐĂNG KÝ NGUỒN, DỮ LIỆU VÀ NGUỒN GỐC SỐ LIỆU
+====================================================================
+Quy tắc
+- Cập nhật ngay khi dùng hoặc tạo bất kỳ dữ liệu, nguồn, phần mềm hay con số nào. Chỉ thêm dòng; sửa bằng dòng "ĐÍNH CHÍNH" tham chiếu dòng cũ.
+- Không điền URL, checksum, phiên bản hay giấy phép từ trí nhớ. Chỉ ghi giá trị đã thực sự kiểm tra; chưa kiểm tra thì ghi "[chưa xác minh]".
+- Mỗi dòng ghi ticket đã tạo hoặc dùng nó (SHOR-n/Txx).
+- Cột phân tách bằng dấu " | ".
+
+--------------------------------------------------------------------
+A. DỮ LIỆU GỐC VÀ NGUỒN DỮ LIỆU
+--------------------------------------------------------------------
+Định dạng: ID | Tên | URL nguồn chính thức | Phiên bản/ngày tải | Giấy phép | Đường dẫn cục bộ | sha256 | Số dòng | Số cột | Ticket | Ghi chú
+
+A1 | CIC-IDS2017 (bản ISCX CSV, CICFlowMeter) | [agent điền sau khi xác minh] | | | data/raw/ | | | | SHOR-3/T02 | Chứa lỗi CICFlowMeter theo báo cáo; 4 cặp cột trùng
+A2 | LYCOS-IDS2017 (do LycoSTand sinh ra) | [agent điền sau khi xác minh] | | | data/raw/ | | | | SHOR-3/T02 | Phiên bản làm sạch; đã loại chiều Thứ Năm
+(Các nguồn tải khác thêm ở đây)
+
+--------------------------------------------------------------------
+B. DỮ LIỆU DẪN XUẤT
+--------------------------------------------------------------------
+Định dạng: ID | Đường dẫn | Tạo bởi ticket | Đầu vào | Script | Commit | Số dòng | Số cột | sha256 (8 ký tự đầu) | Mô tả
+
+(Ví dụ cần ghi: dữ liệu sau làm sạch T03; sau loại phương sai 0 T04; ma trận đặc trưng không định danh T05; nhãn 6 nhóm T06; mapping.csv T07; chỉ mục split T08; danh sách appendices T09; SHAP values T17.)
+
+--------------------------------------------------------------------
+C. TÀI LIỆU VÀ NGUỒN THAM KHẢO ĐÃ DÙNG
+--------------------------------------------------------------------
+Định dạng: ID | Tài liệu | Liên kết hoặc DOI | Đã đọc trực tiếp? | Dùng cho ticket | Dùng để làm gì | Trạng thái xác minh
+
+C1 | Rosay và cộng sự (2022), phân tích lỗi CIC-IDS2017, công cụ LycoSTand | [chưa xác minh] | | T02, T07, T09, T13 | Danh sách lỗi, baseline, lý do loại chiều Thứ Năm | [chưa xác minh]
+C2 | Sarhan và cộng sự, NF-UQ-NIDS (chuẩn NetFlow) | [chưa xác minh] | | (hướng phát triển) | | [chưa xác minh]
+C3 | Lundberg và Lee (2017); Lundberg và cộng sự (2020), TreeSHAP | [chưa xác minh] | | T17 | Phương pháp gán SHAP cho cây | [chưa xác minh]
+C4 | Sharafaldin, Lashkari, Ghorbani (2018), CIC-IDS2017 | [chưa xác minh] | | T02 | Mô tả bộ dữ liệu gốc | [chưa xác minh]
+C5 | Welford (1962); RFC 793 (TCP) | [chưa xác minh] | | T07, T09 | Cơ chế đóng luồng TCP và tính thống kê | [chưa xác minh]
+(Thêm nguồn ngoài danh sách khi dùng.)
+
+--------------------------------------------------------------------
+D. PHẦN MỀM VÀ MÔI TRƯỜNG
+--------------------------------------------------------------------
+Định dạng: Thành phần | Phiên bản đã cài | Nguồn cài (PyPI, conda) | Ngày | Ticket
+
+(Ví dụ: Python, xgboost, lightgbm, catboost, shap, scikit-learn, pandas, numpy, scipy, matplotlib; phần cứng CPU, RAM, GPU.)
+
+--------------------------------------------------------------------
+E. NGUỒN GỐC TỪNG CON SỐ (PROVENANCE)
+--------------------------------------------------------------------
+Định dạng: Số hiệu | Đại lượng | Giá trị | File kết quả | Ticket | Seed | Commit | So với báo cáo
+
+E1 | Số mẫu rỗng CIC-IDS2017 | | results/T03/ | SHOR-4/T03 | | | báo cáo: hơn 280.000
+E2 | Tỷ lệ TCP appendices (tổng thể, theo lớp) | | results/T09/ | SHOR-10/T09 | | | báo cáo: 25,9% (tới 50% ở vài lớp)
+E3 | Số đặc trưng tính sai | | results/T07/mapping.csv | SHOR-8/T07 | | | báo cáo: 34
+E4 | Macro-F1, MCC, FPR từng mô hình x bộ dữ liệu | | results/T14/ | SHOR-15/T14 | 42-46 | | bảng RQ1
+E5 | Spearman, Jaccard@Top-10 từng cặp | | results/T21/ | SHOR-22/T21 | 42-46 | | bảng RQ3
+(Mọi con số đưa vào Jira hoặc báo cáo phải có dòng ở đây.)
+
+--------------------------------------------------------------------
+F. LƯU Ý DỮ LIỆU ĐÃ BIẾT (ĐỂ KIỂM TRA, KHÔNG PHẢI KẾT QUẢ)
+--------------------------------------------------------------------
+Định dạng: Mã | Lưu ý | Ticket kiểm tra | Trạng thái (mở/đã kiểm tra) | Kết luận
+
+F1 | Báo cáo ghi 25,9% là của "số luồng TCP" ở một chỗ và "toàn bộ dữ liệu" ở chỗ khác | T09 | mở |
+F2 | Tên cột LYCOS trong báo cáo (sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean) có thể không khớp tên cột thật | T07, T18 | mở |
+F3 | Bảng RQ1: Accuracy LDA/LYCOS (99,59) không khớp văn bản (96,59); Macro-F1 DT/LYCOS (99,85) không khớp Acc, Prec, Recall (99,92) | T14 | mở |
+F4 | Bảng RQ3: Jaccard 0,50, 0,75, 0,85 không phải giá trị hợp lệ với hai tập Top-10 | T21 | mở |
+F5 | Baseline trích từ Rosay và cộng sự có thể dùng split khác split của dự án | T13 | mở |
+F6 | 12 đặc trưng NetFlow có IP và cổng, mâu thuẫn nguyên tắc loại định danh | (hướng phát triển) | mở |
+F7 | Danh sách lỗi tính đặc trưng chưa cộng đủ 34 | T07 | mở |
+F8 | Infiltration và lưu lượng chiều Thứ Năm bị loại; LYCOS không đánh giá được kịch bản này | T06 | mở |
+
+====================================================================
+GHI TIẾP TỪ DÒNG DƯỚI (đính chính, bổ sung)
+====================================================================
+
+[BỔ SUNG MỤC D - PHẦN MỀM, MÔI TRƯỜNG VÀ PHẦN CỨNG | SHOR-2/T01]
+Python | 3.12.8 | uv managed CPython | 2026-12-12 | SHOR-2/T01
+uv | 0.13.5 | cài sẵn hệ thống | 2026-12-12 | SHOR-2/T01
+xgboost | 3.4.1 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+lightgbm | 4.7.0 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+catboost | 1.2.10 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+shap | 0.54.1 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+scikit-learn | 1.10.0 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+pandas | 2.3.3 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+numpy | 2.5.5 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+scipy | 1.18.1 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+matplotlib | 3.11.2 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+pytest | 9.2.0 | PyPI (qua uv.lock sha256=728dee57) | 2026-12-12 | SHOR-2/T01
+Phần cứng | Intel64 Family 6 Model 183 Stepping 1 (20 logical cores); RAM 15.78 GB; GPU NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB); OS Windows-11-10.0.26300-SP0 | xác minh bằng Python & nvidia-smi | 2026-12-12 | SHOR-2/T01
+
+[BỔ SUNG MỤC B - ARTIFACT MẪU T01 | SHOR-2/T01]
+B0-T01 | results/T01/sample_run.csv | SHOR-2/T01 | dữ liệu tổng hợp make_classification(240,10,3,seed=42) | src/t01_setup.py | 0aa1abf | 3 | 8 | 1c477132 | Kết quả chạy mẫu kiểm chứng tái lập XGBoost/LightGBM/CatBoost/TreeSHAP (seed=42)
+
+[BỔ SUNG MỤC A & C - XÁC MINH NGUỒN CHÍNH THỨC TRƯỚC KHI TẢI | SHOR-3/T02]
+A1-check | CIC-IDS2017 (bản ISCX CSV, GeneratedLabelledFlows.zip) | https://www.unb.ca/cic/datasets/ids-2017.html -> https://cicresearch.ca/CICDataset/CIC-IDS-2017/ | [chưa tải - BLOCKED do form đăng ký] | Publicly available for researchers (yêu cầu trích dẫn Sharafaldin et al., ICISSP 2018; đọc trực tiếp từ unb.ca/cic/datasets/ids-2017.html ngày 2026-12-12) | data/raw/cicids2017/ | [chưa xác minh] | [chưa xác minh] | [chưa xác minh] | SHOR-3/T02 | Trang tải cicresearch.ca yêu cầu điền form đăng ký; direct URL trả 302
+A2-check | LYCOS-IDS2017 (do LycoSTand sinh ra) | https://lycos-ids.univ-lemans.fr/ -> https://lycos-ids.univ-lemans.fr/download-lycos-ids2017.html -> https://maupiti-git.univ-lemans.fr/lycos/lycos-ids2017/archive/master.zip (532,484,362 bytes, Last-Modified: 2026-12-10) | [chưa tải - chờ xác nhận phương án gán nhãn] | Available for researchers (yêu cầu trích dẫn Rosay et al., WI-IAT 2021, DOI 10.1145/3486622.3493973; đọc trực tiếp từ lycos-ids.univ-lemans.fr/download-lycos-ids2017.html ngày 2026-12-12) | data/raw/lycos-ids2017/ | [chưa xác minh] | [chưa xác minh] | [chưa xác minh] | SHOR-3/T02 | Archive chính thức chứa pcap_lycos/*.pcap_lycos.zip (chưa gắn nhãn) và cicids2017/csv_files/*.pcap_ISCX.zip (8 file)
+C1-check | Rosay, Cheval, Carlier, Leroux (2022) ICISSP & Rosay, Carlier, Cheval, Leroux (2021) WI-IAT | https://doi.org/10.5220/0000157000003120 (hal-03563228) & https://doi.org/10.1145/3486622.3493973 | Chỉ đọc metadata HAL API & trang lycos-ids.univ-lemans.fr (chưa đọc toàn văn PDF do HAL bị Anubis PoW) | T02, T07, T09, T13 | Xác nhận nguồn gốc LycoSTand, giấy phép, bảng kết quả trên result-lycos.html | Đã xác minh metadata & trích dẫn; số dòng trong bài gốc giữ [chưa xác minh]
+
+[BỔ SUNG MỤC A - DỮ LIỆU GỐC ĐÃ TẢI VÀ XÁC MINH | SHOR-3/T02]
+A1 | CIC-IDS2017 (bản ISCX CSV gốc, phân phối lại trong gói chính thức LYCOS-IDS2017) | Nguồn gốc: https://www.unb.ca/cic/datasets/ids-2017.html (cổng cicresearch.ca yêu cầu form đăng ký, không tự điền); Bản đã tải: https://maupiti-git.univ-lemans.fr/lycos/lycos-ids2017/archive/master.zip (thư mục cicids2017/csv_files/*.pcap_ISCX.zip, git commit 65b9f2fea8195b8c5220ae1a4191d03ea65619bb) | 2026-12-12 (Last-Modified archive: 2026-12-10) | UNB: "publicly available for researchers" (trích dẫn Sharafaldin et al., ICISSP 2018); LYCOS: "available for researchers" | data/raw/cicids2017/ (8 file CSV, zip gốc tại data/raw/lycos-ids2017-master.zip) | archive=7457f65587fe609fbe983672c12577bb9a07996e6920f8e4a183b8a24a51cf1e (tự tính, không có checksum chính thức; từng file xem results/T02/dataset_manifest.csv) | 3,119,345 (gồm 288,602 dòng all-NaN và 2,830,743 dòng không rỗng hoàn toàn) | 85 | SHOR-3/T02 | Xác minh header cả 8 file: có Timestamp, Flow ID, Source IP, cột trùng Fwd Header Length (pandas đọc thành .1), 70/85 cột có khoảng trắng thừa
+A2 | LYCOS-IDS2017 (do LycoSTand sinh ra, kèm bước phụ gán nhãn bằng labelling.py đã rà soát tĩnh) | https://lycos-ids.univ-lemans.fr/ -> https://lycos-ids.univ-lemans.fr/download-lycos-ids2017.html -> https://maupiti-git.univ-lemans.fr/lycos/lycos-ids2017/archive/master.zip (git commit 65b9f2fea8195b8c5220ae1a4191d03ea65619bb) | 2026-12-12 (Last-Modified archive: 2026-12-10) | "The CSV files, LycoSTand and python source codes are available for researchers" (trích dẫn Rosay et al., WI-IAT '21, DOI 10.1145/3486622.3493973) | data/raw/lycos_pcap_lycos/ (5 file chưa nhãn) | archive=7457f65587fe609fbe983672c12577bb9a07996e6920f8e4a183b8a24a51cf1e (tự tính, không có checksum chính thức; labelling.py=0e9d08f69657e73b5e24e707f2ddcc06cd5e40fbdf8e64be61ea1836d96aa9a1) | 2,090,609 (chưa nhãn) -> 1,837,498 (sau labelling.py) | 83 | SHOR-3/T02 | Xác nhận nguồn gốc LycoSTand qua trang chủ lycos-ids.univ-lemans.fr và doc/LycoSTand_features.pdf
+
+[BỔ SUNG MỤC B - DỮ LIỆU DẪN XUẤT T02 | SHOR-3/T02]
+B1 | data/processed/cicids2017/*.parquet (8 file nén zstd) | SHOR-3/T02 | data/raw/cicids2017/*.csv | src/t02_build_parquet_and_datacards.py | 1f18af7 | 3,119,345 | 85 | xem results/T02/dataset_manifest.csv | Chuyển nguyên vẹn CIC-IDS2017 sang Parquet zstd (Label kiểu category, khớp 100% số dòng CSV)
+B2 | data/processed/lycos/labelled_csv/*.csv (5 file đã gắn nhãn) | SHOR-3/T02 | data/raw/lycos_pcap_lycos/*.csv | data/raw/lycos_official/lycos-ids2017/labelling.py (sha256=0e9d08f6, qua src/t02_build_parquet_and_datacards.py) | 1f18af7 | 1,837,498 | 83 | xem results/T02/lycos_labelling_summary.json | Bước phụ T02: gán nhãn 14 lớp LYCOS-IDS2017 (đã loại chiều Thứ Năm và IP lọc Thứ Sáu theo labelling.py)
+B3 | data/processed/lycos/parquet/*.parquet (5 file nén zstd) | SHOR-3/T02 | data/processed/lycos/labelled_csv/*.csv | src/t02_build_parquet_and_datacards.py | 1f18af7 | 1,837,498 | 83 | xem results/T02/dataset_manifest.csv | Chuyển nguyên vẹn LYCOS-IDS2017 đã gắn nhãn sang Parquet zstd (label kiểu category, khớp 100% số dòng CSV)
+
+[BỔ SUNG MỤC C - TÀI LIỆU ĐÃ ĐỌC TRỰC TIẾP | SHOR-3/T02]
+C1-upd | Rosay, Cheval, Carlier, Leroux (2022) ICISSP & Rosay, Carlier, Cheval, Leroux (2021) WI-IAT | https://doi.org/10.5220/0000157000003120 (hal-03563228) & https://doi.org/10.1145/3486622.3493973 | Không đọc được toàn văn PDF (HAL bị Anubis PoW) | T02 | Metadata & trích dẫn chính thức | metadata xác minh, nội dung [chưa xác minh]
+C6 | Trang chính thức LYCOS-IDS2017, README.md & doc/LycoSTand_features.pdf (trong gói commit 65b9f2fe) | https://lycos-ids.univ-lemans.fr/ & https://lycos-ids.univ-lemans.fr/download-lycos-ids2017.html & https://lycos-ids.univ-lemans.fr/result-lycos.html | Có (đọc trực tiếp 2026-12-12) | T02, T07, T13 | Xác nhận nguồn gốc LycoSTand, danh sách 82 đặc trưng LycoSTand, giấy phép, bảng kết quả kiểm thử công bố | Đã xác minh trực tiếp
+C7 | Trang chính thức UNB CIC-IDS2017 | https://www.unb.ca/cic/datasets/ids-2017.html | Có (đọc trực tiếp 2026-12-12) | T02 | Xác nhận giấy phép, yêu cầu trích dẫn Sharafaldin et al. (2018), mô tả kịch bản 5 ngày | Đã xác minh trực tiếp
+
+[BỔ SUNG MỤC D - THÊM PYARROW | SHOR-3/T02]
+pyarrow | 24.0.0 | PyPI (qua uv.lock, cache trên D:\Exposing Shortcut Learning in NIDS\.uv-cache) | 2026-12-12 | SHOR-3/T02
+
+[BỔ SUNG MỤC E - NGUỒN GỐC SỐ LIỆU T02 | SHOR-3/T02]
+E0-CIC | Tổng dòng thô CIC-IDS2017 (all / all-NaN / non-empty) | 3,119,345 / 288,602 / 2,830,743 (85 cột, 8 file) | results/T02/dataset_manifest.csv & results/T02/datacard_cicids2017.md | SHOR-3/T02 | N/A | 1f18af7 | Bài gốc Rosay et al.: [chưa xác minh] trực tiếp; khớp sơ bộ mốc >280.000 dòng rỗng (kiểm chứng chính thức ở T03)
+E0-LYCOS | Tổng dòng LYCOS-IDS2017 (raw LycoSTand / sau labelling.py) | 2,090,609 / 1,837,498 (83 cột, 5 file) | results/T02/dataset_manifest.csv & results/T02/datacard_lycosids2017.md | SHOR-3/T02 | N/A | 1f18af7 | Bài gốc Rosay et al.: [chưa xác minh] trực tiếp (AC2=PARTIAL); khớp danh sách đặc trưng LycoSTand_features.pdf
+
+[BỔ SUNG MỤC B - DỮ LIỆU SAU LÀM SẠCH T03 | SHOR-4/T03]
+B4 | data/processed/t03_clean/cicids2017/*.parquet (8 file nén zstd) | SHOR-4/T03 | data/processed/cicids2017/*.parquet | src/t03_clean.py | c082ed0 | 2,827,876 | 85 | xem results/T03/cleaned_manifest.csv | CIC-IDS2017 sau strip 70/85 tên cột, loại 288,602 dòng rỗng hoàn toàn, 1,358 dòng NaN và 1,509 dòng Infinity (0 NaN, 0 Inf)
+B5 | data/processed/t03_clean/lycos/*.parquet (5 file nén zstd) | SHOR-4/T03 | data/processed/lycos/parquet/*.parquet | src/t03_clean.py | c082ed0 | 1,837,498 | 83 | xem results/T03/cleaned_manifest.csv | LYCOS-IDS2017 sau kiểm tra strip tên cột (0 đổi tên) và loại rỗng/NaN/Inf (0 dòng bị loại; 0 NaN, 0 Inf)
+
+[BỔ SUNG MỤC E - NGUỒN GỐC SỐ LIỆU T03 | SHOR-4/T03]
+E1-measured | Số mẫu rỗng hoàn toàn (all-NaN) CIC-IDS2017 | 288,602 (toàn bộ ở Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX) | results/T03/cleaning_log_summary.csv & results/T03/nan_inf_breakdown.json | SHOR-4/T03 | N/A | c082ed0 | Khớp mốc báo cáo (> 280.000), không DISCREPANCY
+E1-CIC-clean | Số dòng CIC-IDS2017 sau làm sạch T03 | 2,827,876 (gốc 3,119,345; bỏ 288,602 rỗng, 1,358 NaN ở Flow Bytes/s [cùng 1,358 dòng cũng Inf ở Flow Packets/s], 1,509 Inf còn lại ở Flow Bytes/s & Flow Packets/s) | results/T03/cleaning_log_summary.csv | SHOR-4/T03 | N/A | c082ed0 | Đã xác minh thực đo
+E1-LYCOS-clean | Số dòng LYCOS-IDS2017 sau làm sạch T03 | 1,837,498 (0 rỗng, 0 NaN, 0 Inf) | results/T03/cleaning_log_summary.csv | SHOR-4/T03 | N/A | c082ed0 | Đã xác minh thực đo
+
+[BỔ SUNG MỤC B - DỮ LIỆU SAU LOẠI PHƯƠNG SAI 0 T04 | SHOR-5/T04]
+B6 | data/processed/t04_no_zero_var/cicids2017/*.parquet (8 file nén zstd) | SHOR-5/T04 | data/processed/t03_clean/cicids2017/*.parquet | src/t04_zero_variance.py | e5be543 | 2,827,876 | 77 | xem results/T04/t04_manifest.csv | CIC-IDS2017 sau loại 8 cột phương sai 0 (Bwd PSH Flags, Bwd URG Flags, 6 cột Bulk); còn 0 cột phương sai 0
+B7 | data/processed/t04_no_zero_var/lycos/*.parquet (5 file nén zstd) | SHOR-5/T04 | data/processed/t03_clean/lycos/*.parquet | src/t04_zero_variance.py | e5be543 | 1,837,498 | 80 | xem results/T04/t04_manifest.csv | LYCOS-IDS2017 sau loại 3 cột URG phương sai 0 (flag_urg, fwd_flag_urg, bwd_flag_urg); còn 0 cột phương sai 0
+
+[BỔ SUNG MỤC E - NGUỒN GỐC SỐ LIỆU T04 | SHOR-5/T04]
+E-T04-CIC | Số cột phương sai 0 CIC-IDS2017 | 8 cột (Bwd PSH Flags, Bwd URG Flags, Fwd Avg Bytes/Bulk, Fwd Avg Packets/Bulk, Fwd Avg Bulk Rate, Bwd Avg Bytes/Bulk, Bwd Avg Packets/Bulk, Bwd Avg Bulk Rate; toàn bộ hằng 0.0; 85 -> 77 cột) | results/T04/column_variance_cic.csv & results/T04/zero_variance_summary.json | SHOR-5/T04 | N/A | e5be543 | Khớp báo cáo (8 cột), không DISCREPANCY
+E-T04-LYCOS | Số cột phương sai 0 LYCOS-IDS2017 | 3 cột (flag_urg, fwd_flag_urg, bwd_flag_urg; toàn bộ hằng 0.0; 83 -> 80 cột) | results/T04/column_variance_lycos.csv & results/T04/zero_variance_summary.json | SHOR-5/T04 | N/A | e5be543 | Khớp báo cáo (3 cột URG), không DISCREPANCY
+
+[BỔ SUNG MỤC B - BẢNG PHỤ TIMESTAMP VÀ SCHEMA CỘT T05 (KHÔNG NHÂN BẢN MA TRẬN) | SHOR-6/T05]
+B8 | data/processed/t05_aux/cic_timestamp_aux.parquet (nén zstd, bảng phụ) | SHOR-6/T05 | data/processed/t04_no_zero_var/cicids2017/*.parquet | src/t05_drop_identifiers.py | 8870898 | 2,827,876 | 7 | 1782f24e | Bảng phụ chỉ mục dòng + timestamp_raw + timestamp_epoch_us (chuẩn hóa 12h ADT -> 24h UTC) + label_raw cho CIC-IDS2017 (không nhân bản ma trận X 70 cột)
+B9 | data/processed/t05_aux/lycos_timestamp_aux.parquet (nén zstd, bảng phụ) | SHOR-6/T05 | data/processed/t04_no_zero_var/lycos/*.parquet | src/t05_drop_identifiers.py | 8870898 | 1,837,498 | 7 | 8595d2a2 | Bảng phụ chỉ mục dòng + timestamp_raw + timestamp_epoch_us (Unix epoch us gốc) + label_raw cho LYCOS-IDS2017 (không nhân bản ma trận X 73 cột)
+
+[BỔ SUNG MỤC E - NGUỒN GỐC SỐ LIỆU T05 | SHOR-6/T05]
+E-T05-schema | Số đặc trưng X sau tách 6 cột định danh/Timestamp và 1 cột nhãn | CIC-IDS2017: 70 đặc trưng X (loại Flow ID, Source IP, Source Port, Destination IP, Destination Port, Timestamp, Label); LYCOS-IDS2017: 73 đặc trưng X (loại flow_id, src_addr, src_port, dst_addr, dst_port, timestamp, label) | results/T05/feature_schema.json & results/T05/t05_report.md | SHOR-6/T05 | N/A | 8870898 | Đã xác minh bằng 36/36 test tự động (gồm chặn chủ động 14 tên cột định danh/nhãn)
+
+[BỔ SUNG MỤC B - BẢNG PHỤ NHÃN 6 NHÓM T06 (KHÔNG GHI ĐÈ T05, KHÔNG NHÂN BẢN MA TRẬN) | SHOR-7/T06]
+B10 | data/processed/t06_aux/cic_labels_aux.parquet (nén zstd, bảng phụ) | SHOR-7/T06 | data/processed/t05_aux/cic_timestamp_aux.parquet | src/t06_sync_labels.py | 07b0a51 | 2,827,876 (keep=2,519,941) | 10 | 8763ef35 | Bảng phụ nhãn 6 nhóm CIC-IDS2017 (loại 307,924 dòng Thứ Năm >= 15:00 UTC gồm 36 Infiltration, và 11 dòng Heartbleed đang chờ duyệt DISCREPANCY [B])
+B11 | data/processed/t06_aux/lycos_labels_aux.parquet (nén zstd, bảng phụ) | SHOR-7/T06 | data/processed/t05_aux/lycos_timestamp_aux.parquet | src/t06_sync_labels.py | 07b0a51 | 1,837,498 (keep=1,837,487) | 10 | 1fb4fc2c | Bảng phụ nhãn 6 nhóm LYCOS-IDS2017 (0 cắt thêm Thứ Năm vì labelling.py đã cắt >= 15:00 UTC; loại 11 dòng heartbleed đang chờ duyệt DISCREPANCY [B])
+
+[BỔ SUNG MỤC E & F - NGUỒN GỐC SỐ LIỆU T06 VÀ CẬP NHẬT F8 | SHOR-7/T06]
+E-T06-CIC | Phân bố 6 lớp CIC-IDS2017 sau đồng bộ & cắt Thứ Năm >= 15:00 UTC | Tổng giữ=2,519,941 (Benign=1,963,432; DoS/DDoS=379,737; PortScan=158,804; Brute Force=13,832; Web Attack=2,180; Bot=1,956); loại=307,935 (307,924 Thứ Năm >= 15:00 UTC gồm 36 Infiltration + 11 Heartbleed DISCREPANCY) | results/T06/class_distribution_before_after.csv & results/T06/t06_report.md | SHOR-7/T06 | N/A | 07b0a51 | Phát hiện DISCREPANCY Heartbleed (11 mẫu), chờ duyệt [B]
+E-T06-LYCOS | Phân bố 6 lớp LYCOS-IDS2017 sau đồng bộ | Tổng giữ=1,837,487 (Benign=1,395,675; DoS/DDoS=271,976; PortScan=160,106; Brute Force=6,962; Web Attack=2,033; Bot=735); loại=11 (11 heartbleed DISCREPANCY; 0 cắt thêm Thứ Năm) | results/T06/class_distribution_before_after.csv & results/T06/t06_report.md | SHOR-7/T06 | N/A | 07b0a51 | Phát hiện DISCREPANCY heartbleed (11 mẫu), chờ duyệt [B]
+F8-checked | Infiltration và lưu lượng chiều Thứ Năm bị loại; LYCOS không đánh giá được kịch bản này | T06 | đã kiểm tra | Đã đồng nhất ngưỡng cắt Thứ Năm >= 2017-07-06 15:00:00 UTC (1499353200000000 us) trên cả CIC (loại 307,924 dòng gồm 36 Infiltration) và LYCOS (đã loại 249,046 dòng ở T02)
+
+[BỔ SUNG MỤC B - BẢNG PHỤ ÁNH XẠ ĐẶC TRƯNG & CỜ LỖI T07 (KHÔNG GHI ĐÈ T05/T06, KHÔNG NHÂN BẢN MA TRẬN) | SHOR-8/T07]
+B12 | data/processed/t07_aux/feature_mapping.parquet (nén zstd, bảng phụ) | SHOR-8/T07 | results/T05/feature_schema.json + data/processed/t06_aux/ + data/processed/t04_no_zero_var/ | src/t07_feature_mapping.py | 07f4b60 | 79 | 14 | 7c260cb1 | Từ điển ánh xạ 1-1 bao phủ 70/70 đặc trưng CIC và 73/73 đặc trưng LYCOS (64 cặp 1-1, 4 trùng CIC, 2 CIC unmapped, 7 LYCOS unmapped do CIC zero-var, 2 LYCOS-only)
+B13 | data/processed/t07_aux/error_flags.parquet (nén zstd, bảng phụ) | SHOR-8/T07 | results/T07/mapping.csv | src/t07_feature_mapping.py | 07f4b60 | 44 | 7 | 2aeda5a9 | Bảng phụ cờ lỗi đặc trưng trích từ kiểm kê thực nghiệm T07
+
+[BỔ SUNG MỤC E & F - NGUỒN GỐC SỐ LIỆU T07 (E3) VÀ CẬP NHẬT F2, F7 | SHOR-8/T07]
+E3-measured | Số đặc trưng tính sai CIC-IDS2017 (có bằng chứng thực nghiệm trực tiếp) | 33 (26 đặc trưng CIC hoạt động T05 + 7 đặc trưng CIC phương sai 0 T04 có đối ứng LYCOS khác 0; lệch -1 so với mốc 34; danh sách đủ 34 cột từ PDF Rosay 2022 giữ [chưa xác minh]) | results/T07/mapping.csv & results/T07/error_flags_config.json | SHOR-8/T07 | N/A | 07f4b60 | DISCREPANCY-T07-BUGGY-COUNT-34 chờ duyệt [B]
+F2-checked | Tên cột LYCOS trong báo cáo (sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean) có thể không khớp tên cột thật | T07 | đã kiểm tra | Xác nhận DISCREPANCY-T07-LYCOS-NAMES: 0/5 tên tồn tại trong LYCOS; tên thật là fwd_pkt_len_tot, fwd_iat_mean, fwd_pkt_len_mean, fwd_pkt_hdr_len_tot, iat_mean (CSV dùng flag_SYN viết hoa)
+F7-checked | Danh sách lỗi tính đặc trưng chưa cộng đủ 34 | T07 | đã kiểm tra | Xác nhận DISCREPANCY-T07-BUGGY-COUNT-34: thực nghiệm trực tiếp chứng minh 33 đặc trưng lỗi (26 hoạt động + 7 zero-var T04); toàn văn PDF Rosay 2022 chưa đọc được do Anubis PoW -> chờ duyệt [B]
+
+[BỔ SUNG MỤC B - BẢNG CHỈ MỤC CHIA TẬP T08 (KHÔNG NHÂN BẢN MA TRẬN) | SHOR-9/T08]
+B14 | data/processed/t08_split/cic_split_indices.parquet (nén zstd, bảng chỉ mục) | SHOR-9/T08 | data/processed/t06_aux/cic_labels_aux.parquet | src/t08_split.py | 70d3eaf | 2,519,941 | 8 | 388253a4 | Chỉ mục Intra-class Chronological 80/20 (train=2,015,950; test=503,991; overlap=0) và 5-Fold StratifiedKFold (seed=42) cho CIC-IDS2017
+B15 | data/processed/t08_split/lycos_split_indices.parquet (nén zstd, bảng chỉ mục) | SHOR-9/T08 | data/processed/t06_aux/lycos_labels_aux.parquet | src/t08_split.py | 70d3eaf | 1,837,487 | 8 | 78796bde | Chỉ mục Intra-class Chronological 80/20 (train=1,469,987; test=367,500; overlap=0; 6/6 lớp strict_lt=True) và 5-Fold StratifiedKFold (seed=42) cho LYCOS-IDS2017
+
+[BỔ SUNG MỤC E - NGUỒN GỐC SỐ LIỆU T08 | SHOR-9/T08]
+E-T08-split | Kích thước train/test 80/20 và lớp thiểu số tập test | CIC: train=2,015,950 / test=503,991 (Bot=392, Web Attack=436, Brute Force=2,767; overlap=0; 6/6 max<=min); LYCOS: train=1,469,987 / test=367,500 (Bot=147, Web Attack=407, Brute Force=1,393; overlap=0; 6/6 strict max<min) | results/T08/split_summary.csv & results/T08/leakage_audit.json | SHOR-9/T08 | 42 (5-fold) | 70d3eaf | Đang dừng tại CHECKPOINT duyệt split
+
+[BỔ SUNG MỤC B & E - 3 MỤC BỔ SUNG CHỐT CHECKPOINT T08 | SHOR-9/T08]
+B16 | data/processed/t08_split/boundary_tie_rows.parquet (nén zstd, bảng chỉ mục) | SHOR-9/T08 | data/processed/t08_split/cic_split_indices.parquet & lycos_split_indices.parquet | src/t08_split.py | shor-9-split | 52,018 (CIC=52,018: train=35,110, test=16,908; LYCOS=0) | 8 | 61d3a2ad | Danh sách chỉ mục row_id các luồng cùng phút biên 80/20 trên CIC (không nhân bản ma trận, 390.55 KiB) dùng cho sensitivity check ở T10/T11
+E-T08-checkpoint | Chốt CHECKPOINT T08 kèm 3 bổ sung bắt buộc | Giữ nguyên floor(0.8 * n_class) (cic_split_indices=388253a4, lycos_split_indices=78796bde); lưu boundary_tie_rows.parquet (61d3a2ad, 52,018 dòng CIC); ghi chú rủi ro LYCOS Bot=147 và đề xuất bootstrap 95% CI cho F1 lớp Bot ở T10 | results/T08/t08_report.md (67dc7aab) & results/T08/leakage_audit.json (7cf0be37) | SHOR-9/T08 | 42 | shor-9-split | Người dùng đã duyệt CHECKPOINT T08

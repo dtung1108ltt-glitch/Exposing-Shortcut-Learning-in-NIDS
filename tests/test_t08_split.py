@@ -78,3 +78,28 @@ def test_t08_disk_budget_and_prior_aux_untouched() -> None:
     assert (PROJECT_ROOT / "data/processed/t05_aux/cic_timestamp_aux.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t06_aux/cic_labels_aux.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t07_aux/feature_mapping.parquet").is_file()
+
+
+def test_t08_three_checkpoint_additions() -> None:
+    tie_p = PROJECT_ROOT / "data" / "processed" / "t08_split" / "boundary_tie_rows.parquet"
+    assert tie_p.is_file()
+    pf = pq.ParquetFile(tie_p)
+    assert pf.metadata.row_group(0).column(0).compression.upper() == "ZSTD"
+    tie_df = pd.read_parquet(tie_p)
+    # Sum of boundary ties across 5 CIC classes = (366+798)+(1036+5328)+(33639+10729)+(66+24)+(3+29) = 52,018
+    assert len(tie_df) == 52_018
+    assert int((tie_df["dataset"] == "CIC-IDS2017").sum()) == 52_018
+    assert int((tie_df["dataset"] == "LYCOS-IDS2017").sum()) == 0
+    assert tie_df["row_id"].is_unique
+
+    report_text = (RESULTS_T08 / "t08_report.md").read_text(encoding="utf-8")
+    expected_sentence = (
+        "CIC có boundary_tie do Timestamp độ phân giải 1 phút; đã thỏa max(train) <= min(test) "
+        "nhưng không strict <; sẽ báo cáo sensitivity check ở T10/T11 (loại luồng cùng phút biên) "
+        "để đánh giá ảnh hưởng rò rỉ tinh vi"
+    )
+    assert expected_sentence in report_text
+    assert "boundary_tie_rows.parquet" in report_text
+    assert "LYCOS Bot = 147" in report_text
+    assert "bootstrap" in report_text.lower()
+

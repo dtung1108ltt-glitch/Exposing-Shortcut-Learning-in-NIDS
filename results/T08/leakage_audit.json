@@ -276,5 +276,44 @@
         "boundary_tie_test": 0
       }
     ]
+  },
+  "boundary_tie_rows": {
+    "path": "data/processed/t08_split/boundary_tie_rows.parquet",
+    "sha256": "61d3a2ad814b84af2a57eba7a6aedab1902d5e794c88c7edb6c127621f191bcf",
+    "size_bytes": 399923,
+    "size_kb": 390.55,
+    "total_rows": 52018,
+    "train_rows": 35110,
+    "test_rows": 16908,
+    "by_dataset": {
+      "CIC-IDS2017": 52018,
+      "LYCOS-IDS2017": 0
+    },
+    "by_class_cic": {
+      "Benign": {
+        "train": 366,
+        "test": 798
+      },
+      "DoS/DDoS": {
+        "train": 1036,
+        "test": 5328
+      },
+      "PortScan": {
+        "train": 33639,
+        "test": 10729
+      },
+      "Brute Force": {
+        "train": 66,
+        "test": 24
+      },
+      "Web Attack": {
+        "train": 3,
+        "test": 29
+      },
+      "Bot": {
+        "train": 0,
+        "test": 0
+      }
+    }
   }
 }
