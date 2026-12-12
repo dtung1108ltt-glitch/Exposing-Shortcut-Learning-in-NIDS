@@ -1,4 +1,4 @@
-"""Automated verification tests for SHOR-12 / T11 LightGBM baseline (5 seeds)."""
+"""Automated verification tests for SHOR-12 / T11 stabilized LightGBM baseline (5 seeds)."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from src.t10_xgboost import SEEDS
 from src.utils import PROJECT_ROOT
 
 RESULTS_T11 = PROJECT_ROOT / "results" / "T11"
+RESULTS_T11_UNSTABLE = PROJECT_ROOT / "results" / "T11_default_unstable"
 AUX_T11 = PROJECT_ROOT / "data" / "processed" / "t11_aux"
 
 
@@ -22,6 +23,8 @@ def test_t11_artifacts_exist() -> None:
         "bot_bootstrap_ci.csv",
         "boundary_tie_sensitivity.csv",
         "xgb_vs_lgb_comparison.csv",
+        "three_way_comparison.csv",
+        "leaf_stability_audit.json",
         "confusion_matrices.json",
         "models_manifest.csv",
         "t11_report.md",
@@ -30,6 +33,9 @@ def test_t11_artifacts_exist() -> None:
         p = RESULTS_T11 / fname
         assert p.is_file(), f"Missing T11 artifact: {p}"
         assert p.stat().st_size > 0, f"Empty T11 artifact: {p}"
+    # Default unstable archive must remain intact
+    assert (RESULTS_T11_UNSTABLE / "discrepancy_lgb_explosion.json").is_file()
+    assert (RESULTS_T11_UNSTABLE / "metrics_summary_5seeds.csv").is_file()
 
 
 def test_t11_all_5_seeds_saved_and_no_test_tuning() -> None:
@@ -37,6 +43,12 @@ def test_t11_all_5_seeds_saved_and_no_test_tuning() -> None:
     assert cfg["params"]["seeds"] == SEEDS
     assert cfg["params"]["test_used_for_tuning_or_early_stopping"] is False
     assert cfg["params"]["appendices_removed"] is False
+    assert cfg["stability_config"] == {
+        "reg_lambda": 1.0,
+        "max_delta_step": 1.0,
+        "min_sum_hessian_in_leaf": 1.0,
+    }
+    assert len(cfg["stability_rationale"]) > 30
     hp = cfg["params"]["hyperparameters"]
     assert hp["num_leaves"] == 31
     assert hp["learning_rate"] == 0.05
@@ -58,12 +70,21 @@ def test_t11_all_5_seeds_saved_and_no_test_tuning() -> None:
         assert p.is_file(), f"Missing T11 aux file: {p}"
         assert p.stat().st_size == int(m["size_bytes"])
 
+    # Verify all 10 models built exact 400 rounds (2,400 trees) and valid probabilities
     for ds_slug, exp_test_n in (("cic", 503_991), ("lycos", 367_500)):
-        proba = np.load(AUX_T11 / "preds" / f"lgb_{ds_slug}_seed42_test_proba.npy")
-        assert proba.shape == (exp_test_n, 6)
-        assert np.allclose(proba.sum(axis=1), 1.0, atol=1e-4)
-        booster = lgb.Booster(model_file=str(AUX_T11 / "models" / f"lgb_{ds_slug}_seed42.txt"))
-        assert booster.num_trees() == 400 * 6
+        for sd in SEEDS:
+            proba = np.load(AUX_T11 / "preds" / f"lgb_{ds_slug}_seed{sd}_test_proba.npy")
+            assert proba.shape == (exp_test_n, 6)
+            assert np.allclose(proba.sum(axis=1), 1.0, atol=1e-4)
+            booster = lgb.Booster(model_file=str(AUX_T11 / "models" / f"lgb_{ds_slug}_seed{sd}.txt"))
+            assert booster.num_trees() == 400 * 6
+
+    # Verify 0 leaves |value| > 50 across all 10 models
+    audit = json.loads((RESULTS_T11 / "leaf_stability_audit.json").read_text(encoding="utf-8"))
+    assert audit["pass_checks"]["all_10_models_400_rounds"] is True
+    assert audit["pass_checks"]["zero_leaves_gt_50"] is True
+    assert audit["pass_checks"]["total_leaves_gt_50"] == 0
+    assert audit["pass_checks"]["bot_ci_nonzero_both"] is True
 
 
 def test_t11_bootstrap_sensitivity_and_xgb_comparison_valid() -> None:
@@ -72,7 +93,11 @@ def test_t11_bootstrap_sensitivity_and_xgb_comparison_valid() -> None:
     assert len(brows) == 10
     for r in brows:
         assert int(r["n_bootstrap"]) >= 1000
-        assert 0.0 <= float(r["bot_f1_ci_lower_95"]) <= float(r["bot_f1_point"]) <= float(r["bot_f1_ci_upper_95"]) <= 1.0
+        lo = float(r["bot_f1_ci_lower_95"])
+        pt = float(r["bot_f1_point"])
+        hi = float(r["bot_f1_ci_upper_95"])
+        assert 0.0 <= lo <= pt <= hi <= 1.0
+        assert hi > 0.0, f"Bot F1 CI still collapsed to 0 on {r['dataset']} seed {r['seed']}"
 
     with (RESULTS_T11 / "boundary_tie_sensitivity.csv").open("r", encoding="utf-8", newline="") as f:
         srows = list(csv.DictReader(f))
@@ -86,7 +111,10 @@ def test_t11_bootstrap_sensitivity_and_xgb_comparison_valid() -> None:
 
     with (RESULTS_T11 / "xgb_vs_lgb_comparison.csv").open("r", encoding="utf-8", newline="") as f:
         crows = list(csv.DictReader(f))
-    assert len(crows) == 24  # 12 rows x 2 datasets
+    assert len(crows) == 24
+    with (RESULTS_T11 / "three_way_comparison.csv").open("r", encoding="utf-8", newline="") as f:
+        trows = list(csv.DictReader(f))
+    assert len(trows) == 24
 
 
 def test_t11_disk_budget_and_prior_aux_untouched() -> None:

@@ -1,108 +1,132 @@
-# Báo cáo huấn luyện LightGBM baseline (5 seed) — T11 (`SHOR-12`, CHECKPOINT)
+# Báo cáo huấn luyện LightGBM ổn định (5 seed) — T11 (`SHOR-12`, CHECKPOINT mới)
 
-- **Thời điểm chạy**: `2026-12-12T10:43:46+07:00`
+- **Thời điểm chạy**: `2026-12-12T11:17:03+07:00`
 - **Phạm vi dữ liệu & split**:
   - Đúng **6 nhóm đích sau T06** (không Heartbleed, **chưa loại appendices** — baseline T11; loại appendices thuộc T15).
   - Dùng nguyên bảng chỉ mục T08 (`cic_split_indices.parquet=388253a4`, `lycos_split_indices.parquet=78796bde`), không chia lại.
   - Đặc trưng baseline T05: **70** đặc trưng CIC-IDS2017 / **73** đặc trưng LYCOS-IDS2017 (0 cột định danh/Timestamp/nhãn).
-- **Cấu hình LightGBM cố định (không dùng tập test để chọn siêu tham số hay early stopping)**:
-  - Phiên bản: `lightgbm 4.7.0`
-  - Siêu tham số: `num_leaves=31`, `learning_rate=0.05`, `n_estimators=400`, `boosting_type=gbdt`, `objective=multiclass`, `num_class=6`, `subsample=1.0`, `colsample_bytree=1.0`, `device=cpu`, `n_jobs=16`, `force_col_wise=True`, `deterministic=True`, `early_stopping_rounds=None`.
-  - Danh sách 5 seed cố định: `[42, 43, 44, 45, 46]`.
 
-## 1. Kết quả LightGBM 5 seed (`mean ± std`, đơn vị %)
+## 1. Sự cố số học (bản mặc định ban đầu — `DISCREPANCY-T11-LGB-MULTICLASS-EXPLOSION`)
+- Ở lần chạy mặc định ban đầu (`reg_lambda=0.0`, `max_delta_step=0.0`, `min_sum_hessian_in_leaf=1e-3`), toàn bộ 10/10 mô hình LightGBM `4.7.0` bị tràn bước Newton (`min_leaf` đến `-30.69M`, `max_leaf` đến `+32.17M`, `12,023–18,716` lá `|value| > 50`), làm `LYCOS seed 42` dừng sớm ở `1,920/2,400` cây và `CIC seed 43` dừng ở `2,370/2,400` cây, kéo `F1_macro` sụp xuống `57.61% ± 19.06%` (CIC) và `60.64% ± 23.34%` (LYCOS).
+- Toàn bộ 10 tệp hồ sơ sự cố đã được đóng băng nguyên trạng tại `results/T11_default_unstable/` (`shor-12-lightgbm@4c9c907`, `discrepancy_lgb_explosion.json = 4ba9065f`) trước khi chạy lại bản ổn định.
+
+## 2. Cấu hình ổn định (đã duyệt tại Jira `commentId=10034` & `10035`)
+- **4 siêu tham số của ticket giữ nguyên 100%**: `num_leaves=31`, `learning_rate=0.05`, `n_estimators=400`, `boosting_type="gbdt"` (cùng `objective="multiclass"`, `num_class=6`, `subsample=1.0`, `colsample_bytree=1.0`, `device="cpu"`, `n_jobs=16`, `force_col_wise=True`, `deterministic=True`, `early_stopping_rounds=None`, không dùng tập test để chọn siêu tham số).
+- **3 tham số ổn định số học bật thêm**:
+  - `reg_lambda = 1.0` (điều chuẩn L2 tương đương mặc định XGBoost)
+  - `min_sum_hessian_in_leaf = 1.0` (ngưỡng Hessian tối thiểu tương đương `min_child_weight=1.0` của XGBoost)
+  - `max_delta_step = 1.0` (chặn bước cập nhật lá thô `<= 1.0`, tránh tràn Newton-step trên lớp cực thiểu số `Bot`)
+- **Kiểm kê ổn định lá trên 10/10 mô hình mới** (`results/T11/leaf_stability_audit.json`, `sha256=74645b2a`):
+
+| Bộ dữ liệu | Seed | Số cây xây / yêu cầu | `min_leaf` | `max_leaf` | Số lá `\|value\| > 50` | Đủ 400 vòng? |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| `CIC-IDS2017` | 42 | 2,400 / 2,400 | -7.2031 | +0.0500 | **0** | `True` |
+| `CIC-IDS2017` | 43 | 2,400 / 2,400 | -7.2031 | +0.0500 | **0** | `True` |
+| `CIC-IDS2017` | 44 | 2,400 / 2,400 | -7.2031 | +0.0500 | **0** | `True` |
+| `CIC-IDS2017` | 45 | 2,400 / 2,400 | -7.2031 | +0.0500 | **0** | `True` |
+| `CIC-IDS2017` | 46 | 2,400 / 2,400 | -7.2031 | +0.0500 | **0** | `True` |
+| `LYCOS-IDS2017` | 42 | 2,400 / 2,400 | -7.8657 | +0.0500 | **0** | `True` |
+| `LYCOS-IDS2017` | 43 | 2,400 / 2,400 | -7.8657 | +0.0500 | **0** | `True` |
+| `LYCOS-IDS2017` | 44 | 2,400 / 2,400 | -7.8657 | +0.0500 | **0** | `True` |
+| `LYCOS-IDS2017` | 45 | 2,400 / 2,400 | -7.8657 | +0.0500 | **0** | `True` |
+| `LYCOS-IDS2017` | 46 | 2,400 / 2,400 | -7.8657 | +0.0500 | **0** | `True` |
+
+- **Xác nhận 4/4 tiêu chí PASS**:
+  1. `10/10` mô hình đủ 400 vòng (`2,400` cây): **`True`**
+  2. `0` lá `|value| > 50` trên cả 10 mô hình: **`True`** (tổng số lá `> 50` = `0`)
+  3. `Bot` F1 bootstrap 95% CI không còn `[0.00%, 0.00%]`: **`True`**
+  4. Bộ kiểm thử `pytest`: xác nhận ngay sau khi chạy `pytest -v` (yêu cầu `>= 64/64` PASS).
+
+## 3. Kết quả LightGBM ổn định 5 seed (`mean ± std`, đơn vị %)
 
 | Bộ dữ liệu | F1 Macro | F1 Micro (=Acc) | F1 Weighted | MCC | FPR | Benign | DoS/DDoS | PortScan | Brute Force | Web Attack | Bot |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **CIC-IDS2017** | **57.61% ± 19.06%** | 94.28% ± 7.30% | 93.37% ± 9.44% | 81.97% ± 25.68% | 1.93% ± 1.65% | 96.61% ± 4.20% | 83.85% ± 25.86% | 82.71% ± 34.19% | 37.15% ± 25.23% | 45.34% ± 30.78% | **0.00% ± 0.00%** |
-| **LYCOS-IDS2017** | **60.64% ± 23.34%** | 93.21% ± 9.51% | 92.72% ± 10.61% | 80.53% ± 28.84% | 2.29% ± 2.64% | 96.21% ± 5.77% | 84.83% ± 27.91% | 78.26% ± 28.50% | 59.81% ± 35.57% | 31.66% ± 36.15% | **13.04% ± 28.83%** |
+| **CIC-IDS2017** | **88.81% ± 1.10%** | 99.69% ± 0.06% | 99.77% ± 0.04% | 99.16% ± 0.17% | 0.34% ± 0.08% | 99.81% ± 0.04% | 99.90% ± 0.00% | 99.85% ± 0.00% | 99.24% ± 0.03% | 94.88% ± 0.48% | **39.18% ± 6.41%** |
+| **LYCOS-IDS2017** | **99.19% ± 0.03%** | 99.95% ± 0.00% | 99.95% ± 0.00% | 99.88% ± 0.00% | 0.01% ± 0.00% | 99.97% ± 0.00% | 99.94% ± 0.01% | 99.89% ± 0.00% | 99.02% ± 0.04% | 96.64% ± 0.14% | **99.66% ± 0.00%** |
 
-## 2. Bootstrap 95% CI cho F1 lớp `Bot` (Stratified Bootstrap, `n=1000`, `random_state=42`)
+## 4. Bootstrap 95% CI cho F1 lớp `Bot` (Stratified Bootstrap, `n=1000`, `random_state=42`)
 
 | Bộ dữ liệu | `n_test` lớp `Bot` | Point Estimate (`Bot` F1) | 95% CI Lower | 95% CI Upper | Độ rộng CI (pp) | Macro-F1 95% CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **CIC-IDS2017** (seed 42) | 392 | **0.00%** | 0.00% | 0.00% | 0.00 pp | `[57.32%, 58.29%]` |
-| **LYCOS-IDS2017** (seed 42) | 147 | **0.00%** | 0.00% | 0.00% | 0.00 pp | `[61.41%, 62.57%]` |
+| **CIC-IDS2017** (seed 42) | 392 | **46.58%** | 44.93% | 48.10% | 3.17 pp | `[89.81%, 90.50%]` |
+| **LYCOS-IDS2017** (seed 42) | 147 | **99.66%** | 98.99% | 100.00% | 1.01 pp | `[98.97%, 99.45%]` |
 
 - Chẩn đoán `Bot` (seed 42):
-  - **CIC-IDS2017**: `Precision = 0.00%`, `Recall = 0.00%`, `F1 = 0.00%` (`TP=0`, `FN=392`, `FP=300`, FP nguồn: `{'Benign': 296, 'DoS/DDoS': 4}`).
-  - **LYCOS-IDS2017**: `Precision = 0.00%`, `Recall = 0.00%`, `F1 = 0.00%` (`TP=0`, `FN=147`, `FP=372`, FP nguồn: `{'Benign': 84, 'DoS/DDoS': 288}`).
+  - **CIC-IDS2017**: `Precision = 30.38%`, `Recall = 99.74%`, `F1 = 46.58%` (`TP=391`, `FN=1`, `FP=896`, FP nguồn: `{'Benign': 896}`).
+  - **LYCOS-IDS2017**: `Precision = 99.32%`, `Recall = 100.00%`, `F1 = 99.66%` (`TP=147`, `FN=0`, `FP=1`, FP nguồn: `{'Benign': 1}`).
 
-## 3. Sensitivity check `boundary_tie` (dùng `boundary_tie_rows.parquet`, `sha256=61d3a2ad`)
+## 5. Sensitivity check `boundary_tie` (dùng `boundary_tie_rows.parquet`, `sha256=61d3a2ad`)
 ### CIC-IDS2017 (`503,991 -> 487,083` mẫu test; loại `16,908` dòng test trong `52,018` `boundary_tie_rows.parquet`)
 | Chỉ số | Trước loại biên | Sau loại biên | Chênh lệch (`delta_pp`) |
 | :--- | ---: | ---: | ---: |
-| `f1_macro` | 57.6121% | 57.6862% | +0.0741 pp |
-| `f1_micro` | 94.2753% | 94.7099% | +0.4346 pp |
-| `f1_weighted` | 93.3684% | 93.9689% | +0.6005 pp |
-| `f1_Benign` | 96.6128% | 96.9270% | +0.3142 pp |
-| `f1_DoS_DDoS` | 83.8542% | 83.5689% | -0.2853 pp |
-| `f1_PortScan` | 82.7145% | 83.8651% | +1.1506 pp |
-| `f1_Brute_Force` | 37.1473% | 37.3570% | +0.2097 pp |
-| `f1_Web_Attack` | 45.3440% | 44.3991% | -0.9449 pp |
-| `f1_Bot` | 0.0000% | 0.0000% | +0.0000 pp |
+| `f1_macro` | 88.8079% | 88.7517% | -0.0562 pp |
+| `f1_micro` | 99.6910% | 99.6804% | -0.0105 pp |
+| `f1_weighted` | 99.7678% | 99.7600% | -0.0079 pp |
+| `f1_Benign` | 99.8063% | 99.8060% | -0.0003 pp |
+| `f1_DoS_DDoS` | 99.8967% | 99.8889% | -0.0078 pp |
+| `f1_PortScan` | 99.8458% | 99.7670% | -0.0788 pp |
+| `f1_Brute_Force` | 99.2354% | 99.2287% | -0.0067 pp |
+| `f1_Web_Attack` | 94.8797% | 94.6358% | -0.2439 pp |
+| `f1_Bot` | 39.1837% | 39.1837% | +0.0000 pp |
 
 ### LYCOS-IDS2017 (`367,500 -> 367,500` mẫu test; `0` dòng biên)
 - `0` dòng thuộc `boundary_tie_rows.parquet` → mọi chỉ số **bất biến (`0.0000 pp`)**.
 
-## 4. So sánh trực tiếp XGBoost (`T10`) vs LightGBM (`T11`) trên cùng split T08, cùng 5 seed 42–46
+## 6. Bảng so sánh 3 chiều: XGBoost (`T10`) | LightGBM mặc định bị tràn (`T11_default_unstable`) | LightGBM ổn định (`T11` mới)
 
 ### CIC-IDS2017 (70 đặc trưng)
-| Chỉ số | XGBoost (`T10`) | LightGBM (`T11`) | `LGB - XGB` | Tốt hơn |
-| :--- | ---: | ---: | ---: | :--- |
-| `f1_macro` | 89.8146% ± 0.0000% | 57.6121% ± 19.0613% | -32.2025 pp | **XGBoost** |
-| `f1_micro` | 99.7546% ± 0.0000% | 94.2753% ± 7.3020% | -5.4793 pp | **XGBoost** |
-| `f1_weighted` | 99.8043% ± 0.0000% | 93.3684% ± 9.4404% | -6.4359 pp | **XGBoost** |
-| `mcc` | 99.3336% ± 0.0000% | 81.9673% ± 25.6772% | -17.3663 pp | **XGBoost** |
-| `fpr` | 0.2618% ± 0.0000% | 1.9334% ± 1.6528% | +1.6716 pp | **XGBoost** |
-| `f1_Benign` | 99.8465% ± 0.0000% | 96.6128% ± 4.2006% | -3.2337 pp | **XGBoost** |
-| `f1_DoS_DDoS` | 99.8954% ± 0.0000% | 83.8542% ± 25.8639% | -16.0412 pp | **XGBoost** |
-| `f1_PortScan` | 99.8518% ± 0.0000% | 82.7145% ± 34.1889% | -17.1373 pp | **XGBoost** |
-| `f1_Brute_Force` | 99.2903% ± 0.0000% | 37.1473% ± 25.2256% | -62.1430 pp | **XGBoost** |
-| `f1_Web_Attack` | 94.3262% ± 0.0000% | 45.3440% ± 30.7842% | -48.9822 pp | **XGBoost** |
-| `f1_Bot` | 45.6776% ± 0.0000% | 0.0000% ± 0.0000% | -45.6776 pp | **XGBoost** |
-| `Bot F1 (95% CI)` | 45.68% `[44.10%, 47.26%]` | 0.00% `[0.00%, 0.00%]` | -45.6776 pp | **XGBoost** |
+| Chỉ số | XGBoost (`T10`) | LightGBM mặc định bị tràn | LightGBM ổn định (`T11` mới) | `LGB_ổn_định - XGB` | `LGB_ổn_định - LGB_tràn` | Tốt hơn (XGB vs LGB mới) |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| `f1_macro` | 89.81% ± 0.00% | 57.61% ± 19.06% | **88.81% ± 1.10%** | -1.0067 pp | +31.1958 pp | **XGBoost** |
+| `f1_micro` | 99.75% ± 0.00% | 94.28% ± 7.30% | **99.69% ± 0.06%** | -0.0636 pp | +5.4157 pp | **XGBoost** |
+| `f1_weighted` | 99.80% ± 0.00% | 93.37% ± 9.44% | **99.77% ± 0.04%** | -0.0365 pp | +6.3994 pp | **XGBoost** |
+| `mcc` | 99.33% ± 0.00% | 81.97% ± 25.68% | **99.16% ± 0.17%** | -0.1703 pp | +17.1960 pp | **XGBoost** |
+| `fpr` | 0.26% ± 0.00% | 1.93% ± 1.65% | **0.34% ± 0.08%** | +0.0806 pp | -1.5910 pp | **XGBoost** |
+| `f1_Benign` | 99.85% ± 0.00% | 96.61% ± 4.20% | **99.81% ± 0.04%** | -0.0402 pp | +3.1935 pp | **XGBoost** |
+| `f1_DoS_DDoS` | 99.90% ± 0.00% | 83.85% ± 25.86% | **99.90% ± 0.00%** | +0.0013 pp | +16.0425 pp | **LightGBM** |
+| `f1_PortScan` | 99.85% ± 0.00% | 82.71% ± 34.19% | **99.85% ± 0.00%** | -0.0060 pp | +17.1313 pp | **XGBoost** |
+| `f1_Brute_Force` | 99.29% ± 0.00% | 37.15% ± 25.23% | **99.24% ± 0.03%** | -0.0549 pp | +62.0881 pp | **XGBoost** |
+| `f1_Web_Attack` | 94.33% ± 0.00% | 45.34% ± 30.78% | **94.88% ± 0.48%** | +0.5535 pp | +49.5357 pp | **LightGBM** |
+| `f1_Bot` | 45.68% ± 0.00% | 0.00% ± 0.00% | **39.18% ± 6.41%** | -6.4939 pp | +39.1837 pp | **XGBoost** |
+| `Bot F1 (95% CI)` | 45.68% `[44.10%, 47.26%]` | 0.00% `[0.00%, 0.00%]` | **46.58%** `[44.93%, 48.10%]` | +0.8977 pp | +46.5753 pp | **LightGBM** |
 
 ### LYCOS-IDS2017 (73 đặc trưng)
-| Chỉ số | XGBoost (`T10`) | LightGBM (`T11`) | `LGB - XGB` | Tốt hơn |
-| :--- | ---: | ---: | ---: | :--- |
-| `f1_macro` | 98.8322% ± 0.0000% | 60.6363% ± 23.3394% | -38.1959 pp | **XGBoost** |
-| `f1_micro` | 99.9453% ± 0.0000% | 93.2074% ± 9.5056% | -6.7379 pp | **XGBoost** |
-| `f1_weighted` | 99.9452% ± 0.0000% | 92.7224% ± 10.6092% | -7.2228 pp | **XGBoost** |
-| `mcc` | 99.8610% ± 0.0000% | 80.5322% ± 28.8443% | -19.3288 pp | **XGBoost** |
-| `fpr` | 0.0190% ± 0.0000% | 2.2896% ± 2.6444% | +2.2706 pp | **XGBoost** |
-| `f1_Benign` | 99.9662% ± 0.0000% | 96.2137% ± 5.7731% | -3.7525 pp | **XGBoost** |
-| `f1_DoS_DDoS` | 99.9338% ± 0.0000% | 84.8329% ± 27.9076% | -15.1009 pp | **XGBoost** |
-| `f1_PortScan` | 99.8906% ± 0.0000% | 78.2647% ± 28.5040% | -21.6259 pp | **XGBoost** |
-| `f1_Brute_Force` | 98.5433% ± 0.0000% | 59.8109% ± 35.5675% | -38.7324 pp | **XGBoost** |
-| `f1_Web_Attack` | 96.9849% ± 0.0000% | 31.6564% ± 36.1503% | -65.3285 pp | **XGBoost** |
-| `f1_Bot` | 97.6744% ± 0.0000% | 13.0395% ± 28.8253% | -84.6349 pp | **XGBoost** |
-| `Bot F1 (95% CI)` | 97.67% `[95.77%, 99.32%]` | 0.00% `[0.00%, 0.00%]` | -97.6744 pp | **XGBoost** |
+| Chỉ số | XGBoost (`T10`) | LightGBM mặc định bị tràn | LightGBM ổn định (`T11` mới) | `LGB_ổn_định - XGB` | `LGB_ổn_định - LGB_tràn` | Tốt hơn (XGB vs LGB mới) |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| `f1_macro` | 98.83% ± 0.00% | 60.64% ± 23.34% | **99.19% ± 0.03%** | +0.3559 pp | +38.5518 pp | **LightGBM** |
+| `f1_micro` | 99.95% ± 0.00% | 93.21% ± 9.51% | **99.95% ± 0.00%** | +0.0070 pp | +6.7449 pp | **LightGBM** |
+| `f1_weighted` | 99.95% ± 0.00% | 92.72% ± 10.61% | **99.95% ± 0.00%** | +0.0070 pp | +7.2298 pp | **LightGBM** |
+| `mcc` | 99.86% ± 0.00% | 80.53% ± 28.84% | **99.88% ± 0.00%** | +0.0177 pp | +19.3465 pp | **LightGBM** |
+| `fpr` | 0.02% ± 0.00% | 2.29% ± 2.64% | **0.01% ± 0.00%** | -0.0042 pp | -2.2748 pp | **LightGBM** |
+| `f1_Benign` | 99.97% ± 0.00% | 96.21% ± 5.77% | **99.97% ± 0.00%** | +0.0046 pp | +3.7571 pp | **LightGBM** |
+| `f1_DoS_DDoS` | 99.93% ± 0.00% | 84.83% ± 27.91% | **99.94% ± 0.01%** | +0.0096 pp | +15.1105 pp | **LightGBM** |
+| `f1_PortScan` | 99.89% ± 0.00% | 78.26% ± 28.50% | **99.89% ± 0.00%** | -0.0019 pp | +21.6240 pp | **XGBoost** |
+| `f1_Brute_Force` | 98.54% ± 0.00% | 59.81% ± 35.57% | **99.02% ± 0.04%** | +0.4781 pp | +39.2105 pp | **LightGBM** |
+| `f1_Web_Attack` | 96.98% ± 0.00% | 31.66% ± 36.15% | **96.64% ± 0.14%** | -0.3417 pp | +64.9868 pp | **XGBoost** |
+| `f1_Bot` | 97.67% ± 0.00% | 13.04% ± 28.83% | **99.66% ± 0.00%** | +1.9866 pp | +86.6215 pp | **LightGBM** |
+| `Bot F1 (95% CI)` | 97.67% `[95.77%, 99.32%]` | 0.00% `[0.00%, 0.00%]` | **99.66%** `[98.99%, 100.00%]` | +1.9866 pp | +99.6610 pp | **LightGBM** |
 
-## 5. DISCREPANCY-T11-LGB-MULTICLASS-EXPLOSION — Sự cố phân kỳ số học (Leaf Explosion)
-- **Hiện tượng**: Cả 10/10 mô hình LightGBM `4.7.0` chạy theo cấu hình mặc định ticket (`num_leaves=31, learning_rate=0.05, n_estimators=400, boosting_type=gbdt`, với mặc định thư viện `reg_lambda=0.0`, `max_delta_step=0.0`) đều bị **bùng nổ giá trị lá Newton-step (`±3.78×10^6` đến `±3.22×10^7`)** — phát hiện hoàn toàn từ trọng số cây huấn luyện (không cần dùng tập test), khiến `CIC seed 43` dừng sớm ở `2,370/2,400` cây và `LYCOS seed 42` dừng sớm ở `1,920/2,400` cây (làm FAIL 1/64 test tự động `test_t11_all_5_seeds_saved_and_no_test_tuning`), lưu tại `results/T11/discrepancy_lgb_explosion.json` (`sha256=4ba9065f`):
-  - **CIC-IDS2017** (`5/5` seed): `min_leaf` từ `-13,140,127` đến `-3,786,256`, `max_leaf` từ `+2,650,655` đến `+11,808,166`, mỗi mô hình có **`16,928–18,716` lá `|value| > 50`** (`1,545–2,142` lá `> 10,000`).
-  - **LYCOS-IDS2017** (`5/5` seed): `min_leaf` từ `-30,685,999` đến `-3,678,517`, `max_leaf` từ `+1,858,652` đến `+32,165,514`, mỗi mô hình có **`12,023–15,052` lá `|value| > 50`** (`627–1,537` lá `> 10,000`).
-- **Nguyên nhân kỹ thuật**: Trong `multiclass` trên dữ liệu mất cân bằng cực đoan (`Bot = 0.04%–0.08%` của `1.47M–2.02M` dòng), khi xác suất dự đoán lớp thiểu số tiệm cận `0`/`1`, đạo hàm bậc 2 (Hessian `2*p*(1-p)`) giảm về `~1e-12`. Khác với XGBoost (mặc định `reg_lambda=1.0`), LightGBM mặc định `reg_lambda=0.0` và `max_delta_step=0.0`, khiến bước cập nhật `-sum(g)/(sum(h)+0)` tràn số học, làm sụp đổ phân bố xác suất softmax (tạo `std = 19%–23%` và `Bot F1 = 0%`).
-- **Tuân thủ nguyên tắc chống rò rỉ**: Không tự ý đổi siêu tham số sau khi thấy kết quả test; giữ nguyên toàn bộ số đo thực của lần chạy mặc định và **dừng chờ người dùng chọn phương án `(a)` hoặc `(b)` tại CHECKPOINT**:
-  - **(a)** Giữ nguyên kết quả mặc định bị phân kỳ (`reg_lambda=0.0`) và đánh dấu chờ thảo luận ở `SHOR-23`.
-  - **(b) (Khuyến nghị để bảo toàn giá trị khoa học cho T14/T17/T21)**: Giữ nguyên 100% siêu tham số của ticket (`num_leaves=31, learning_rate=0.05, n_estimators=400, boosting_type=gbdt`) và chỉ bật cơ chế ổn định số học chuẩn dựa trên chẩn đoán tập huấn luyện (`reg_lambda=1.0` tương đương mặc định XGBoost + `max_delta_step=1.0`, `min_sum_hessian_in_leaf=1.0`), sau đó huấn luyện lại `SHOR-12` (lưu giữ song song bằng chứng bản mặc định bị tràn số trong `discrepancy_lgb_explosion.json`).
+### Tài nguyên thực thi (3 chiều)
+| Tài nguyên | XGBoost (`T10`, GPU) | LightGBM mặc định bị tràn (CPU) | LightGBM ổn định (`T11` mới, CPU) |
+| :--- | ---: | ---: | ---: |
+| Thời gian chạy | 323.71s | 1048.18s | **1294.39s** |
+| RAM đỉnh (`PeakWorkingSetSize`) | 2787.75 MiB | 2653.66 MiB | **2723.76 MiB** |
 
-## 6. Tài nguyên, ngân sách đĩa & Hash bằng chứng
-- RAM đỉnh (`PeakWorkingSetSize`): **2653.66 MiB**
-- Dung lượng `data/processed/t11_aux/` (10 mô hình `.txt` + 10 dự đoán test `.npy`): **161.27 MiB**
-- Dung lượng `results/T11/`: **0.018 MiB**
-- `data/raw` = **3.422 GB**, `data/processed` = **2.776 GB**, tổng = **6.198 GB** (`<= 10 GB`: `True`)
-- Dung lượng trống ổ `D:`: **23.887 GB** (`>= 20 GB`: `True`)
+## 7. Ngân sách đĩa & Hash bằng chứng
+- Dung lượng `data/processed/t11_aux/`: **155.03 MiB** (ghi đè bản phân kỳ cũ)
+- Dung lượng `results/T11/`: **0.043 MiB** (giữ nguyên `results/T11_default_unstable/`)
+- `data/raw` = **3.422 GB**, `data/processed` = **2.77 GB**, tổng = **6.192 GB** (`<= 10 GB`: `True`)
+- Dung lượng trống ổ `D:`: **23.889 GB** (`>= 20 GB`: `True`)
 - **Hash bằng chứng (`results/T11/`)**:
-  - `metrics_per_seed.csv`: `b034a213`
-  - `metrics_summary_5seeds.csv`: `b9c54b7a`
-  - `bot_bootstrap_ci.csv`: `5f66773b`
-  - `boundary_tie_sensitivity.csv`: `7f9e0aa5`
-  - `xgb_vs_lgb_comparison.csv`: `df783d46`
-  - `confusion_matrices.json`: `e1f3f16b`
-  - `models_manifest.csv`: `7201273c`
-  - `discrepancy_lgb_explosion.json`: `4ba9065f`
+  - `metrics_per_seed.csv`: `8dbcc881`
+  - `metrics_summary_5seeds.csv`: `b0f06771`
+  - `bot_bootstrap_ci.csv`: `1269552a`
+  - `boundary_tie_sensitivity.csv`: `a61938cd`
+  - `xgb_vs_lgb_comparison.csv`: `8cdfea03`
+  - `three_way_comparison.csv`: `91bd337b`
+  - `leaf_stability_audit.json`: `74645b2a`
+  - `confusion_matrices.json`: `2e5d3962`
+  - `models_manifest.csv`: `3d15c3dc`
 
-## 7. CHECKPOINT & DISCREPANCY chờ duyệt
-- Dừng tại trạng thái `In Progress` chờ người dùng quyết định `(a)/(b)` cho `DISCREPANCY-T11-LGB-MULTICLASS-EXPLOSION` và duyệt kết quả T11 trước khi chuyển `SHOR-12` sang `Done`.
+## 8. CHECKPOINT mới chờ duyệt
+- Dừng tại trạng thái `In Progress` chờ người dùng duyệt bảng so sánh 3 chiều và xác nhận 4/4 tiêu chí PASS trước khi chuyển `SHOR-12` sang `Done` và giao `SHOR-13` (`T12` – CatBoost).

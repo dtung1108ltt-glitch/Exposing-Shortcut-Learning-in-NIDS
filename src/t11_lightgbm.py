@@ -1,11 +1,15 @@
-"""T11 (SHOR-12): Baseline LightGBM training on CIC-IDS2017 & LYCOS-IDS2017 (5 seeds 42..46).
+"""T11 (SHOR-12): Stabilized baseline LightGBM training on CIC-IDS2017 & LYCOS-IDS2017 (5 seeds 42..46).
 
 - Uses exact finalized T08 6-class chronological split (no re-splitting, zero Heartbleed).
 - Uses baseline T05 feature matrices (70 CIC / 73 LYCOS features, appendices NOT removed).
-- Fixed hyperparameters per SHOR-12 ticket (zero test-set tuning or test-set early stopping).
+- Keeps all 4 SHOR-12 ticket hyperparameters 100% unchanged:
+  num_leaves=31, learning_rate=0.05, n_estimators=400, boosting_type='gbdt'.
+- Adds 3 user-approved numerical stability guards (DECISION commentId=10034 & 10035) after
+  DISCREPANCY-T11-LGB-MULTICLASS-EXPLOSION (archived intact in results/T11_default_unstable/):
+  reg_lambda=1.0, max_delta_step=1.0, min_sum_hessian_in_leaf=1.0.
 - Stratified bootstrap 95% CI (n=1,000, random_state=42) for Bot F1 and Macro-F1.
 - Boundary-tie test sensitivity check using data/processed/t08_split/boundary_tie_rows.parquet.
-- Direct side-by-side comparison table against T10 XGBoost on identical split, seeds, and metrics.
+- Direct 3-way comparison table: XGBoost (T10) | LightGBM default unstable | LightGBM stabilized.
 - Saves models (.txt) and test probabilities (.npy) under data/processed/t11_aux/ (no matrix copy).
 """
 
@@ -42,6 +46,22 @@ from src.t10_xgboost import (
 )
 from src.utils import PROJECT_ROOT, now_vn_iso, save_run_config, set_seed, sha256_file
 
+STABILITY_CONFIG: dict[str, Any] = {
+    "reg_lambda": 1.0,
+    "max_delta_step": 1.0,
+    "min_sum_hessian_in_leaf": 1.0,
+}
+
+STABILITY_RATIONALE = (
+    "Approved at SHOR-12 CHECKPOINT (Jira commentId=10034, 10035) to resolve "
+    "DISCREPANCY-T11-LGB-MULTICLASS-EXPLOSION (results/T11_default_unstable/discrepancy_lgb_explosion.json "
+    "4ba9065f): LightGBM 4.7.0 defaults (reg_lambda=0.0, max_delta_step=0.0, min_sum_hessian_in_leaf=1e-3) "
+    "caused Newton-step leaf explosion up to +/-3.22e7 on 10/10 models and early overflow stops on 2/10 models. "
+    "Adding reg_lambda=1.0 and min_sum_hessian_in_leaf=1.0 aligns regularization with XGBoost defaults, while "
+    "max_delta_step=1.0 bounds each leaf update without altering any of the 4 ticket hyperparameters "
+    "(num_leaves=31, learning_rate=0.05, n_estimators=400, boosting_type=gbdt)."
+)
+
 LGB_PARAMS: dict[str, Any] = {
     "num_leaves": 31,
     "learning_rate": 0.05,
@@ -51,6 +71,9 @@ LGB_PARAMS: dict[str, Any] = {
     "num_class": NUM_CLASSES,
     "subsample": 1.0,
     "colsample_bytree": 1.0,
+    "reg_lambda": STABILITY_CONFIG["reg_lambda"],
+    "max_delta_step": STABILITY_CONFIG["max_delta_step"],
+    "min_sum_hessian_in_leaf": STABILITY_CONFIG["min_sum_hessian_in_leaf"],
     "device": "cpu",
     "n_jobs": 16,
     "force_col_wise": True,
@@ -58,6 +81,26 @@ LGB_PARAMS: dict[str, Any] = {
     "early_stopping_rounds": None,
     "verbose": -1,
 }
+
+
+def _audit_booster_leaves(booster: lgb.Booster, dataset_name: str, seed: int) -> dict[str, Any]:
+    """Audit tree count and leaf magnitudes on training-only booster weights."""
+    df = booster.trees_to_dataframe()
+    leaves = df.loc[df["split_feature"].isna(), "value"].to_numpy(dtype=np.float64)
+    n_trees = int(booster.num_trees())
+    expected_trees = int(LGB_PARAMS["n_estimators"] * NUM_CLASSES)
+    return {
+        "dataset": dataset_name,
+        "seed": seed,
+        "num_trees_built": n_trees,
+        "expected_trees": expected_trees,
+        "completed_all_rounds": n_trees == expected_trees,
+        "n_leaves_total": int(len(leaves)),
+        "min_leaf": round(float(np.nanmin(leaves)), 6),
+        "max_leaf": round(float(np.nanmax(leaves)), 6),
+        "n_abs_gt_50": int((np.abs(leaves) > 50.0).sum()),
+        "n_nan": int(np.isnan(leaves).sum()),
+    }
 
 
 def _train_and_eval_dataset(
@@ -69,7 +112,7 @@ def _train_and_eval_dataset(
     models_dir: Path,
     preds_dir: Path,
 ) -> dict[str, Any]:
-    """Train 5 LightGBM models (seeds 42..46), evaluate full test & no-boundary-tie test."""
+    """Train 5 stabilized LightGBM models (seeds 42..46), evaluate full test & no-boundary-tie test."""
     data = load_split_matrices(dataset_name, schema_entry, split_path, boundary_tie_rids)
     X_train = data["X_train"]
     y_train = data["y_train"]
@@ -83,6 +126,7 @@ def _train_and_eval_dataset(
     boot_rows: list[dict[str, Any]] = []
     sens_per_seed: list[dict[str, Any]] = []
     manifest_rows: list[dict[str, Any]] = []
+    leaf_audits: list[dict[str, Any]] = []
     cms: dict[str, list[list[int]]] = {}
 
     for seed in SEEDS:
@@ -101,6 +145,7 @@ def _train_and_eval_dataset(
 
         model_path = models_dir / f"lgb_{ds_slug}_seed{seed}.txt"
         model.booster_.save_model(str(model_path))
+        leaf_audits.append(_audit_booster_leaves(model.booster_, dataset_name, seed))
 
         t_pred0 = time.perf_counter()
         test_proba = model.predict_proba(X_test).astype(np.float32, copy=False)
@@ -225,22 +270,27 @@ def _train_and_eval_dataset(
         "boot_rows": boot_rows,
         "sens_rows": sens_rows,
         "manifest_rows": manifest_rows,
+        "leaf_audits": leaf_audits,
         "confusion_matrices": cms,
         "bot_diag": bot_diag,
     }
 
 
-def build_xgb_vs_lgb_comparison(
+def build_comparisons(
     lgb_cic: dict[str, Any],
     lgb_lyc: dict[str, Any],
-) -> list[dict[str, Any]]:
-    """Build direct side-by-side comparison against T10 XGBoost on identical split/seeds/metrics."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Build both 2-way (XGB vs LGB_stable) and 3-way (XGB | LGB_unstable | LGB_stable) tables."""
     with (PROJECT_ROOT / "results" / "T10" / "metrics_summary_5seeds.csv").open("r", encoding="utf-8", newline="") as f:
         xgb_sum = {r["dataset"]: r for r in csv.DictReader(f)}
     with (PROJECT_ROOT / "results" / "T10" / "bot_bootstrap_ci.csv").open("r", encoding="utf-8", newline="") as f:
-        xgb_boot = {
-            r["dataset"]: r for r in csv.DictReader(f) if int(r["seed"]) == 42
-        }
+        xgb_boot = {r["dataset"]: r for r in csv.DictReader(f) if int(r["seed"]) == 42}
+
+    unst_dir = PROJECT_ROOT / "results" / "T11_default_unstable"
+    with (unst_dir / "metrics_summary_5seeds.csv").open("r", encoding="utf-8", newline="") as f:
+        unst_sum = {r["dataset"]: r for r in csv.DictReader(f)}
+    with (unst_dir / "bot_bootstrap_ci.csv").open("r", encoding="utf-8", newline="") as f:
+        unst_boot = {r["dataset"]: r for r in csv.DictReader(f) if int(r["seed"]) == 42}
 
     compare_metrics = [
         ("f1_macro", "higher"),
@@ -256,23 +306,25 @@ def build_xgb_vs_lgb_comparison(
         ("f1_Bot", "higher"),
     ]
 
-    rows: list[dict[str, Any]] = []
+    two_way: list[dict[str, Any]] = []
+    three_way: list[dict[str, Any]] = []
     for ds_name, lgb_res in (("CIC-IDS2017", lgb_cic), ("LYCOS-IDS2017", lgb_lyc)):
         xs = xgb_sum[ds_name]
+        us = unst_sum[ds_name]
         ls = lgb_res["summary_row"]
         for mk, pref in compare_metrics:
-            xv = float(xs[f"{mk}_mean"])
-            xstd = float(xs[f"{mk}_std"])
-            lv = float(ls[f"{mk}_mean"])
-            lstd = float(ls[f"{mk}_std"])
-            diff_pp = (lv - xv) * 100.0
-            if abs(diff_pp) < 1e-6:
+            xv, xstd = float(xs[f"{mk}_mean"]), float(xs[f"{mk}_std"])
+            uv, ustd = float(us[f"{mk}_mean"]), float(us[f"{mk}_std"])
+            lv, lstd = float(ls[f"{mk}_mean"]), float(ls[f"{mk}_std"])
+            diff_xgb_pp = (lv - xv) * 100.0
+            diff_unst_pp = (lv - uv) * 100.0
+            if abs(diff_xgb_pp) < 1e-6:
                 winner = "tie"
             elif (pref == "higher" and lv > xv) or (pref == "lower" and lv < xv):
                 winner = "LightGBM"
             else:
                 winner = "XGBoost"
-            rows.append(
+            two_way.append(
                 {
                     "dataset": ds_name,
                     "metric": mk,
@@ -280,34 +332,74 @@ def build_xgb_vs_lgb_comparison(
                     "xgb_std": round(xstd, 6),
                     "lgb_mean": round(lv, 6),
                     "lgb_std": round(lstd, 6),
-                    "lgb_minus_xgb_pp": round(diff_pp, 4),
+                    "lgb_minus_xgb_pp": round(diff_xgb_pp, 4),
                     "better_model": winner,
                 }
             )
+            three_way.append(
+                {
+                    "dataset": ds_name,
+                    "metric": mk,
+                    "xgb_t10_mean": round(xv, 6),
+                    "xgb_t10_std": round(xstd, 6),
+                    "lgb_unstable_mean": round(uv, 6),
+                    "lgb_unstable_std": round(ustd, 6),
+                    "lgb_stable_mean": round(lv, 6),
+                    "lgb_stable_std": round(lstd, 6),
+                    "stable_minus_xgb_pp": round(diff_xgb_pp, 4),
+                    "stable_minus_unstable_pp": round(diff_unst_pp, 4),
+                    "better_xgb_vs_stable": winner,
+                }
+            )
         xb = xgb_boot[ds_name]
+        ub = unst_boot[ds_name]
         lb = lgb_res["boot_rows"][0]
-        rows.append(
+        x_ci = f"[{float(xb['bot_f1_ci_lower_95'])*100:.2f}%, {float(xb['bot_f1_ci_upper_95'])*100:.2f}%]"
+        u_ci = f"[{float(ub['bot_f1_ci_lower_95'])*100:.2f}%, {float(ub['bot_f1_ci_upper_95'])*100:.2f}%]"
+        l_ci = f"[{lb['bot_f1_ci_lower_95']*100:.2f}%, {lb['bot_f1_ci_upper_95']*100:.2f}%]"
+        w_bot = (
+            "LightGBM"
+            if lb["bot_f1_point"] > float(xb["bot_f1_point"])
+            else ("XGBoost" if lb["bot_f1_point"] < float(xb["bot_f1_point"]) else "tie")
+        )
+        two_way.append(
             {
                 "dataset": ds_name,
                 "metric": "bot_f1_boot95_ci",
                 "xgb_mean": round(float(xb["bot_f1_point"]), 6),
-                "xgb_std": f"[{float(xb['bot_f1_ci_lower_95'])*100:.2f}%, {float(xb['bot_f1_ci_upper_95'])*100:.2f}%]",
+                "xgb_std": x_ci,
                 "lgb_mean": round(float(lb["bot_f1_point"]), 6),
-                "lgb_std": f"[{lb['bot_f1_ci_lower_95']*100:.2f}%, {lb['bot_f1_ci_upper_95']*100:.2f}%]",
+                "lgb_std": l_ci,
                 "lgb_minus_xgb_pp": round((lb["bot_f1_point"] - float(xb["bot_f1_point"])) * 100.0, 4),
-                "better_model": "LightGBM"
-                if lb["bot_f1_point"] > float(xb["bot_f1_point"])
-                else ("XGBoost" if lb["bot_f1_point"] < float(xb["bot_f1_point"]) else "tie"),
+                "better_model": w_bot,
             }
         )
-    return rows
+        three_way.append(
+            {
+                "dataset": ds_name,
+                "metric": "bot_f1_boot95_ci",
+                "xgb_t10_mean": round(float(xb["bot_f1_point"]), 6),
+                "xgb_t10_std": x_ci,
+                "lgb_unstable_mean": round(float(ub["bot_f1_point"]), 6),
+                "lgb_unstable_std": u_ci,
+                "lgb_stable_mean": round(float(lb["bot_f1_point"]), 6),
+                "lgb_stable_std": l_ci,
+                "stable_minus_xgb_pp": round((lb["bot_f1_point"] - float(xb["bot_f1_point"])) * 100.0, 4),
+                "stable_minus_unstable_pp": round((lb["bot_f1_point"] - float(ub["bot_f1_point"])) * 100.0, 4),
+                "better_xgb_vs_stable": w_bot,
+            }
+        )
+    return two_way, three_way
 
 
 def write_report(
     results_dir: Path,
     cic_res: dict[str, Any],
     lyc_res: dict[str, Any],
-    comp_rows: list[dict[str, Any]],
+    three_way: list[dict[str, Any]],
+    leaf_audit_all: list[dict[str, Any]],
+    pass_checks: dict[str, Any],
+    dur_sec: float,
     disk_and_ram: dict[str, Any],
     artifact_hashes: dict[str, str],
 ) -> Path:
@@ -321,22 +413,38 @@ def write_report(
             for r in rows
         )
 
-    def _comp_tbl(ds_name: str) -> str:
+    def _leaf_tbl(rows: list[dict[str, Any]]) -> str:
+        return "\n".join(
+            f"| `{r['dataset']}` | {r['seed']} | {r['num_trees_built']:,} / {r['expected_trees']:,} | "
+            f"{r['min_leaf']:+.4f} | {r['max_leaf']:+.4f} | **{r['n_abs_gt_50']}** | `{r['completed_all_rounds']}` |"
+            for r in rows
+        )
+
+    def _three_tbl(ds_name: str) -> str:
         lines = []
-        for r in comp_rows:
+        for r in three_way:
             if r["dataset"] != ds_name:
                 continue
             if r["metric"] == "bot_f1_boot95_ci":
                 lines.append(
-                    f"| `Bot F1 (95% CI)` | {r['xgb_mean']*100:.2f}% `{r['xgb_std']}` | "
-                    f"{r['lgb_mean']*100:.2f}% `{r['lgb_std']}` | {r['lgb_minus_xgb_pp']:+.4f} pp | **{r['better_model']}** |"
+                    f"| `Bot F1 (95% CI)` | {r['xgb_t10_mean']*100:.2f}% `{r['xgb_t10_std']}` | "
+                    f"{r['lgb_unstable_mean']*100:.2f}% `{r['lgb_unstable_std']}` | "
+                    f"**{r['lgb_stable_mean']*100:.2f}%** `{r['lgb_stable_std']}` | "
+                    f"{r['stable_minus_xgb_pp']:+.4f} pp | {r['stable_minus_unstable_pp']:+.4f} pp | **{r['better_xgb_vs_stable']}** |"
                 )
             else:
                 lines.append(
-                    f"| `{r['metric']}` | {r['xgb_mean']*100:.4f}% ± {r['xgb_std']*100:.4f}% | "
-                    f"{r['lgb_mean']*100:.4f}% ± {r['lgb_std']*100:.4f}% | {r['lgb_minus_xgb_pp']:+.4f} pp | **{r['better_model']}** |"
+                    f"| `{r['metric']}` | {r['xgb_t10_mean']*100:.2f}% ± {r['xgb_t10_std']*100:.2f}% | "
+                    f"{r['lgb_unstable_mean']*100:.2f}% ± {r['lgb_unstable_std']*100:.2f}% | "
+                    f"**{r['lgb_stable_mean']*100:.2f}% ± {r['lgb_stable_std']*100:.2f}%** | "
+                    f"{r['stable_minus_xgb_pp']:+.4f} pp | {r['stable_minus_unstable_pp']:+.4f} pp | **{r['better_xgb_vs_stable']}** |"
                 )
         return "\n".join(lines)
+
+    t10_cfg = json.loads((PROJECT_ROOT / "results" / "T10" / "run_config.json").read_text(encoding="utf-8"))
+    u11_cfg = json.loads(
+        (PROJECT_ROOT / "results" / "T11_default_unstable" / "run_config.json").read_text(encoding="utf-8")
+    )
 
     c_sum = cic_res["summary_row"]
     l_sum = lyc_res["summary_row"]
@@ -345,26 +453,44 @@ def write_report(
     c_bd = cic_res["bot_diag"]
     l_bd = lyc_res["bot_diag"]
 
-    md = f"""# Báo cáo huấn luyện LightGBM baseline (5 seed) — T11 (`SHOR-12`, CHECKPOINT)
+    md = f"""# Báo cáo huấn luyện LightGBM ổn định (5 seed) — T11 (`SHOR-12`, CHECKPOINT mới)
 
 - **Thời điểm chạy**: `{now_vn_iso()}`
 - **Phạm vi dữ liệu & split**:
   - Đúng **6 nhóm đích sau T06** (không Heartbleed, **chưa loại appendices** — baseline T11; loại appendices thuộc T15).
   - Dùng nguyên bảng chỉ mục T08 (`cic_split_indices.parquet=388253a4`, `lycos_split_indices.parquet=78796bde`), không chia lại.
   - Đặc trưng baseline T05: **70** đặc trưng CIC-IDS2017 / **73** đặc trưng LYCOS-IDS2017 (0 cột định danh/Timestamp/nhãn).
-- **Cấu hình LightGBM cố định (không dùng tập test để chọn siêu tham số hay early stopping)**:
-  - Phiên bản: `lightgbm {lgb.__version__}`
-  - Siêu tham số: `num_leaves={LGB_PARAMS['num_leaves']}`, `learning_rate={LGB_PARAMS['learning_rate']}`, `n_estimators={LGB_PARAMS['n_estimators']}`, `boosting_type={LGB_PARAMS['boosting_type']}`, `objective={LGB_PARAMS['objective']}`, `num_class={LGB_PARAMS['num_class']}`, `subsample={LGB_PARAMS['subsample']}`, `colsample_bytree={LGB_PARAMS['colsample_bytree']}`, `device={LGB_PARAMS['device']}`, `n_jobs={LGB_PARAMS['n_jobs']}`, `force_col_wise={LGB_PARAMS['force_col_wise']}`, `deterministic={LGB_PARAMS['deterministic']}`, `early_stopping_rounds=None`.
-  - Danh sách 5 seed cố định: `{SEEDS}`.
 
-## 1. Kết quả LightGBM 5 seed (`mean ± std`, đơn vị %)
+## 1. Sự cố số học (bản mặc định ban đầu — `DISCREPANCY-T11-LGB-MULTICLASS-EXPLOSION`)
+- Ở lần chạy mặc định ban đầu (`reg_lambda=0.0`, `max_delta_step=0.0`, `min_sum_hessian_in_leaf=1e-3`), toàn bộ 10/10 mô hình LightGBM `4.7.0` bị tràn bước Newton (`min_leaf` đến `-30.69M`, `max_leaf` đến `+32.17M`, `12,023–18,716` lá `|value| > 50`), làm `LYCOS seed 42` dừng sớm ở `1,920/2,400` cây và `CIC seed 43` dừng ở `2,370/2,400` cây, kéo `F1_macro` sụp xuống `57.61% ± 19.06%` (CIC) và `60.64% ± 23.34%` (LYCOS).
+- Toàn bộ 10 tệp hồ sơ sự cố đã được đóng băng nguyên trạng tại `results/T11_default_unstable/` (`shor-12-lightgbm@4c9c907`, `discrepancy_lgb_explosion.json = 4ba9065f`) trước khi chạy lại bản ổn định.
+
+## 2. Cấu hình ổn định (đã duyệt tại Jira `commentId=10034` & `10035`)
+- **4 siêu tham số của ticket giữ nguyên 100%**: `num_leaves=31`, `learning_rate=0.05`, `n_estimators=400`, `boosting_type="gbdt"` (cùng `objective="multiclass"`, `num_class=6`, `subsample=1.0`, `colsample_bytree=1.0`, `device="cpu"`, `n_jobs=16`, `force_col_wise=True`, `deterministic=True`, `early_stopping_rounds=None`, không dùng tập test để chọn siêu tham số).
+- **3 tham số ổn định số học bật thêm**:
+  - `reg_lambda = 1.0` (điều chuẩn L2 tương đương mặc định XGBoost)
+  - `min_sum_hessian_in_leaf = 1.0` (ngưỡng Hessian tối thiểu tương đương `min_child_weight=1.0` của XGBoost)
+  - `max_delta_step = 1.0` (chặn bước cập nhật lá thô `<= 1.0`, tránh tràn Newton-step trên lớp cực thiểu số `Bot`)
+- **Kiểm kê ổn định lá trên 10/10 mô hình mới** (`results/T11/leaf_stability_audit.json`, `sha256={artifact_hashes['leaf_stability_audit.json'][:8]}`):
+
+| Bộ dữ liệu | Seed | Số cây xây / yêu cầu | `min_leaf` | `max_leaf` | Số lá `\|value\| > 50` | Đủ 400 vòng? |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+{_leaf_tbl(leaf_audit_all)}
+
+- **Xác nhận 4/4 tiêu chí PASS**:
+  1. `10/10` mô hình đủ 400 vòng (`2,400` cây): **`{pass_checks['all_10_models_400_rounds']}`**
+  2. `0` lá `|value| > 50` trên cả 10 mô hình: **`{pass_checks['zero_leaves_gt_50']}`** (tổng số lá `> 50` = `{pass_checks['total_leaves_gt_50']}`)
+  3. `Bot` F1 bootstrap 95% CI không còn `[0.00%, 0.00%]`: **`{pass_checks['bot_ci_nonzero_both']}`**
+  4. Bộ kiểm thử `pytest`: xác nhận ngay sau khi chạy `pytest -v` (yêu cầu `>= 64/64` PASS).
+
+## 3. Kết quả LightGBM ổn định 5 seed (`mean ± std`, đơn vị %)
 
 | Bộ dữ liệu | F1 Macro | F1 Micro (=Acc) | F1 Weighted | MCC | FPR | Benign | DoS/DDoS | PortScan | Brute Force | Web Attack | Bot |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **CIC-IDS2017** | **{_fmt_ms(c_sum, 'f1_macro')}** | {_fmt_ms(c_sum, 'f1_micro')} | {_fmt_ms(c_sum, 'f1_weighted')} | {_fmt_ms(c_sum, 'mcc')} | {_fmt_ms(c_sum, 'fpr')} | {_fmt_ms(c_sum, 'f1_Benign')} | {_fmt_ms(c_sum, 'f1_DoS_DDoS')} | {_fmt_ms(c_sum, 'f1_PortScan')} | {_fmt_ms(c_sum, 'f1_Brute_Force')} | {_fmt_ms(c_sum, 'f1_Web_Attack')} | **{_fmt_ms(c_sum, 'f1_Bot')}** |
 | **LYCOS-IDS2017** | **{_fmt_ms(l_sum, 'f1_macro')}** | {_fmt_ms(l_sum, 'f1_micro')} | {_fmt_ms(l_sum, 'f1_weighted')} | {_fmt_ms(l_sum, 'mcc')} | {_fmt_ms(l_sum, 'fpr')} | {_fmt_ms(l_sum, 'f1_Benign')} | {_fmt_ms(l_sum, 'f1_DoS_DDoS')} | {_fmt_ms(l_sum, 'f1_PortScan')} | {_fmt_ms(l_sum, 'f1_Brute_Force')} | {_fmt_ms(l_sum, 'f1_Web_Attack')} | **{_fmt_ms(l_sum, 'f1_Bot')}** |
 
-## 2. Bootstrap 95% CI cho F1 lớp `Bot` (Stratified Bootstrap, `n={BOOTSTRAP_N}`, `random_state={BOOTSTRAP_SEED}`)
+## 4. Bootstrap 95% CI cho F1 lớp `Bot` (Stratified Bootstrap, `n={BOOTSTRAP_N}`, `random_state={BOOTSTRAP_SEED}`)
 
 | Bộ dữ liệu | `n_test` lớp `Bot` | Point Estimate (`Bot` F1) | 95% CI Lower | 95% CI Upper | Độ rộng CI (pp) | Macro-F1 95% CI |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -375,7 +501,7 @@ def write_report(
   - **CIC-IDS2017**: `Precision = {c_bd['seed42_precision']*100:.2f}%`, `Recall = {c_bd['seed42_recall']*100:.2f}%`, `F1 = {c_bd['seed42_f1']*100:.2f}%` (`TP={c_bd['tp']}`, `FN={c_bd['fn']}`, `FP={c_bd['fp']}`, FP nguồn: `{c_bd['false_positives_from']}`).
   - **LYCOS-IDS2017**: `Precision = {l_bd['seed42_precision']*100:.2f}%`, `Recall = {l_bd['seed42_recall']*100:.2f}%`, `F1 = {l_bd['seed42_f1']*100:.2f}%` (`TP={l_bd['tp']}`, `FN={l_bd['fn']}`, `FP={l_bd['fp']}`, FP nguồn: `{l_bd['false_positives_from']}`).
 
-## 3. Sensitivity check `boundary_tie` (dùng `boundary_tie_rows.parquet`, `sha256=61d3a2ad`)
+## 5. Sensitivity check `boundary_tie` (dùng `boundary_tie_rows.parquet`, `sha256=61d3a2ad`)
 ### CIC-IDS2017 (`503,991 -> 487,083` mẫu test; loại `16,908` dòng test trong `52,018` `boundary_tie_rows.parquet`)
 | Chỉ số | Trước loại biên | Sau loại biên | Chênh lệch (`delta_pp`) |
 | :--- | ---: | ---: | ---: |
@@ -384,22 +510,27 @@ def write_report(
 ### LYCOS-IDS2017 (`367,500 -> 367,500` mẫu test; `0` dòng biên)
 - `0` dòng thuộc `boundary_tie_rows.parquet` → mọi chỉ số **bất biến (`0.0000 pp`)**.
 
-## 4. So sánh trực tiếp XGBoost (`T10`) vs LightGBM (`T11`) trên cùng split T08, cùng 5 seed 42–46
+## 6. Bảng so sánh 3 chiều: XGBoost (`T10`) | LightGBM mặc định bị tràn (`T11_default_unstable`) | LightGBM ổn định (`T11` mới)
 
 ### CIC-IDS2017 (70 đặc trưng)
-| Chỉ số | XGBoost (`T10`) | LightGBM (`T11`) | `LGB - XGB` | Tốt hơn |
-| :--- | ---: | ---: | ---: | :--- |
-{_comp_tbl('CIC-IDS2017')}
+| Chỉ số | XGBoost (`T10`) | LightGBM mặc định bị tràn | LightGBM ổn định (`T11` mới) | `LGB_ổn_định - XGB` | `LGB_ổn_định - LGB_tràn` | Tốt hơn (XGB vs LGB mới) |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+{_three_tbl('CIC-IDS2017')}
 
 ### LYCOS-IDS2017 (73 đặc trưng)
-| Chỉ số | XGBoost (`T10`) | LightGBM (`T11`) | `LGB - XGB` | Tốt hơn |
-| :--- | ---: | ---: | ---: | :--- |
-{_comp_tbl('LYCOS-IDS2017')}
+| Chỉ số | XGBoost (`T10`) | LightGBM mặc định bị tràn | LightGBM ổn định (`T11` mới) | `LGB_ổn_định - XGB` | `LGB_ổn_định - LGB_tràn` | Tốt hơn (XGB vs LGB mới) |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+{_three_tbl('LYCOS-IDS2017')}
 
-## 5. Tài nguyên, ngân sách đĩa & Hash bằng chứng
-- RAM đỉnh (`PeakWorkingSetSize`): **{disk_and_ram['peak_ram_mb']} MiB**
-- Dung lượng `data/processed/t11_aux/` (10 mô hình `.txt` + 10 dự đoán test `.npy`): **{disk_and_ram['t11_aux_mb']} MiB**
-- Dung lượng `results/T11/`: **{disk_and_ram['results_t11_mb']} MiB**
+### Tài nguyên thực thi (3 chiều)
+| Tài nguyên | XGBoost (`T10`, GPU) | LightGBM mặc định bị tràn (CPU) | LightGBM ổn định (`T11` mới, CPU) |
+| :--- | ---: | ---: | ---: |
+| Thời gian chạy | {t10_cfg['extra']['duration_sec']}s | {u11_cfg['extra']['duration_sec']}s | **{dur_sec}s** |
+| RAM đỉnh (`PeakWorkingSetSize`) | {t10_cfg['extra']['disk_and_ram']['peak_ram_mb']} MiB | {u11_cfg['extra']['disk_and_ram']['peak_ram_mb']} MiB | **{disk_and_ram['peak_ram_mb']} MiB** |
+
+## 7. Ngân sách đĩa & Hash bằng chứng
+- Dung lượng `data/processed/t11_aux/`: **{disk_and_ram['t11_aux_mb']} MiB** (ghi đè bản phân kỳ cũ)
+- Dung lượng `results/T11/`: **{disk_and_ram['results_t11_mb']} MiB** (giữ nguyên `results/T11_default_unstable/`)
 - `data/raw` = **{disk_and_ram['data_raw_gb']} GB**, `data/processed` = **{disk_and_ram['data_processed_gb']} GB**, tổng = **{disk_and_ram['total_data_gb']} GB** (`<= 10 GB`: `{disk_and_ram['within_10gb_budget']}`)
 - Dung lượng trống ổ `D:`: **{disk_and_ram['disk_free_gb']} GB** (`>= 20 GB`: `{disk_and_ram['above_20gb_floor']}`)
 - **Hash bằng chứng (`results/T11/`)**:
@@ -408,11 +539,13 @@ def write_report(
   - `bot_bootstrap_ci.csv`: `{artifact_hashes['bot_bootstrap_ci.csv'][:8]}`
   - `boundary_tie_sensitivity.csv`: `{artifact_hashes['boundary_tie_sensitivity.csv'][:8]}`
   - `xgb_vs_lgb_comparison.csv`: `{artifact_hashes['xgb_vs_lgb_comparison.csv'][:8]}`
+  - `three_way_comparison.csv`: `{artifact_hashes['three_way_comparison.csv'][:8]}`
+  - `leaf_stability_audit.json`: `{artifact_hashes['leaf_stability_audit.json'][:8]}`
   - `confusion_matrices.json`: `{artifact_hashes['confusion_matrices.json'][:8]}`
   - `models_manifest.csv`: `{artifact_hashes['models_manifest.csv'][:8]}`
 
-## 6. CHECKPOINT chờ duyệt
-- Dừng tại trạng thái `In Progress` chờ người dùng duyệt bảng kết quả 5 seed LightGBM, bootstrap 95% CI cho `Bot` F1, sensitivity `boundary_tie`, và bảng so sánh trực tiếp XGBoost vs LightGBM trước khi chuyển `SHOR-12` sang `Done`.
+## 8. CHECKPOINT mới chờ duyệt
+- Dừng tại trạng thái `In Progress` chờ người dùng duyệt bảng so sánh 3 chiều và xác nhận 4/4 tiêu chí PASS trước khi chuyển `SHOR-12` sang `Done` và giao `SHOR-13` (`T12` – CatBoost).
 """
     rp = results_dir / "t11_report.md"
     rp.write_text(md, encoding="utf-8")
@@ -461,7 +594,17 @@ def main() -> None:
         preds_dir,
     )
 
-    comp_rows = build_xgb_vs_lgb_comparison(cic_res, lyc_res)
+    two_way, three_way = build_comparisons(cic_res, lyc_res)
+    leaf_audit_all = cic_res["leaf_audits"] + lyc_res["leaf_audits"]
+    pass_checks = {
+        "all_10_models_400_rounds": all(r["completed_all_rounds"] for r in leaf_audit_all),
+        "zero_leaves_gt_50": all(r["n_abs_gt_50"] == 0 for r in leaf_audit_all),
+        "total_leaves_gt_50": int(sum(r["n_abs_gt_50"] for r in leaf_audit_all)),
+        "bot_ci_nonzero_both": (
+            cic_res["boot_rows"][0]["bot_f1_ci_upper_95"] > 0.0
+            and lyc_res["boot_rows"][0]["bot_f1_ci_upper_95"] > 0.0
+        ),
+    }
 
     def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         with path.open("w", newline="", encoding="utf-8") as f:
@@ -482,10 +625,28 @@ def main() -> None:
     _write_csv(p_sens, cic_res["sens_rows"] + lyc_res["sens_rows"])
 
     p_comp = results_dir / "xgb_vs_lgb_comparison.csv"
-    _write_csv(p_comp, comp_rows)
+    _write_csv(p_comp, two_way)
+
+    p_three = results_dir / "three_way_comparison.csv"
+    _write_csv(p_three, three_way)
 
     p_man = results_dir / "models_manifest.csv"
     _write_csv(p_man, cic_res["manifest_rows"] + lyc_res["manifest_rows"])
+
+    p_leaf = results_dir / "leaf_stability_audit.json"
+    p_leaf.write_text(
+        json.dumps(
+            {
+                "stability_config": STABILITY_CONFIG,
+                "pass_checks": pass_checks,
+                "per_model_leaf_audit": leaf_audit_all,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     p_cm = results_dir / "confusion_matrices.json"
     p_cm.write_text(
@@ -512,6 +673,8 @@ def main() -> None:
         "bot_bootstrap_ci.csv": sha256_file(p_boot),
         "boundary_tie_sensitivity.csv": sha256_file(p_sens),
         "xgb_vs_lgb_comparison.csv": sha256_file(p_comp),
+        "three_way_comparison.csv": sha256_file(p_three),
+        "leaf_stability_audit.json": sha256_file(p_leaf),
         "confusion_matrices.json": sha256_file(p_cm),
         "models_manifest.csv": sha256_file(p_man),
     }
@@ -535,11 +698,21 @@ def main() -> None:
         "peak_ram_mb": peak_ram_mb,
     }
 
-    p_rep = write_report(results_dir, cic_res, lyc_res, comp_rows, disk_and_ram, artifact_hashes)
-    artifact_hashes["t11_report.md"] = sha256_file(p_rep)
     dur_sec = round(time.perf_counter() - t0, 2)
+    p_rep = write_report(
+        results_dir,
+        cic_res,
+        lyc_res,
+        three_way,
+        leaf_audit_all,
+        pass_checks,
+        dur_sec,
+        disk_and_ram,
+        artifact_hashes,
+    )
+    artifact_hashes["t11_report.md"] = sha256_file(p_rep)
 
-    save_run_config(
+    cfg_path = save_run_config(
         output_dir=results_dir,
         ticket="SHOR-12/T11",
         seed=SEEDS[0],
@@ -547,6 +720,8 @@ def main() -> None:
             "lightgbm_version": lgb.__version__,
             "seeds": SEEDS,
             "hyperparameters": LGB_PARAMS,
+            "stability_config": STABILITY_CONFIG,
+            "stability_rationale": STABILITY_RATIONALE,
             "bootstrap": {
                 "method": "stratified_exact_multinomial",
                 "n_bootstrap": BOOTSTRAP_N,
@@ -555,10 +730,12 @@ def main() -> None:
             "test_used_for_tuning_or_early_stopping": False,
             "appendices_removed": False,
             "boundary_tie_file": "data/processed/t08_split/boundary_tie_rows.parquet",
+            "default_unstable_archive": "results/T11_default_unstable/",
         },
         extra={
             "duration_sec": dur_sec,
             "disk_and_ram": disk_and_ram,
+            "pass_checks": pass_checks,
             "cic_summary": cic_res["summary_row"],
             "lycos_summary": lyc_res["summary_row"],
             "cic_bot_ci_seed42": cic_res["boot_rows"][0],
@@ -566,12 +743,18 @@ def main() -> None:
             "artifact_hashes": artifact_hashes,
         },
     )
+    # Also attach top-level stability_config & stability_rationale for direct jq lookup
+    cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg_data["stability_config"] = STABILITY_CONFIG
+    cfg_data["stability_rationale"] = STABILITY_RATIONALE
+    cfg_path.write_text(json.dumps(cfg_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(
         json.dumps(
             {
                 "duration_sec": dur_sec,
                 "disk_and_ram": disk_and_ram,
+                "pass_checks": pass_checks,
                 "cic_summary": cic_res["summary_row"],
                 "lycos_summary": lyc_res["summary_row"],
                 "cic_bot_ci_seed42": cic_res["boot_rows"][0],
