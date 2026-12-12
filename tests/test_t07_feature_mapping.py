@@ -48,11 +48,15 @@ def test_mapping_csv_required_columns_and_full_coverage() -> None:
     assert set(lyc_names) == set(schema["LYCOS-IDS2017"]["feature_cols"])
     assert len(lyc_names) == 73
 
-    # Exactly 64 1-to-1 pairs and 4 duplicate CIC columns
+    # Exactly 64 1-to-1 pairs, 3 confirmed duplicate CIC columns, and Average Packet Size marked N_vs_N+1 (is_duplicate=False)
     mapped_1to1 = [r for r in rows if r["mapping_status"] == "mapped_1to1"]
     dups = [r for r in rows if r["is_duplicate"] == "True"]
+    avg_pkt_rows = [r for r in rows if r["cic_name"] == "Average Packet Size"]
     assert len(mapped_1to1) == 64
-    assert len(dups) == 4
+    assert len(dups) == 3
+    assert len(avg_pkt_rows) == 1
+    assert avg_pkt_rows[0]["is_duplicate"] == "False"
+    assert avg_pkt_rows[0]["bug_type"] == "N_vs_N+1"
 
     # Every unmapped row must have an explicit reason and error flag
     for r in rows:

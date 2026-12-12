@@ -4,7 +4,9 @@
       "canonical": "Packet Length Mean",
       "max_abs_diff": 1228.0,
       "neq_rows": 2191178,
+      "gt_1e5_rows": 2191178,
       "total_rows": 2519941,
+      "confirmed_duplicate": false,
       "mean_abs_diff": 21.087574234806223,
       "pct_neq": 86.9535
     },
@@ -12,7 +14,9 @@
       "canonical": "Fwd Packet Length Mean",
       "max_abs_diff": 1.8189894035458565e-12,
       "neq_rows": 54142,
+      "gt_1e5_rows": 0,
       "total_rows": 2519941,
+      "confirmed_duplicate": true,
       "mean_abs_diff": 4.390598038247788e-16,
       "pct_neq": 2.1485
     },
@@ -20,7 +24,9 @@
       "canonical": "Bwd Packet Length Mean",
       "max_abs_diff": 1.0000003385357559e-06,
       "neq_rows": 37766,
+      "gt_1e5_rows": 0,
       "total_rows": 2519941,
+      "confirmed_duplicate": true,
       "mean_abs_diff": 9.923245542134164e-12,
       "pct_neq": 1.4987
     },
@@ -28,7 +34,9 @@
       "canonical": "Fwd Header Length",
       "max_abs_diff": 0.0,
       "neq_rows": 0,
+      "gt_1e5_rows": 0,
       "total_rows": 2519941,
+      "confirmed_duplicate": true,
       "mean_abs_diff": 0.0,
       "pct_neq": 0.0
     }

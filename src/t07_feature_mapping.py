@@ -99,12 +99,15 @@ CANONICAL_1TO1_PAIRS: tuple[tuple[str, str, str], ...] = (
     ("Idle Min", "idle_min", "Min idle time before active"),
 )
 
-# 4 duplicate/alias columns in CIC-IDS2017 (paired against canonical CIC feature)
+# 3 confirmed duplicate columns in CIC-IDS2017 + 1 non-duplicate N_vs_N+1 column (Average Packet Size)
 CIC_DUPLICATE_PAIRS: tuple[tuple[str, str, str], ...] = (
     ("Average Packet Size", "Packet Length Mean", "Average Packet Size = Packet Length Mean"),
     ("Avg Fwd Segment Size", "Fwd Packet Length Mean", "Fwd Packet Length Mean = Fwd Segment Size Avg"),
     ("Avg Bwd Segment Size", "Bwd Packet Length Mean", "Bwd Packet Length Mean = Bwd Segment Size Avg"),
     ("Fwd Header Length.1", "Fwd Header Length", "Fwd Header Length = Fwd Header Length.1"),
+)
+TRUE_DUPLICATE_CIC_COLS: frozenset[str] = frozenset(
+    {"Avg Fwd Segment Size", "Avg Bwd Segment Size", "Fwd Header Length.1"}
 )
 
 # 2 unmapped active CIC columns (LYCOS counterparts were zero-variance in T04)
@@ -143,8 +146,9 @@ ERROR_FLAG_DEFINITIONS: dict[str, str] = {
     "flag_misassignment": "CIC TCP flag feature empirically identical (max_abs_diff == 0.0 on all 2,519,941 rows) to a different TCP flag.",
     "subflow_equals_total": "CIC Subflow feature equals Total flow count/bytes on >=99.99% of kept rows (broken subflow aggregation).",
     "truncation_bug": "CIC feature is integer-truncated (0 non-integer rows) while LYCOS counterpart is continuous float.",
-    "off_by_one_pkt_len": "CIC Packet Length statistics exhibit off-by-one phantom packet bug (Average Packet Size != Packet Length Mean on 86.95% of rows).",
-    "duplicate_column": "Redundant duplicate/alias column in CIC-IDS2017 (is_duplicate=True).",
+    "off_by_one_pkt_len": "CIC Packet Length statistics exhibit off-by-one phantom packet bug (N+1 denominator).",
+    "N_vs_N+1": "CIC Average Packet Size (TotalBytes/N) diverges from Packet Length Mean (TotalBytes/(N+1)) on 86.95% of rows (max_abs_diff=1228.0); NOT a duplicate (is_duplicate=False).",
+    "duplicate_column": "Confirmed duplicate column in CIC-IDS2017 (is_duplicate=True; 0 rows with abs_diff > 1e-5).",
     "unmapped_lycos_zero_var": "Active CIC feature whose LYCOS counterpart had zero variance and was dropped in T04.",
     "unmapped_cic_zero_var": "Active LYCOS feature whose CIC counterpart had zero variance in CICFlowMeter and was dropped in T04.",
     "unmapped_lycos_only": "LYCOS-only feature with no counterpart in CIC-IDS2017.",
@@ -194,7 +198,15 @@ def profile_datasets_on_kept_rows(schema: dict[str, Any]) -> dict[str, Any]:
     }
 
     dup_metrics: dict[str, dict[str, Any]] = {
-        dup: {"canonical": canon, "max_abs_diff": 0.0, "sum_abs_diff": 0.0, "neq_rows": 0, "total_rows": 0}
+        dup: {
+            "canonical": canon,
+            "max_abs_diff": 0.0,
+            "sum_abs_diff": 0.0,
+            "neq_rows": 0,
+            "gt_1e5_rows": 0,
+            "total_rows": 0,
+            "confirmed_duplicate": dup in TRUE_DUPLICATE_CIC_COLS,
+        }
         for dup, canon, _ in CIC_DUPLICATE_PAIRS
     }
     flag_identities = {
@@ -238,6 +250,7 @@ def profile_datasets_on_kept_rows(schema: dict[str, Any]) -> dict[str, Any]:
             dm["max_abs_diff"] = max(dm["max_abs_diff"], float(diff.max()))
             dm["sum_abs_diff"] += float(diff.sum())
             dm["neq_rows"] += int((diff > 0).sum())
+            dm["gt_1e5_rows"] += int((diff > 1e-5).sum())
             dm["total_rows"] += n
 
         for key, (a, b) in (
@@ -322,6 +335,8 @@ def build_mapping_rows(schema: dict[str, Any], prof: dict[str, Any]) -> list[dic
 
     def _cic_bugs(col: str, is_dup: bool = False) -> list[str]:
         bugs: list[str] = []
+        if col == "Average Packet Size":
+            bugs.append("N_vs_N+1")
         if is_dup:
             bugs.append("duplicate_column")
         if col not in sentinel_neg_cols and cic_stats[col]["neg_count"] > 0:
@@ -332,7 +347,7 @@ def build_mapping_rows(schema: dict[str, Any], prof: dict[str, Any]) -> list[dic
             bugs.append("subflow_equals_total")
         if col == "Down/Up Ratio":
             bugs.append("truncation_bug")
-        if col in pkt_len_offby1_cols or col == "Average Packet Size":
+        if col in pkt_len_offby1_cols:
             bugs.append("off_by_one_pkt_len")
         return bugs
 
@@ -367,19 +382,32 @@ def build_mapping_rows(schema: dict[str, Any], prof: dict[str, Any]) -> list[dic
             }
         )
 
-    # 2. 4 duplicate/alias CIC columns
+    # 2. 3 confirmed duplicate CIC columns + 1 non-duplicate N_vs_N+1 column (Average Packet Size)
     for dup_c, canon_c, ticket_ref in CIC_DUPLICATE_PAIRS:
-        bugs = _cic_bugs(dup_c, is_dup=True)
+        is_true_dup = dup_c in TRUE_DUPLICATE_CIC_COLS
+        bugs = _cic_bugs(dup_c, is_dup=is_true_dup)
         dm = prof["dup_metrics"][dup_c]
+        if is_true_dup:
+            status_val = "cic_duplicate_of_mapped"
+            reason_val = (
+                f"confirmed duplicate of canonical CIC '{canon_c}' "
+                f"(max_abs_diff={dm['max_abs_diff']:.6g}, gt_1e5_rows={dm['gt_1e5_rows']})"
+            )
+        else:
+            status_val = "unmapped_cic_n_vs_n_plus_1"
+            reason_val = (
+                f"NOT duplicate of '{canon_c}': N vs N+1 formula divergence "
+                f"(max_abs_diff={dm['max_abs_diff']:.6g}, pct_neq={dm['pct_neq']}%, gt_1e5_rows={dm['gt_1e5_rows']})"
+            )
         rows.append(
             {
                 "cic_name": dup_c,
                 "lycos_name": "",
                 "flag_buggy": True,
                 "bug_type": ";".join(bugs),
-                "is_duplicate": True,
-                "mapping_status": "cic_duplicate_of_mapped",
-                "unmapped_reason": f"duplicate/alias of canonical CIC '{canon_c}' (max_abs_diff={dm['max_abs_diff']:.6g}, pct_neq={dm['pct_neq']}%)",
+                "is_duplicate": is_true_dup,
+                "mapping_status": status_val,
+                "unmapped_reason": reason_val,
                 "cic_dtype": cic_stats[dup_c]["dtype"],
                 "lycos_dtype": "",
                 "dtype_mismatch": False,
@@ -470,10 +498,12 @@ def write_report(
     report_name_checks: list[dict[str, Any]],
     flag_counts: dict[str, int],
     discrepancies: list[dict[str, Any]],
+    discrepancies_sha8: str,
     disk_and_ram: dict[str, Any],
 ) -> Path:
     n_1to1 = sum(1 for r in rows if r["mapping_status"] == "mapped_1to1")
     n_dup = sum(1 for r in rows if r["is_duplicate"])
+    n_n_vs_n1 = sum(1 for r in rows if r["mapping_status"] == "unmapped_cic_n_vs_n_plus_1")
     n_unmap_cic = sum(1 for r in rows if r["mapping_status"] == "unmapped_cic_lycos_zero_var")
     n_unmap_lyc_z = sum(1 for r in rows if r["mapping_status"] == "unmapped_lycos_cic_zero_var")
     n_unmap_lyc_only = sum(1 for r in rows if r["mapping_status"] == "unmapped_lycos_only")
@@ -482,7 +512,8 @@ def write_report(
 
     dup_table = "\n".join(
         f"| `{dup}` vs `{canon}` | `{ref}` | `{prof['dup_metrics'][dup]['max_abs_diff']:.6g}` | "
-        f"{prof['dup_metrics'][dup]['neq_rows']:,} ({prof['dup_metrics'][dup]['pct_neq']}%) |"
+        f"{prof['dup_metrics'][dup]['neq_rows']:,} ({prof['dup_metrics'][dup]['pct_neq']}%) | "
+        f"{prof['dup_metrics'][dup]['gt_1e5_rows']:,} | `{prof['dup_metrics'][dup]['confirmed_duplicate']}` |"
         for dup, canon, ref in CIC_DUPLICATE_PAIRS
     )
     name_table = "\n".join(
@@ -491,7 +522,7 @@ def write_report(
     )
     flag_table = "\n".join(f"| `{k}` | {v} | {ERROR_FLAG_DEFINITIONS.get(k, '')} |" for k, v in flag_counts.items())
     disc_md = "\n".join(
-        f"- **{d['id']}**: Báo cáo/ticket: {d['reported']} | Thực đo: {d['measured']}"
+        f"- **{d['id']}** (chốt theo `({d['resolution_choice']})`): Báo cáo/ticket: {d['reported']} | Thực đo: {d['measured']}"
         for d in discrepancies
     )
 
@@ -505,15 +536,16 @@ def write_report(
 - Tổng số đặc trưng hoạt động (`T05`): **CIC-IDS2017 = 70**, **LYCOS-IDS2017 = 73**.
 - **Số cặp ánh xạ 1-1 thành công**: **{n_1to1}** cặp (`CIC ↔ LYCOS`).
 - **Các cột không ánh xạ 1-1 (đều giữ lại và gắn cờ tường minh, không tự động bỏ)**:
-  - **{n_dup}** cột trùng/bản sao phía CIC (`Average Packet Size`, `Avg Fwd Segment Size`, `Avg Bwd Segment Size`, `Fwd Header Length.1`).
+  - **{n_dup}** cột trùng thực sự phía CIC (`is_duplicate=True`, 0 dòng lệch `> 1e-5`): `Avg Fwd Segment Size`, `Avg Bwd Segment Size`, `Fwd Header Length.1`.
+  - **{n_n_vs_n1}** cột phía CIC **KHÔNG trùng** (`is_duplicate=False`, `bug_type=N_vs_N+1`): `Average Packet Size` (khác `Packet Length Mean` trên `86.9535%` dòng, `max_abs_diff=1228.0` do chia `N` vs `N+1`).
   - **{n_unmap_cic}** cột phía CIC không có đối ứng hoạt động vì đối ứng ở LYCOS có phương sai 0 và đã bị loại ở `T04` (`Fwd URG Flags` ↔ `fwd_flag_urg`; `URG Flag Count` ↔ `flag_urg`).
   - **{n_unmap_lyc_z}** cột phía LYCOS không có đối ứng hoạt động vì đối ứng ở CIC có phương sai 0 (lỗi CICFlowMeter) và đã bị loại ở `T04` (`bwd_flag_psh` + 6 cột `*_bulk_*`).
   - **{n_unmap_lyc_only}** cột chỉ có ở LYCOS (`bwd_pkt_hdr_len_min`, `bwd_non_empty_pkt_cnt` — không có cột đối xứng tương ứng ở CIC-IDS2017).
 
-## Đối chiếu 4 cặp cột trùng của CIC-IDS2017 (đo trên 2,519,941 dòng)
+## Đối chiếu 4 cặp cột trùng của CIC-IDS2017 (đo trên 2,519,941 dòng — đã kiểm tra lại theo [B](b))
 
-| Cặp cột thật | Tên ghi trong ticket | `max_abs_diff` | Số dòng khác nhau (%) |
-| :--- | :--- | ---: | ---: |
+| Cặp cột thật | Tên ghi trong ticket | `max_abs_diff` | Số dòng khác nhau (%) | Số dòng lệch `> 1e-5` | `is_duplicate` |
+| :--- | :--- | ---: | ---: | ---: | :--- |
 {dup_table}
 
 ## Đối chiếu 5 tên cột LYCOS trong báo cáo với tên cột thật (F2)
@@ -529,8 +561,9 @@ def write_report(
 | :--- | ---: | :--- |
 {flag_table}
 
-## Các DISCREPANCY phát hiện ở T07 (dừng chờ duyệt theo mục [B])
+## Các DISCREPANCY phát hiện và kết quả chốt ở T07
 {disc_md}
+- **Chốt xử lý**: DISCREPANCY-T07-LYCOS-NAMES và DISCREPANCY-T07-BUGGY-COUNT-34 đã chốt theo (a), đánh dấu [chưa xác minh] chờ SHOR-23; DISCREPANCY-T07-DUPLICATE-PAIRS đã chốt theo (b), kết quả kiểm tra lại ghi tại discrepancies_t07.json ({discrepancies_sha8})
 
 ## Tài nguyên & ngân sách đĩa
 - RAM đỉnh (`PeakWorkingSetSize`): **{disk_and_ram['peak_ram_mb']} MiB**
@@ -626,30 +659,42 @@ def main() -> None:
         {
             "id": "DISCREPANCY-T07-LYCOS-NAMES",
             "ref_note": "F2",
+            "resolution_choice": "a",
+            "resolution_status": "RESOLVED_A_DEFERRED_TO_SHOR-23",
             "reported": "5 tên cột LYCOS trong báo cáo: sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean",
             "measured": "0/5 tên cột tồn tại trong LYCOS-IDS2017 (tên thật: fwd_pkt_len_tot, fwd_iat_mean, fwd_pkt_len_mean, fwd_pkt_hdr_len_tot, iat_mean; thêm lưu ý CSV dùng flag_SYN viết hoa khác flag_syn trong PDF)",
+            "resolution_note": "Giữ số đo thật, đánh dấu [chưa xác minh] tên cột trong báo cáo gốc, chờ sửa ở SHOR-23.",
             "evidence": "results/T07/report_lycos_names_check.json",
         },
         {
             "id": "DISCREPANCY-T07-DUPLICATE-PAIRS",
             "ref_note": "T07_4_pairs",
-            "reported": "Average Packet Size = Packet Length Mean; Fwd Segment Size Avg; Bwd Segment Size Avg",
+            "resolution_choice": "b",
+            "resolution_status": "RESOLVED_B_REVERIFIED_AND_UPDATED",
+            "reported": "Average Packet Size = Packet Length Mean; Fwd Segment Size Avg; Bwd Segment Size Avg; Fwd Header Length = Fwd Header Length.1",
             "measured": (
                 f"Average Packet Size != Packet Length Mean trên {prof['dup_metrics']['Average Packet Size']['neq_rows']:,} "
-                f"dòng ({prof['dup_metrics']['Average Packet Size']['pct_neq']}%, max_abs_diff={prof['dup_metrics']['Average Packet Size']['max_abs_diff']:.6g}) "
-                "do lỗi N vs N+1; tên cột thật là Avg Fwd Segment Size và Avg Bwd Segment Size"
+                f"dòng ({prof['dup_metrics']['Average Packet Size']['pct_neq']}%, max_abs_diff={prof['dup_metrics']['Average Packet Size']['max_abs_diff']:.6g}, "
+                f"gt_1e5={prof['dup_metrics']['Average Packet Size']['gt_1e5_rows']:,}) -> KHÔNG trùng (đã sửa is_duplicate=False, bug_type=N_vs_N+1); "
+                f"3 cột còn lại đều trùng thực sự (0 dòng lệch >1e-5): Avg Fwd Segment Size (max_diff={prof['dup_metrics']['Avg Fwd Segment Size']['max_abs_diff']:.3e}), "
+                f"Avg Bwd Segment Size (max_diff={prof['dup_metrics']['Avg Bwd Segment Size']['max_abs_diff']:.3e}), "
+                f"Fwd Header Length.1 (max_diff=0.0, neq=0)."
             ),
+            "reverification_per_pair": prof["dup_metrics"],
             "evidence": "results/T07/duplicate_pairs_audit.json",
         },
         {
             "id": "DISCREPANCY-T07-BUGGY-COUNT-34",
             "ref_note": "F7",
+            "resolution_choice": "a",
+            "resolution_status": "RESOLVED_A_DEFERRED_TO_SHOR-23",
             "reported": "34 đặc trưng tính sai",
             "measured": (
                 f"{n_buggy_total} đặc trưng CIC lỗi có bằng chứng thực nghiệm trực tiếp "
                 f"({n_buggy_active_cic} cột hoạt động T05 + 7 cột phương sai 0 ở T04 có đối ứng LYCOS khác 0); "
                 "chênh -1 so với 34 và danh sách gốc đầy đủ trong toàn văn PDF Rosay et al. (2022) giữ [chưa xác minh]"
             ),
+            "resolution_note": "Giữ số đo thật 33, đánh dấu [chưa xác minh] con số 34 trong báo cáo gốc, chờ sửa ở SHOR-23.",
             "evidence": "results/T07/mapping.csv",
         },
     ]
@@ -695,10 +740,12 @@ def main() -> None:
         json.dumps({"checks": report_name_checks}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    (results_dir / "discrepancies_t07.json").write_text(
-        json.dumps({"has_discrepancy": True, "discrepancies": discrepancies}, indent=2, ensure_ascii=False) + "\n",
+    disc_path = results_dir / "discrepancies_t07.json"
+    disc_path.write_text(
+        json.dumps({"has_discrepancy": True, "all_resolved": True, "discrepancies": discrepancies}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    disc_sha8 = sha256_file(disc_path)[:8]
 
     raw_gb = round(get_dir_size_bytes(PROJECT_ROOT / "data" / "raw") / (1024**3), 3)
     proc_gb = round(get_dir_size_bytes(PROJECT_ROOT / "data" / "processed") / (1024**3), 3)
@@ -718,7 +765,7 @@ def main() -> None:
     }
 
     report_path = write_report(
-        results_dir, rows, prof, report_name_checks, flag_counts, discrepancies, disk_and_ram
+        results_dir, rows, prof, report_name_checks, flag_counts, discrepancies, disc_sha8, disk_and_ram
     )
     dur_sec = round(time.perf_counter() - t0, 2)
 

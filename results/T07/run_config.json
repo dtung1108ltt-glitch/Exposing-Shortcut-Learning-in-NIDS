@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-12T09:39:13+07:00",
+  "timestamp": "2026-12-12T09:44:30+07:00",
   "ticket": "SHOR-8/T07",
   "seed": [],
-  "git_commit": "e56e4b4",
+  "git_commit": "07f4b60",
   "git_branch": "shor-8-feature-map",
   "python_version": "3.12.8",
   "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
@@ -39,7 +39,7 @@
     "parquet_compression": "zstd"
   },
   "extra": {
-    "duration_sec": 5.14,
+    "duration_sec": 6.05,
     "scope_check": {
       "CIC-IDS2017": {
         "kept_rows": 2519941,
@@ -74,13 +74,13 @@
       "within_10gb_budget": true,
       "disk_free_gb": 24.23,
       "above_20gb_floor": true,
-      "peak_ram_mb": 2240.72
+      "peak_ram_mb": 2217.89
     },
     "mapping_summary": {
       "cic_active_features": 70,
       "lycos_active_features": 73,
       "mapped_1to1_pairs": 64,
-      "cic_duplicates": 4,
+      "cic_duplicates": 3,
       "unmapped_cic_lycos_zero_var": 2,
       "unmapped_lycos_cic_zero_var": 7,
       "unmapped_lycos_only": 2,
@@ -88,8 +88,8 @@
       "buggy_total_empirically_verified": 33
     },
     "t07_aux_checksums": {
-      "feature_mapping.parquet": "7c260cb13f7a86a317f6005430cc91dd918feef18cd581dadee368f50ce1bc60",
-      "error_flags.parquet": "2aeda5a91faaff21ca3b4955e9d1d4462b82e399e81eda87fa18cba971d09293"
+      "feature_mapping.parquet": "5d69eaa59c57ad3d2be6b0236eb05bbd1ec82176670c89d7ceb42c63dfe0e07a",
+      "error_flags.parquet": "e6c12498b290e7bf3888422a3cadc64f402aa454c2b0b55f1ecfdbc6e6eb2968"
     },
     "artifacts": {
       "mapping_csv": "results\\T07\\mapping.csv",

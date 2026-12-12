@@ -1,25 +1,76 @@
 {
   "has_discrepancy": true,
+  "all_resolved": true,
   "discrepancies": [
     {
       "id": "DISCREPANCY-T07-LYCOS-NAMES",
       "ref_note": "F2",
+      "resolution_choice": "a",
+      "resolution_status": "RESOLVED_A_DEFERRED_TO_SHOR-23",
       "reported": "5 tên cột LYCOS trong báo cáo: sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean",
       "measured": "0/5 tên cột tồn tại trong LYCOS-IDS2017 (tên thật: fwd_pkt_len_tot, fwd_iat_mean, fwd_pkt_len_mean, fwd_pkt_hdr_len_tot, iat_mean; thêm lưu ý CSV dùng flag_SYN viết hoa khác flag_syn trong PDF)",
+      "resolution_note": "Giữ số đo thật, đánh dấu [chưa xác minh] tên cột trong báo cáo gốc, chờ sửa ở SHOR-23.",
       "evidence": "results/T07/report_lycos_names_check.json"
     },
     {
       "id": "DISCREPANCY-T07-DUPLICATE-PAIRS",
       "ref_note": "T07_4_pairs",
-      "reported": "Average Packet Size = Packet Length Mean; Fwd Segment Size Avg; Bwd Segment Size Avg",
-      "measured": "Average Packet Size != Packet Length Mean trên 2,191,178 dòng (86.9535%, max_abs_diff=1228) do lỗi N vs N+1; tên cột thật là Avg Fwd Segment Size và Avg Bwd Segment Size",
+      "resolution_choice": "b",
+      "resolution_status": "RESOLVED_B_REVERIFIED_AND_UPDATED",
+      "reported": "Average Packet Size = Packet Length Mean; Fwd Segment Size Avg; Bwd Segment Size Avg; Fwd Header Length = Fwd Header Length.1",
+      "measured": "Average Packet Size != Packet Length Mean trên 2,191,178 dòng (86.9535%, max_abs_diff=1228, gt_1e5=2,191,178) -> KHÔNG trùng (đã sửa is_duplicate=False, bug_type=N_vs_N+1); 3 cột còn lại đều trùng thực sự (0 dòng lệch >1e-5): Avg Fwd Segment Size (max_diff=1.819e-12), Avg Bwd Segment Size (max_diff=1.000e-06), Fwd Header Length.1 (max_diff=0.0, neq=0).",
+      "reverification_per_pair": {
+        "Average Packet Size": {
+          "canonical": "Packet Length Mean",
+          "max_abs_diff": 1228.0,
+          "neq_rows": 2191178,
+          "gt_1e5_rows": 2191178,
+          "total_rows": 2519941,
+          "confirmed_duplicate": false,
+          "mean_abs_diff": 21.087574234806223,
+          "pct_neq": 86.9535
+        },
+        "Avg Fwd Segment Size": {
+          "canonical": "Fwd Packet Length Mean",
+          "max_abs_diff": 1.8189894035458565e-12,
+          "neq_rows": 54142,
+          "gt_1e5_rows": 0,
+          "total_rows": 2519941,
+          "confirmed_duplicate": true,
+          "mean_abs_diff": 4.390598038247788e-16,
+          "pct_neq": 2.1485
+        },
+        "Avg Bwd Segment Size": {
+          "canonical": "Bwd Packet Length Mean",
+          "max_abs_diff": 1.0000003385357559e-06,
+          "neq_rows": 37766,
+          "gt_1e5_rows": 0,
+          "total_rows": 2519941,
+          "confirmed_duplicate": true,
+          "mean_abs_diff": 9.923245542134164e-12,
+          "pct_neq": 1.4987
+        },
+        "Fwd Header Length.1": {
+          "canonical": "Fwd Header Length",
+          "max_abs_diff": 0.0,
+          "neq_rows": 0,
+          "gt_1e5_rows": 0,
+          "total_rows": 2519941,
+          "confirmed_duplicate": true,
+          "mean_abs_diff": 0.0,
+          "pct_neq": 0.0
+        }
+      },
       "evidence": "results/T07/duplicate_pairs_audit.json"
     },
     {
       "id": "DISCREPANCY-T07-BUGGY-COUNT-34",
       "ref_note": "F7",
+      "resolution_choice": "a",
+      "resolution_status": "RESOLVED_A_DEFERRED_TO_SHOR-23",
       "reported": "34 đặc trưng tính sai",
       "measured": "33 đặc trưng CIC lỗi có bằng chứng thực nghiệm trực tiếp (26 cột hoạt động T05 + 7 cột phương sai 0 ở T04 có đối ứng LYCOS khác 0); chênh -1 so với 34 và danh sách gốc đầy đủ trong toàn văn PDF Rosay et al. (2022) giữ [chưa xác minh]",
+      "resolution_note": "Giữ số đo thật 33, đánh dấu [chưa xác minh] con số 34 trong báo cáo gốc, chờ sửa ở SHOR-23.",
       "evidence": "results/T07/mapping.csv"
     }
   ]
