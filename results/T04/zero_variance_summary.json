@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-12T09:12:59+07:00",
+  "duration_sec": 26.83,
+  "CIC-IDS2017": {
+    "total_rows": 2827876,
+    "cols_before": 85,
+    "cols_dropped": 8,
+    "cols_after": 77,
+    "zero_var_cols": [
+      "Bwd PSH Flags",
+      "Bwd URG Flags",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate"
+    ],
+    "post_check_zero_var_count": 0
+  },
+  "LYCOS-IDS2017": {
+    "total_rows": 1837498,
+    "cols_before": 83,
+    "cols_dropped": 3,
+    "cols_after": 80,
+    "zero_var_cols": [
+      "flag_urg",
+      "fwd_flag_urg",
+      "bwd_flag_urg"
+    ],
+    "post_check_zero_var_count": 0
+  },
+  "report_comparison": {
+    "cic_matches_report": true,
+    "lycos_matches_report": true,
+    "has_discrepancy": false,
+    "discrepancies": []
+  },
+  "disk_and_ram": {
+    "data_raw_gb": 3.422,
+    "data_processed_gb": 2.384,
+    "total_data_gb": 5.806,
+    "within_10gb_budget": true,
+    "disk_free_gb": 24.291,
+    "above_20gb_floor": true,
+    "peak_ram_mb": 2151.13
+  }
+}
