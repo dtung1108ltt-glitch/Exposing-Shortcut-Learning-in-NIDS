@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-12T09:48:57+07:00",
+  "ticket": "SHOR-9/T08",
+  "seed": 42,
+  "git_commit": "5655c6c",
+  "git_branch": "shor-9-split",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "primary_split": "intra_class_chronological_80_20",
+    "train_frac": 0.8,
+    "sort_keys": [
+      "timestamp_epoch_us",
+      "row_id"
+    ],
+    "reference_split": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "strategy": "lightweight_index_parquet_in_t08_split_no_matrix_copy",
+    "parquet_compression": "zstd"
+  },
+  "extra": {
+    "duration_sec": 8.81,
+    "disk_and_ram": {
+      "t08_split_mb": 26.93,
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 2.468,
+      "total_data_gb": 5.89,
+      "within_10gb_budget": true,
+      "disk_free_gb": 24.202,
+      "above_20gb_floor": true,
+      "peak_ram_mb": 1229.92
+    },
+    "cic_summary": {
+      "total_rows": 2519941,
+      "train_total": 2015950,
+      "test_total": 503991,
+      "row_id_overlap": 0,
+      "all_classes_temporal_valid": true,
+      "minority_test_counts": {
+        "Brute Force": 2767,
+        "Web Attack": 436,
+        "Bot": 392
+      },
+      "split_sha256": "388253a4a106af242511a95720b7a11a10e2d1373e4e480a036e344864264c9d"
+    },
+    "lycos_summary": {
+      "total_rows": 1837487,
+      "train_total": 1469987,
+      "test_total": 367500,
+      "row_id_overlap": 0,
+      "all_classes_temporal_valid": true,
+      "minority_test_counts": {
+        "Brute Force": 1393,
+        "Web Attack": 407,
+        "Bot": 147
+      },
+      "split_sha256": "78796bde896d13adf7dd222c9e156ee9eafbf2f3bbd59f0b6fce4adaa12df73f"
+    },
+    "artifacts": {
+      "split_summary_csv": "results\\T08\\split_summary.csv",
+      "cv5_fold_summary_csv": "results\\T08\\cv5_fold_summary.csv",
+      "leakage_audit_json": "results\\T08\\leakage_audit.json",
+      "report_md": "results\\T08\\t08_report.md"
+    }
+  }
+}
