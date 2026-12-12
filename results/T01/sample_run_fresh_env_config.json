@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-12T08:19:43+07:00",
+  "ticket": "SHOR-2/T01",
+  "seed": 42,
+  "git_commit": "dbce51c",
+  "git_branch": "shor-2-setup",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv_verify\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "run_name": "sample_run_fresh_env",
+    "fixed_seeds_convention": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_samples": 240,
+    "n_features": 10,
+    "n_classes": 3,
+    "test_size": 0.25,
+    "models": [
+      "xgboost",
+      "lightgbm",
+      "catboost"
+    ],
+    "shap_check": "xgboost_TreeExplainer"
+  },
+  "extra": {
+    "seed_info": {
+      "seed": 42,
+      "pythonhashseed": "42"
+    },
+    "output_csv": "results\\T01\\sample_run_fresh_env.csv",
+    "output_csv_sha256": "1c47713216b7ea87667fb5bd94c6354ce9ed4cdcf91f90102e41dc6a6f6e49ba"
+  }
+}

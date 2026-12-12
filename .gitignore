@@ -1,0 +1,42 @@
+# Raw and processed datasets (never commit raw/large intermediate data)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Virtual environments & caches
+.venv/
+.venv_verify/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+catboost_info/
+
+# Large model artifacts and binary dumps
+*.pkl
+*.joblib
+*.model
+*.ubj
+*.cbm
+*.h5
+*.pt
+*.onnx
+*.npy
+*.npz
+*.parquet
+*.feather
+*.zip
+*.tar.gz
+*.7z
+
+# Secrets, credentials, and local MCP config
+.env
+.env.*
+*.key
+*.pem
+*token*
+.agents/mcp_config.json

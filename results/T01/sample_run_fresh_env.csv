@@ -1,0 +1,4 @@
+model,seed,n_train,n_test,accuracy,macro_f1,mean_abs_shap,proba_sha256_16
+xgboost,42,180,60,0.58333333,0.58191578,0.0999215,39312e166be1225f
+lightgbm,42,180,60,0.53333333,0.53187409,,d3da5c91b878294a
+catboost,42,180,60,0.71666667,0.71844245,,cc85b5afc7ebe69d

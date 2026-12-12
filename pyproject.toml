@@ -1,0 +1,21 @@
+[project]
+name = "shortcutlens"
+version = "0.1.0"
+description = "Exposing and verifying shortcut learning in NIDS: CIC-IDS2017 vs LYCOS-IDS2017 (RQ1-RQ3)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "xgboost>=2.1.0,<4.0.0",
+    "lightgbm>=4.5.0,<5.0.0",
+    "catboost>=1.2.7,<2.0.0",
+    "shap>=0.46.0,<1.0.0",
+    "scikit-learn>=1.5.0,<2.0.0",
+    "pandas>=2.2.0,<3.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "scipy>=1.14.0,<2.0.0",
+    "matplotlib>=3.9.0,<4.0.0",
+    "pytest>=8.3.0,<10.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
