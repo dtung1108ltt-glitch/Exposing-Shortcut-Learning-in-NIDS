@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-12T10:03:53+07:00",
+  "timestamp": "2026-12-12T10:09:27+07:00",
   "ticket": "SHOR-10/T09",
   "seed": 42,
-  "git_commit": "7039954",
+  "git_commit": "4dbd5c9",
   "git_branch": "shor-10-appendices",
   "python_version": "3.12.8",
   "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
@@ -36,16 +36,16 @@
     "parquet_compression": "zstd"
   },
   "extra": {
-    "duration_sec": 7.51,
+    "duration_sec": 6.57,
     "disk_and_ram": {
       "t09_aux_mb": 20.16,
       "data_raw_gb": 3.422,
       "data_processed_gb": 2.488,
       "total_data_gb": 5.91,
       "within_10gb_budget": true,
-      "disk_free_gb": 24.18,
+      "disk_free_gb": 24.179,
       "above_20gb_floor": true,
-      "peak_ram_mb": 1116.27
+      "peak_ram_mb": 1116.25
     },
     "cic_overall": {
       "dataset": "CIC-IDS2017",
@@ -96,11 +96,11 @@
       }
     },
     "artifact_hashes": {
-      "heuristic_config.json": "ffe989ef03f6a2c2f33fb5621eec52435b60651154774a2f1dd90a8a04138710",
+      "heuristic_config.json": "421887e7eef4e006c61eed440473caedb2d91034767f9cc98fe8a83e7b13b7d5",
       "appendices_by_class.csv": "6f5260a17cacfe0d6296d22d7f09c074f10bd5c736da7b21d6d37a4789e20b26",
       "heuristic_variants_comparison.csv": "d80176de213e55e1480ff429bbb46fdcd2ae6515a1b4cec8c59c96a205335ca5",
       "test_class_impact.csv": "d51c8e1172db185db48da020cd994f2e1b58472ac8fc49c0ea73d5f6f08c6451",
-      "t09_report.md": "2445d1aaccd2dc8da4230d6c8d27510944d00baea44cc518a59563e24a7ab302"
+      "t09_report.md": "50dd430c8456bb3cdeff2daad0dbdacc1d5abc579772272bb54034d798c5162f"
     }
   }
 }

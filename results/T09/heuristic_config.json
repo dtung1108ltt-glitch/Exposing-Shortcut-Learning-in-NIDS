@@ -1,5 +1,12 @@
 {
   "heuristic_id": "H1_primary_csv_tcp_teardown_v1",
+  "selected_as_primary": "H1_primary_csv_tcp_teardown_v1",
+  "sensitivity_variants": [
+    "H1_zero_data",
+    "H1_strict_zero_bytes",
+    "H1_reversed_port"
+  ],
+  "selection_rationale": "Approved at SHOR-10 CHECKPOINT: H1_primary_csv_tcp_teardown_v1 (tot_bytes <= 64) captures both 0-byte teardown frames and CICFlowMeter 6B/packet Ethernet-padded / short TLS close_notify appendices (23.89% ALL / 36.93% TCP on CIC; 0.07% ALL / 0.14% TCP on LYCOS). H1_zero_data (25.57% TCP) and the other variants are retained for T15 sensitivity checks. Unknown flows (27,694 CIC = 1.10%) are kept in T15 primary removal with a separate sensitivity check removing unknown flows.",
   "scope": "CSV flow-level approximation without PCAP (per T02 CHECKPOINT decision C)",
   "target_classes": [
     "Benign",

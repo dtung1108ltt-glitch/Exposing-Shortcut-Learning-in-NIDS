@@ -74,6 +74,19 @@ def build_heuristic_config() -> dict[str, Any]:
     """Return formal, versioned CSV-only TCP appendices heuristic specification."""
     return {
         "heuristic_id": "H1_primary_csv_tcp_teardown_v1",
+        "selected_as_primary": "H1_primary_csv_tcp_teardown_v1",
+        "sensitivity_variants": [
+            "H1_zero_data",
+            "H1_strict_zero_bytes",
+            "H1_reversed_port",
+        ],
+        "selection_rationale": (
+            "Approved at SHOR-10 CHECKPOINT: H1_primary_csv_tcp_teardown_v1 (tot_bytes <= 64) captures both "
+            "0-byte teardown frames and CICFlowMeter 6B/packet Ethernet-padded / short TLS close_notify appendices "
+            "(23.89% ALL / 36.93% TCP on CIC; 0.07% ALL / 0.14% TCP on LYCOS). H1_zero_data (25.57% TCP) and "
+            "the other variants are retained for T15 sensitivity checks. Unknown flows (27,694 CIC = 1.10%) are "
+            "kept in T15 primary removal with a separate sensitivity check removing unknown flows."
+        ),
         "scope": "CSV flow-level approximation without PCAP (per T02 CHECKPOINT decision C)",
         "target_classes": list(TARGET_CLASSES),
         "heartbleed_excluded": True,
@@ -526,7 +539,8 @@ def write_report(
 
 - **Tác động lên lớp thiểu số `Bot`**:
   - **LYCOS-IDS2017 `Bot` (`147` mẫu test)**: bị gắn cờ **`{lyc_bot_te['test_appendix_n']}`** mẫu (`{lyc_bot_te['test_appendix_pct_of_class']:.2f}%`), `unknown = {lyc_bot_te['test_unknown_n']}` → **KHÔNG ảnh hưởng, giữ nguyên `147/147` mẫu test** (và `0/588` trên tập train).
-  - **CIC-IDS2017 `Bot` (`392` mẫu test)**: bị gắn cờ **`{cic_bot_te['test_appendix_n']}`** mẫu (`{cic_bot_te['test_appendix_pct_of_class']:.2f}%`), `unknown = {cic_bot_te['test_unknown_n']}` → **KHÔNG ảnh hưởng tập test (`392/392` giữ nguyên)**; tuy nhiên trên **tập train** có tới **`{cic_bot_tr['appendix_n']:,}/{cic_bot_tr['total_flows']:,}` (`{cic_bot_tr['appendix_pct_all']:.2f}%`)** mẫu `Bot` bị gắn cờ appendix (dịch chuyển phân bố thời gian rõ rệt giữa train và test ở lớp `Bot` CIC — khi loại ở T15, tập train `Bot` giảm còn `{cic_bot_tr['remaining_if_removed_n']:,}` mẫu trong khi tập test vẫn giữ `{cic_bot_te['test_remaining_n']:,}` mẫu).
+  - **CIC-IDS2017 `Bot` (`392` mẫu test)**: bị gắn cờ **`{cic_bot_te['test_appendix_n']}`** mẫu (`{cic_bot_te['test_appendix_pct_of_class']:.2f}%`), `unknown = {cic_bot_te['test_unknown_n']}` → **KHÔNG ảnh hưởng tập test (`392/392` giữ nguyên)**; tuy nhiên trên **tập train** có tới **`{cic_bot_tr['appendix_n']:,}/{cic_bot_tr['total_flows']:,}` (`{cic_bot_tr['appendix_pct_all']:.2f}%`)** mẫu `Bot` bị gắn cờ appendix.
+  - **Rủi ro dịch chuyển thời gian CIC Bot (`CIC Bot time-shift`)**: 100% appendices của lớp `Bot` trên CIC-IDS2017 (`{cic_bot_tr['appendix_n']:,}/{cic_bot['appendix_n']:,}` luồng) tập trung hoàn toàn ở nửa đầu thời gian (train **46.55%** / test **0.00%**). Nếu mô hình học lối tắt nhận diện `Bot` dựa trên đặc trưng của các luồng appendix cực ngắn ở tập train, hiệu năng tổng quát hóa trên tập test (nơi 0% là appendix) có thể suy giảm mạnh; **đề xuất T10 (`SHOR-11`) giải thích rõ hiện tượng này khi báo cáo F1 lớp `Bot`**.
 
 ## 7. Tài nguyên, ngân sách đĩa & Hash bằng chứng
 - RAM đỉnh (`PeakWorkingSetSize`): **{disk_and_ram['peak_ram_mb']} MiB**
@@ -541,8 +555,10 @@ def write_report(
   - `data/processed/t09_aux/cic_appendices_flags.parquet`: `{cic_res['aux_sha256'][:8]}`
   - `data/processed/t09_aux/lycos_appendices_flags.parquet`: `{lyc_res['aux_sha256'][:8]}`
 
-## 8. CHECKPOINT chờ duyệt
-- Dừng tại trạng thái `In Progress` theo mục 5 `agent_behavior.txt` và yêu cầu `[C]`, chờ người dùng duyệt định nghĩa heuristic `H1_primary` (và lựa chọn xử lý `unknown` khi sang T15) trước khi chuyển `SHOR-10` sang `Done`.
+## 8. Chốt CHECKPOINT T09
+- H1_primary được chốt làm định nghĩa chính cho T09/T15; H1_zero_data là sensitivity check ở T15; unknown (27,694 dòng CIC) giữ lại ở T15 kèm sensitivity check riêng
+- Trường `selected_as_primary = "H1_primary_csv_tcp_teardown_v1"` và `sensitivity_variants = ["H1_zero_data", "H1_strict_zero_bytes", "H1_reversed_port"]` kèm lý do chốt đã được ghi vào `results/T09/heuristic_config.json` (`sha256={artifact_hashes['heuristic_config.json'][:8]}`).
+- Đã ghi nhận rủi ro dịch chuyển thời gian `CIC Bot` (100% appendices ở nửa đầu thời gian, train 46.55% / test 0.00%) và chuyển giao yêu cầu phân tích ảnh hưởng lên F1 lớp `Bot` cho `SHOR-11` (`T10`).
 """
     rp = results_dir / "t09_report.md"
     rp.write_text(md, encoding="utf-8")

@@ -86,3 +86,21 @@ def test_t09_disk_budget_and_prior_aux_untouched() -> None:
     assert (PROJECT_ROOT / "data/processed/t07_aux/feature_mapping.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t08_split/cic_split_indices.parquet").is_file()
     assert (PROJECT_ROOT / "data/processed/t08_split/boundary_tie_rows.parquet").is_file()
+
+
+def test_t09_three_checkpoint_additions() -> None:
+    cfg = json.loads((RESULTS_T09 / "heuristic_config.json").read_text(encoding="utf-8"))
+    assert cfg["selected_as_primary"] == "H1_primary_csv_tcp_teardown_v1"
+    assert cfg["sensitivity_variants"] == ["H1_zero_data", "H1_strict_zero_bytes", "H1_reversed_port"]
+    assert len(cfg["selection_rationale"]) > 20
+
+    rep = (RESULTS_T09 / "t09_report.md").read_text(encoding="utf-8")
+    expected_sentence = (
+        "H1_primary được chốt làm định nghĩa chính cho T09/T15; "
+        "H1_zero_data là sensitivity check ở T15; "
+        "unknown (27,694 dòng CIC) giữ lại ở T15 kèm sensitivity check riêng"
+    )
+    assert expected_sentence in rep
+    assert "CIC Bot time-shift" in rep
+    assert "train **46.55%** / test **0.00%**" in rep
+
