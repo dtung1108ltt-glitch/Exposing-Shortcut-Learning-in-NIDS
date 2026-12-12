@@ -1,0 +1,322 @@
+{
+  "csv_count": 8,
+  "all_have_timestamp": true,
+  "all_have_flow_id": true,
+  "all_have_source_ip": true,
+  "any_whitespace_in_headers": true,
+  "any_fwd_header_len_duplicate": true,
+  "files": [
+    {
+      "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Monday-WorkingHours.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    },
+    {
+      "file": "Wednesday-workingHours.pcap_ISCX.csv",
+      "encoding_header": "utf-8-sig",
+      "num_cols": 85,
+      "has_timestamp": true,
+      "has_flow_id": true,
+      "has_source_ip": true,
+      "has_fwd_header_len_dup": true,
+      "duplicate_stripped_cols": [
+        "Fwd Header Length"
+      ],
+      "whitespace_col_count": 70,
+      "whitespace_col_examples": [
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol"
+      ],
+      "first_10_raw_cols": [
+        "Flow ID",
+        " Source IP",
+        " Source Port",
+        " Destination IP",
+        " Destination Port",
+        " Protocol",
+        " Timestamp",
+        " Flow Duration",
+        " Total Fwd Packets",
+        " Total Backward Packets"
+      ],
+      "last_5_raw_cols": [
+        "Idle Mean",
+        " Idle Std",
+        " Idle Max",
+        " Idle Min",
+        " Label"
+      ]
+    }
+  ]
+}

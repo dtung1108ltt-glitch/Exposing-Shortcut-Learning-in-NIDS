@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-12T08:48:25+07:00",
+  "download": {
+    "status": "downloaded",
+    "url": "https://maupiti-git.univ-lemans.fr/lycos/lycos-ids2017/archive/master.zip",
+    "path": "D:\\Exposing Shortcut Learning in NIDS\\data\\raw\\lycos-ids2017-master.zip",
+    "size_bytes": 532484362,
+    "sha256": "7457f65587fe609fbe983672c12577bb9a07996e6920f8e4a183b8a24a51cf1e",
+    "free_before_gb": 30.102,
+    "free_after_gb": 29.605,
+    "duration_sec": 395.61,
+    "checksum_note": "tự tính, không có checksum chính thức"
+  },
+  "outer_extract": {
+    "zip_comment": "65b9f2fea8195b8c5220ae1a4191d03ea65619bb",
+    "outer_member_count": 39,
+    "outer_total_uncompressed_bytes": 533517267,
+    "selected_count": 20,
+    "selected_uncompressed_bytes": 533341104,
+    "manifest_csv": "results\\T02\\outer_zip_manifest.csv"
+  },
+  "cic_inner_extract": {
+    "zip_count": 8,
+    "total_extracted_bytes": 1203105382
+  },
+  "lycos_inner_extract": {
+    "zip_count": 5,
+    "total_extracted_bytes": 1405449026
+  },
+  "disk_free_after_extract_gb": 26.679,
+  "cic_header_summary": {
+    "csv_count": 8,
+    "all_have_timestamp": true,
+    "all_have_flow_id": true,
+    "all_have_source_ip": true,
+    "any_whitespace_in_headers": true,
+    "any_fwd_header_len_duplicate": true
+  },
+  "labelling_audit_summary": {
+    "sha256": "0e9d08f69657e73b5e24e707f2ddcc06cd5e40fbdf8e64be61ea1836d96aa9a1",
+    "imports": [
+      "glob",
+      "logging",
+      "multiprocessing",
+      "numpy",
+      "os",
+      "pandas",
+      "time"
+    ],
+    "suspicious_calls": [],
+    "is_clean_by_ast": true,
+    "archive_zip_comment": "65b9f2fea8195b8c5220ae1a4191d03ea65619bb"
+  }
+}

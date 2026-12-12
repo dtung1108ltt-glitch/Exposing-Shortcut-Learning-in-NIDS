@@ -1,0 +1,37 @@
+{
+  "ticket": "SHOR-8/T07",
+  "definitions": {
+    "negative_value_bug": "Physically non-negative CIC feature contains negative values (<0) on kept 6-class rows (excluding Init_Win -1 sentinel).",
+    "flag_misassignment": "CIC TCP flag feature empirically identical (max_abs_diff == 0.0 on all 2,519,941 rows) to a different TCP flag.",
+    "subflow_equals_total": "CIC Subflow feature equals Total flow count/bytes on >=99.99% of kept rows (broken subflow aggregation).",
+    "truncation_bug": "CIC feature is integer-truncated (0 non-integer rows) while LYCOS counterpart is continuous float.",
+    "off_by_one_pkt_len": "CIC Packet Length statistics exhibit off-by-one phantom packet bug (N+1 denominator).",
+    "N_vs_N+1": "CIC Average Packet Size (TotalBytes/N) diverges from Packet Length Mean (TotalBytes/(N+1)) on 86.95% of rows (max_abs_diff=1228.0); NOT a duplicate (is_duplicate=False).",
+    "duplicate_column": "Confirmed duplicate column in CIC-IDS2017 (is_duplicate=True; 0 rows with abs_diff > 1e-5).",
+    "unmapped_lycos_zero_var": "Active CIC feature whose LYCOS counterpart had zero variance and was dropped in T04.",
+    "unmapped_cic_zero_var": "Active LYCOS feature whose CIC counterpart had zero variance in CICFlowMeter and was dropped in T04.",
+    "unmapped_lycos_only": "LYCOS-only feature with no counterpart in CIC-IDS2017.",
+    "dtype_mismatch": "Numeric dtype differs between mapped CIC and LYCOS columns (e.g. int64 vs float64).",
+    "name_case_pdf_mismatch": "LYCOS CSV column name casing differs from LycoSTand_features.pdf (flag_SYN vs flag_syn)."
+  },
+  "counts_by_flag": {
+    "dtype_mismatch": 14,
+    "negative_value_bug": 11,
+    "unmapped_cic_zero_var": 7,
+    "subflow_equals_total": 4,
+    "duplicate_column": 3,
+    "off_by_one_pkt_len": 3,
+    "flag_misassignment": 2,
+    "unmapped_lycos_only": 2,
+    "unmapped_lycos_zero_var": 2,
+    "N_vs_N+1": 1,
+    "name_case_pdf_mismatch": 1,
+    "truncation_bug": 1
+  },
+  "buggy_counts": {
+    "active_cic_buggy": 26,
+    "t04_dropped_cic_zero_var_vs_lycos_nonzero": 7,
+    "total_empirically_verified_buggy": 33,
+    "reported_target": 34
+  }
+}

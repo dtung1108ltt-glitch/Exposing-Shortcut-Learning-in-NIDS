@@ -1,0 +1,27 @@
+{
+  "ticket": "SHOR-2/T01",
+  "timestamp": "2026-12-12T08:20:00+07:00",
+  "acceptance_checks": [
+    {
+      "ac": 1,
+      "criterion": "Cài lại từ đầu bằng một lệnh.",
+      "result": "PASS",
+      "command": "uv sync --frozen --link-mode=copy",
+      "verified_fresh_env": ".venv_verify (created from scratch via uv sync --frozen --offline --link-mode=copy, 33 packages installed in 3.33s, exit=0, cleaned up after check)",
+      "fresh_env_output_csv": "results/T01/sample_run_fresh_env.csv",
+      "fresh_env_csv_sha256": "1c47713216b7ea87667fb5bd94c6354ce9ed4cdcf91f90102e41dc6a6f6e49ba"
+    },
+    {
+      "ac": 2,
+      "criterion": "Chạy script mẫu với seed cố định cho kết quả giống nhau hai lần.",
+      "result": "PASS",
+      "seed": 42,
+      "run1_csv": "results/T01/sample_run_1.csv",
+      "run2_csv": "results/T01/sample_run_2.csv",
+      "run1_sha256": "1c47713216b7ea87667fb5bd94c6354ce9ed4cdcf91f90102e41dc6a6f6e49ba",
+      "run2_sha256": "1c47713216b7ea87667fb5bd94c6354ce9ed4cdcf91f90102e41dc6a6f6e49ba",
+      "exact_match": true,
+      "pytest_result": "4 passed in 4.00s"
+    }
+  ]
+}

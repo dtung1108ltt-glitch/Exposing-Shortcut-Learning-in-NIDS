@@ -1,0 +1,135 @@
+{
+  "stability_config": {
+    "reg_lambda": 1.0,
+    "max_delta_step": 1.0,
+    "min_sum_hessian_in_leaf": 1.0
+  },
+  "pass_checks": {
+    "all_10_models_400_rounds": true,
+    "zero_leaves_gt_50": true,
+    "total_leaves_gt_50": 0,
+    "bot_ci_nonzero_both": true
+  },
+  "per_model_leaf_audit": [
+    {
+      "dataset": "CIC-IDS2017",
+      "seed": 42,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 57204,
+      "min_leaf": -7.203134,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "seed": 43,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 57636,
+      "min_leaf": -7.203134,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "seed": 44,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 57669,
+      "min_leaf": -7.203133,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "seed": 45,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 57407,
+      "min_leaf": -7.203134,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "CIC-IDS2017",
+      "seed": 46,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 57392,
+      "min_leaf": -7.203135,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "seed": 42,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 41424,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "seed": 43,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 41247,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "seed": 44,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 41615,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "seed": 45,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 41465,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    },
+    {
+      "dataset": "LYCOS-IDS2017",
+      "seed": 46,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 41520,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0
+    }
+  ]
+}

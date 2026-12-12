@@ -1,0 +1,14 @@
+{
+  "has_discrepancy": true,
+  "id": "DISCREPANCY-T06-HEARTBLEED",
+  "reported_in_ticket": "Quy đổi nhãn về 6 nhóm (Benign, DoS/DDoS, PortScan, Brute Force, Web Attack, Bot); chỉ nêu loại Infiltration và lưu lượng chiều Thứ Năm; không đề cập Heartbleed.",
+  "measured": {
+    "CIC-IDS2017_Heartbleed_rows": 11,
+    "LYCOS-IDS2017_heartbleed_rows": 11
+  },
+  "current_handling": "DROP_HEARTBLEED_DISCREPANCY (loại 11 mẫu CIC và 11 mẫu LYCOS để bảo toàn đúng 6 nhóm đích)",
+  "options_for_user": {
+    "a": "Giữ nguyên loại bỏ 11 mẫu Heartbleed ở mỗi bộ (đúng 6 nhóm đích, tránh lớp 11 mẫu chỉ có 2 mẫu test sau split 80/20) và đánh dấu sửa báo cáo ở SHOR-23.",
+    "b": "Kiểm tra lại / đổi cách ánh xạ (ví dụ gộp Heartbleed vào nhóm khác hoặc giữ riêng) trước khi chốt SHOR-7."
+  }
+}

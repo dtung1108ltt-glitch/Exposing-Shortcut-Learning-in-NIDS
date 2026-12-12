@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-12-12T09:29:02+07:00",
+  "ticket": "SHOR-7/T06",
+  "seed": [],
+  "git_commit": "8870898",
+  "git_branch": "shor-7-labels",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "target_classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "thursday_cutoff_epoch_us": 1499353200000000,
+    "heartbleed_handling": "DROP_HEARTBLEED_DISCREPANCY",
+    "strategy": "aux_labels_table_in_t06_aux_no_matrix_copy",
+    "parquet_compression": "zstd"
+  },
+  "extra": {
+    "duration_sec": 5.57,
+    "disk_and_ram": {
+      "t06_aux_mb": 26.72,
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 2.442,
+      "total_data_gb": 5.864,
+      "within_10gb_budget": true,
+      "disk_free_gb": 24.23,
+      "above_20gb_floor": true,
+      "peak_ram_mb": 1025.25
+    },
+    "CIC-IDS2017": {
+      "dataset": "CIC-IDS2017",
+      "t06_aux_path": "data/processed/t06_aux/cic_labels_aux.parquet",
+      "t06_aux_sha256": "8763ef359973987d4b7056828b70f749a888a99da2887925ace6c9d96ed01043",
+      "t06_aux_size_bytes": 14987434,
+      "rows_before": 2827876,
+      "rows_kept": 2519941,
+      "rows_dropped_total": 307935,
+      "after_counts": {
+        "Benign": 1963432,
+        "DoS/DDoS": 379737,
+        "PortScan": 158804,
+        "Brute Force": 13832,
+        "Web Attack": 2180,
+        "Bot": 1956
+      },
+      "drop_reason_counts": {
+        "keep": 2519941,
+        "thursday_ge_15utc": 307888,
+        "infiltration_and_thursday_ge_15utc": 36,
+        "heartbleed_discrepancy": 11
+      },
+      "thursday_breakdown": {
+        "total_thursday_rows_before": 458626,
+        "thursday_lt_15utc_kept": 150702,
+        "thursday_ge_15utc_total_dropped": 307924,
+        "thursday_ge_15utc_infiltration": 36,
+        "thursday_ge_15utc_non_infiltration": 307888,
+        "thursday_ge_15utc_by_file": {
+          "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.parquet": 288395,
+          "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.parquet": 19529
+        },
+        "infiltration_total_dropped": 36,
+        "heartbleed_total_dropped": 11
+      }
+    },
+    "LYCOS-IDS2017": {
+      "dataset": "LYCOS-IDS2017",
+      "t06_aux_path": "data/processed/t06_aux/lycos_labels_aux.parquet",
+      "t06_aux_sha256": "1fb4fc2cb326376fb36212014aea0c11aa4c041dd72c11d026d66a33430d7148",
+      "t06_aux_size_bytes": 13025801,
+      "rows_before": 1837498,
+      "rows_kept": 1837487,
+      "rows_dropped_total": 11,
+      "after_counts": {
+        "Benign": 1395675,
+        "DoS/DDoS": 271976,
+        "PortScan": 160106,
+        "Brute Force": 6962,
+        "Web Attack": 2033,
+        "Bot": 735
+      },
+      "drop_reason_counts": {
+        "keep": 1837487,
+        "heartbleed_discrepancy": 11
+      },
+      "thursday_breakdown": {
+        "total_thursday_rows_before": 112481,
+        "thursday_lt_15utc_kept": 112481,
+        "thursday_ge_15utc_total_dropped": 0,
+        "thursday_ge_15utc_infiltration": 0,
+        "thursday_ge_15utc_non_infiltration": 0,
+        "thursday_ge_15utc_by_file": {
+          "Thursday-WorkingHours.pcap_lycos.parquet": 0
+        },
+        "infiltration_total_dropped": 0,
+        "heartbleed_total_dropped": 11
+      }
+    },
+    "discrepancy": {
+      "has_discrepancy": true,
+      "id": "DISCREPANCY-T06-HEARTBLEED",
+      "reported_in_ticket": "Quy đổi nhãn về 6 nhóm (Benign, DoS/DDoS, PortScan, Brute Force, Web Attack, Bot); chỉ nêu loại Infiltration và lưu lượng chiều Thứ Năm; không đề cập Heartbleed.",
+      "measured": {
+        "CIC-IDS2017_Heartbleed_rows": 11,
+        "LYCOS-IDS2017_heartbleed_rows": 11
+      },
+      "current_handling": "DROP_HEARTBLEED_DISCREPANCY (loại 11 mẫu CIC và 11 mẫu LYCOS để bảo toàn đúng 6 nhóm đích)",
+      "options_for_user": {
+        "a": "Giữ nguyên loại bỏ 11 mẫu Heartbleed ở mỗi bộ (đúng 6 nhóm đích, tránh lớp 11 mẫu chỉ có 2 mẫu test sau split 80/20) và đánh dấu sửa báo cáo ở SHOR-23.",
+        "b": "Kiểm tra lại / đổi cách ánh xạ (ví dụ gộp Heartbleed vào nhóm khác hoặc giữ riêng) trước khi chốt SHOR-7."
+      }
+    },
+    "artifacts": {
+      "label_mapping": "results\\T06\\label_mapping.json",
+      "class_distribution_csv": "results\\T06\\class_distribution_before_after.csv",
+      "thursday_audit": "results\\T06\\thursday_boundary_audit.json",
+      "discrepancy_json": "results\\T06\\discrepancy_heartbleed.json",
+      "report_md": "results\\T06\\t06_report.md"
+    }
+  }
+}

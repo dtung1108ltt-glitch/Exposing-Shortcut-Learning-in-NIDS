@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-12T16:53:29+07:00",
+  "ticket": "SHOR-15/T14",
+  "seed": 42,
+  "git_commit": "0b9caad",
+  "git_branch": "shor-15-rq1",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "primary_split": "T08 Intra-class Chronological 80/20 (388253a4 / 78796bde)",
+    "control_split": "T08 5-Fold StratifiedKFold (cv5_fold, seed=42) for XGBoost, LightGBM, CatBoost, RF, DT",
+    "n_models_primary": 11,
+    "n_models_cv5": 5,
+    "bootstrap": {
+      "method": "stratified_exact_multinomial_cm",
+      "n_bootstrap": 1000,
+      "random_state": 42
+    },
+    "false_alarms_assumption": "10,000,000 flows, 100% BENIGN background",
+    "formulas": {
+      "macro_f1_6cls": "(1/6) * sum_{c=0..5} F1_c",
+      "macro_f1_5cls_no_bot": "(1/5) * sum_{c!=Bot} F1_c",
+      "fpr": "(N_Benign - TP_Benign) / N_Benign"
+    }
+  },
+  "extra": {
+    "duration_sec": 4600.67,
+    "disk_and_ram": {
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 2.06,
+      "total_data_gb": 5.482,
+      "within_10gb_budget": true,
+      "disk_free_gb": 24.622,
+      "above_20gb_floor": true,
+      "peak_ram_mb": 3404.18
+    },
+    "internal_consistency": {
+      "all_consistent": true,
+      "max_abs_diff": 0.0,
+      "n_runs": 110
+    },
+    "artifact_hashes": {
+      "rq1_boosting_confusion_matrices.json": "1d1d731d6fbf238d33e082e3913207da0637c01bd78076b87f3498e7aa5ad95c",
+      "rq1_cv5_vs_temporal.csv": "54a7d094f0eddddb6973398d6750b7c1ea2ed7b696d6743fc372b329e2f267eb",
+      "rq1_false_alarms_10m.csv": "e9cd936c80f2ad84a3a744fae8670b177c76f14b678e74618b8df67ab1ecfb01",
+      "rq1_internal_consistency_audit.json": "6c93d0f541b42025fe2d1b0ee1d178143aa4bc944c69a36c33ede1b95684bb01",
+      "rq1_macro_f1_decomposition.csv": "c67ab68a49f49dac711cc2538793e79309748838b192a6c51660cb86e205a545",
+      "rq1_main_table.csv": "ff7af2662c3dd86dd30fe649b239bf7960b4f21af24f8553e2a45980949d0f08",
+      "rq1_per_class_table.csv": "9b4fb59f276b3324fc1b02adf29298a90bc6903e0d39429c5602204a3424ae42",
+      "rq1_report_discrepancies.json": "b71a7912e6befeadc5a7cd2c1f70887448d14b99a3bc4392b31e16a9fa49a7e0",
+      "t14_report.md": "a9f8403f48f707db5d9ea80f91ea09ee1e36657a848326ed6dda167a15844aa2"
+    }
+  }
+}

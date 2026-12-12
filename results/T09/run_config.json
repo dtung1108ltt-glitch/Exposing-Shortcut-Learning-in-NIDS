@@ -1,0 +1,106 @@
+{
+  "timestamp": "2026-12-12T10:09:27+07:00",
+  "ticket": "SHOR-10/T09",
+  "seed": 42,
+  "git_commit": "4dbd5c9",
+  "git_branch": "shor-10-appendices",
+  "python_version": "3.12.8",
+  "python_executable": "D:\\Exposing Shortcut Learning in NIDS\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "heuristic_id": "H1_primary_csv_tcp_teardown_v1",
+    "max_total_packets": 4,
+    "max_total_payload_bytes": 64,
+    "well_known_port_max": 1024,
+    "lycos_require_syn_zero": true,
+    "cic_require_syn_zero": false,
+    "strategy": "lightweight_flag_parquet_in_t09_aux_no_matrix_copy",
+    "parquet_compression": "zstd"
+  },
+  "extra": {
+    "duration_sec": 6.57,
+    "disk_and_ram": {
+      "t09_aux_mb": 20.16,
+      "data_raw_gb": 3.422,
+      "data_processed_gb": 2.488,
+      "total_data_gb": 5.91,
+      "within_10gb_budget": true,
+      "disk_free_gb": 24.179,
+      "above_20gb_floor": true,
+      "peak_ram_mb": 1116.25
+    },
+    "cic_overall": {
+      "dataset": "CIC-IDS2017",
+      "split": "overall",
+      "class": "ALL",
+      "total_flows": 2519941,
+      "tcp_flows": 1630037,
+      "tcp_pct_all": 64.6855,
+      "appendix_n": 601974,
+      "appendix_pct_all": 23.8884,
+      "appendix_pct_tcp": 36.9301,
+      "unknown_n": 27694,
+      "unknown_protocol_0_n": 1377,
+      "unknown_ambiguous_tcp_n": 26317,
+      "unknown_pct_all": 1.099,
+      "non_appendix_n": 1890273,
+      "reversed_port_appendix_n": 314928,
+      "remaining_if_removed_n": 1917967
+    },
+    "lycos_overall": {
+      "dataset": "LYCOS-IDS2017",
+      "split": "overall",
+      "class": "ALL",
+      "total_flows": 1837487,
+      "tcp_flows": 949804,
+      "tcp_pct_all": 51.6904,
+      "appendix_n": 1344,
+      "appendix_pct_all": 0.0731,
+      "appendix_pct_tcp": 0.1415,
+      "unknown_n": 2,
+      "unknown_protocol_0_n": 0,
+      "unknown_ambiguous_tcp_n": 2,
+      "unknown_pct_all": 0.0001,
+      "non_appendix_n": 1836141,
+      "reversed_port_appendix_n": 0,
+      "remaining_if_removed_n": 1836143
+    },
+    "aux_files": {
+      "cic": {
+        "path": "data/processed/t09_aux/cic_appendices_flags.parquet",
+        "sha256": "e6dc4e30a1c8ed0d7e586786240056b103d72e9bce5ce577d5752ae0e8a14065",
+        "size_bytes": 12559331
+      },
+      "lycos": {
+        "path": "data/processed/t09_aux/lycos_appendices_flags.parquet",
+        "sha256": "d553136d04c0618553ccef1fc93cec96a3ff5b90024c3e6a02a472208c389421",
+        "size_bytes": 8580458
+      }
+    },
+    "artifact_hashes": {
+      "heuristic_config.json": "421887e7eef4e006c61eed440473caedb2d91034767f9cc98fe8a83e7b13b7d5",
+      "appendices_by_class.csv": "6f5260a17cacfe0d6296d22d7f09c074f10bd5c736da7b21d6d37a4789e20b26",
+      "heuristic_variants_comparison.csv": "d80176de213e55e1480ff429bbb46fdcd2ae6515a1b4cec8c59c96a205335ca5",
+      "test_class_impact.csv": "d51c8e1172db185db48da020cd994f2e1b58472ac8fc49c0ea73d5f6f08c6451",
+      "t09_report.md": "50dd430c8456bb3cdeff2daad0dbdacc1d5abc579772272bb54034d798c5162f"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "CIC-IDS2017": {
+    "dataset": "CIC-IDS2017",
+    "total_rows": 2827876,
+    "global_epoch_us_min": 1499082958000000,
+    "global_epoch_us_max": 1499457720000000,
+    "files": [
+      {
+        "file_idx": 0,
+        "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.parquet",
+        "rows": 225711,
+        "row_id_start": 0,
+        "row_id_end": 225710,
+        "raw_unique_hours": [
+          3,
+          4,
+          5
+        ],
+        "pm_rows_adjusted_plus_12h": 225711,
+        "utc_min_iso": "2017-07-07 18:30:00",
+        "utc_max_iso": "2017-07-07 20:02:00",
+        "epoch_us_min": 1499452200000000,
+        "epoch_us_max": 1499457720000000
+      },
+      {
+        "file_idx": 1,
+        "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.parquet",
+        "rows": 286096,
+        "row_id_start": 225711,
+        "row_id_end": 511806,
+        "raw_unique_hours": [
+          1,
+          2,
+          3
+        ],
+        "pm_rows_adjusted_plus_12h": 286096,
+        "utc_min_iso": "2017-07-07 16:00:00",
+        "utc_max_iso": "2017-07-07 18:29:00",
+        "epoch_us_min": 1499443200000000,
+        "epoch_us_max": 1499452140000000
+      },
+      {
+        "file_idx": 2,
+        "file": "Friday-WorkingHours-Morning.pcap_ISCX.parquet",
+        "rows": 190911,
+        "row_id_start": 511807,
+        "row_id_end": 702717,
+        "raw_unique_hours": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "pm_rows_adjusted_plus_12h": 0,
+        "utc_min_iso": "2017-07-07 11:59:00",
+        "utc_max_iso": "2017-07-07 15:59:00",
+        "epoch_us_min": 1499428740000000,
+        "epoch_us_max": 1499443140000000
+      },
+      {
+        "file_idx": 3,
+        "file": "Monday-WorkingHours.pcap_ISCX.parquet",
+        "rows": 529481,
+        "row_id_start": 702718,
+        "row_id_end": 1232198,
+        "raw_unique_hours": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "pm_rows_adjusted_plus_12h": 222656,
+        "utc_min_iso": "2017-07-03 11:55:58",
+        "utc_max_iso": "2017-07-03 20:01:34",
+        "epoch_us_min": 1499082958000000,
+        "epoch_us_max": 1499112094000000
+      },
+      {
+        "file_idx": 4,
+        "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.parquet",
+        "rows": 288395,
+        "row_id_start": 1232199,
+        "row_id_end": 1520593,
+        "raw_unique_hours": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pm_rows_adjusted_plus_12h": 288395,
+        "utc_min_iso": "2017-07-06 16:00:00",
+        "utc_max_iso": "2017-07-06 20:04:00",
+        "epoch_us_min": 1499356800000000,
+        "epoch_us_max": 1499371440000000
+      },
+      {
+        "file_idx": 5,
+        "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.parquet",
+        "rows": 170231,
+        "row_id_start": 1520594,
+        "row_id_end": 1690824,
+        "raw_unique_hours": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "pm_rows_adjusted_plus_12h": 0,
+        "utc_min_iso": "2017-07-06 11:59:00",
+        "utc_max_iso": "2017-07-06 15:59:00",
+        "epoch_us_min": 1499342340000000,
+        "epoch_us_max": 1499356740000000
+      },
+      {
+        "file_idx": 6,
+        "file": "Tuesday-WorkingHours.pcap_ISCX.parquet",
+        "rows": 445645,
+        "row_id_start": 1690825,
+        "row_id_end": 2136469,
+        "raw_unique_hours": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "pm_rows_adjusted_plus_12h": 220641,
+        "utc_min_iso": "2017-07-04 11:53:00",
+        "utc_max_iso": "2017-07-04 20:00:00",
+        "epoch_us_min": 1499169180000000,
+        "epoch_us_max": 1499198400000000
+      },
+      {
+        "file_idx": 7,
+        "file": "Wednesday-workingHours.pcap_ISCX.parquet",
+        "rows": 691406,
+        "row_id_start": 2136470,
+        "row_id_end": 2827875,
+        "raw_unique_hours": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "pm_rows_adjusted_plus_12h": 227159,
+        "utc_min_iso": "2017-07-05 11:42:00",
+        "utc_max_iso": "2017-07-05 20:10:00",
+        "epoch_us_min": 1499254920000000,
+        "epoch_us_max": 1499285400000000
+      }
+    ]
+  },
+  "LYCOS-IDS2017": {
+    "dataset": "LYCOS-IDS2017",
+    "total_rows": 1837498,
+    "global_epoch_us_min": 1499082997567312,
+    "global_epoch_us_max": 1499457759567285,
+    "files": [
+      {
+        "file_idx": 0,
+        "file": "Friday-WorkingHours.pcap_lycos.parquet",
+        "rows": 542962,
+        "row_id_start": 0,
+        "row_id_end": 542961,
+        "utc_min_iso": "2017-07-07 11:59:50.315195",
+        "utc_max_iso": "2017-07-07 20:02:39.567285",
+        "epoch_us_min": 1499428790315195,
+        "epoch_us_max": 1499457759567285
+      },
+      {
+        "file_idx": 1,
+        "file": "Monday-WorkingHours.pcap_lycos.parquet",
+        "rows": 367181,
+        "row_id_start": 542962,
+        "row_id_end": 910142,
+        "utc_min_iso": "2017-07-03 11:56:37.567312",
+        "utc_max_iso": "2017-07-03 20:01:34.164007",
+        "epoch_us_min": 1499082997567312,
+        "epoch_us_max": 1499112094164007
+      },
+      {
+        "file_idx": 2,
+        "file": "Thursday-WorkingHours.pcap_lycos.parquet",
+        "rows": 112481,
+        "row_id_start": 910143,
+        "row_id_end": 1022623,
+        "utc_min_iso": "2017-07-06 11:59:00.490140",
+        "utc_max_iso": "2017-07-06 14:59:58.708313",
+        "epoch_us_min": 1499342340490140,
+        "epoch_us_max": 1499353198708313
+      },
+      {
+        "file_idx": 3,
+        "file": "Tuesday-WorkingHours.pcap_lycos.parquet",
+        "rows": 319637,
+        "row_id_start": 1022624,
+        "row_id_end": 1342260,
+        "utc_min_iso": "2017-07-04 11:53:44.398274",
+        "utc_max_iso": "2017-07-04 20:00:30.041663",
+        "epoch_us_min": 1499169224398274,
+        "epoch_us_max": 1499198430041663
+      },
+      {
+        "file_idx": 4,
+        "file": "Wednesday-WorkingHours.pcap_lycos.parquet",
+        "rows": 495237,
+        "row_id_start": 1342261,
+        "row_id_end": 1837497,
+        "utc_min_iso": "2017-07-05 11:42:42.084372",
+        "utc_max_iso": "2017-07-05 20:07:59.170242",
+        "epoch_us_min": 1499254962084372,
+        "epoch_us_max": 1499285279170242
+      }
+    ]
+  }
+}

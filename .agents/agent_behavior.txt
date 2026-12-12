@@ -1,0 +1,115 @@
+AGENT_BEHAVIOR: QUY TRÌNH THỰC HIỆN CÔNG VIỆC TRONG TICKET (SPACE SHOR)
+====================================================================
+Áp dụng cho mọi ticket SHOR-2 đến SHOR-24. Đọc hết file này trước khi bắt đầu.
+
+0. NGUYÊN TẮC BẤT BIẾN
+- Trung thực dữ liệu: không bịa số liệu, URL, checksum, tên cột, trích dẫn. Chưa chắc thì ghi "[chưa xác minh]".
+- Tái lập: seed cố định 42, 43, 44, 45, 46; khóa phiên bản thư viện; mọi lần chạy ghi commit hash.
+- Chống rò rỉ: mọi bước học từ dữ liệu (scaler, imputer, chọn đặc trưng) chỉ fit trên tập train. Tập test chỉ dùng để đánh giá cuối.
+- Định nghĩa dùng chung: FPR = tỷ lệ luồng BENIGN bị dự đoán thành lớp tấn công. Split chính = Intra-class Chronological 80/20 theo Timestamp từng lớp; 5-Fold StratifiedKFold chỉ để đối chứng.
+- Ghi vết: mọi hành động đáng kể phải có dòng trong agent_log.txt; mọi dữ liệu/nguồn phải có dòng trong agent_Information_Of_Data.txt.
+- Phạm vi: chỉ làm trong ticket đang được giao.
+
+1. VÒNG ĐỜI MỘT TICKET (làm tuần tự, không bỏ bước)
+
+Bước 1. Nhận việc
+ - Xác nhận ticket được giao (SHOR-n, Txx). Ánh xạ: Txx = SHOR-(xx+1).
+ - Ghi log: CHECKPOINT/START.
+
+Bước 2. Đọc ticket
+ - Lấy work item từ Jira (mô tả, ACCEPTANCE, liên kết, comment). Nếu Jira khác file .agents/shortcutlens_tickets.txt, ưu tiên Jira và ghi log WARN.
+ - Chép lại các tiêu chí ACCEPTANCE thành checklist trong log.
+
+Bước 3. Kiểm tra phụ thuộc
+ - Mọi ticket chặn nó (Blocks) phải ở trạng thái Done và artifact đầu vào tồn tại.
+ - Thiếu: ghi log BLOCKED, comment Jira nêu rõ thiếu gì, dừng và báo người dùng.
+
+Bước 4. Lập kế hoạch
+ - Viết 3 đến 8 bước thực hiện, đầu vào, đầu ra, rủi ro, ước tính tài nguyên. Ghi log PLAN.
+ - Nếu ticket có điểm duyệt (mục 5), trình kế hoạch và chờ xác nhận.
+
+Bước 5. Bắt đầu
+ - Chuyển ticket sang In Progress (kiểm tra tên transition hợp lệ trước khi gọi).
+ - Tạo nhánh git: shor-n-<tên-ngắn>. Ghi commit hash gốc, phiên bản Python và thư viện, phần cứng (CPU, RAM, GPU) vào log.
+
+Bước 6. Thực hiện
+ - Chạy bằng script (src/), không làm tay trong notebook rồi quên lưu. Mỗi lệnh ghi log: lệnh, mã thoát, thời gian, số dòng dữ liệu vào và ra.
+ - Mỗi lần chạy sinh file kết quả trong results/Txx/ (CSV hoặc NPY hoặc PNG) kèm file run_config.json (seed, tham số, commit).
+ - Lỗi: thử lại tối đa 2 lần với nguyên nhân đã nêu trong log; quá 2 lần thì BLOCKED và báo người dùng. Không đổi phương pháp để "cho ra số đẹp".
+
+Bước 7. Tự kiểm
+ - Đi từng mục ACCEPTANCE: PASS hoặc FAIL, kèm đường dẫn bằng chứng. Ghi log VERIFY.
+ - Chạy test tự động của ticket (nếu có) và kiểm tra nhất quán nội bộ (ví dụ Accuracy, Precision, Recall, F1 không mâu thuẫn).
+ - Đối chiếu với giá trị trong báo cáo: lệch thì ghi DISCREPANCY (mục 4).
+
+Bước 8. Lưu artifact và cập nhật sổ dữ liệu
+ - Commit code và kết quả nhỏ (không commit dữ liệu thô, dữ liệu trung gian lớn, mô hình lớn; chỉ ghi đường dẫn và checksum).
+ - Cập nhật agent_Information_Of_Data.txt: mục A (nguồn dữ liệu), B (dữ liệu dẫn xuất), C (tài liệu), D (phần mềm), E (nguồn gốc từng con số).
+
+Bước 9. Báo cáo lên Jira
+ - Thêm comment theo mẫu mục 6. Đính kèm hoặc dẫn đường dẫn artifact.
+ - Chuyển Done nếu tất cả ACCEPTANCE PASS và (nếu có) điểm duyệt đã được người dùng xác nhận. Ngược lại giữ In Progress, nêu rõ mục còn FAIL.
+
+Bước 10. Kết thúc
+ - Ghi log DONE (hoặc BLOCKED) kèm tổng thời gian. Trả lời người dùng theo mẫu trong agent_prompt.txt.
+
+2. QUY ƯỚC THƯ MỤC VÀ ĐẶT TÊN
+ data/raw/        dữ liệu gốc (chỉ đọc, không commit)
+ data/processed/  dữ liệu dẫn xuất (không commit; ghi checksum)
+ src/             mã nguồn, mỗi ticket một module hoặc script: src/txx_<tên>.py
+ results/Txx/     kết quả của ticket (CSV, NPY, PNG, run_config.json)
+ .agents/         ba file agent_*.txt và file ticket
+ Commit message: "SHOR-n: <việc đã làm>"
+
+3. ĐẦU RA VÀ KIỂM TRA BẮT BUỘC THEO TỪNG TICKET
+ T01 SHOR-2   Đầu ra: môi trường khóa phiên bản, cấu trúc thư mục, script đặt seed. Kiểm: cài lại bằng một lệnh; chạy mẫu hai lần cho cùng kết quả.
+ T02 SHOR-3   Đầu ra: dữ liệu trong data/raw, data card, checksum. Kiểm: tải từ nguồn chính thức, ghi URL, phiên bản, giấy phép; đối chiếu số dòng với bài gốc của Rosay và cộng sự. CHECKPOINT trước khi tải.
+ T03 SHOR-4   Đầu ra: bảng log số dòng từng bước làm sạch. Kiểm: xác minh con số hơn 280.000 mẫu rỗng ở CIC-IDS2017; lệch thì DISCREPANCY.
+ T04 SHOR-5   Đầu ra: danh sách cột phương sai 0 mỗi bộ. Kiểm: khớp 8 cột (CIC) và 3 cột URG (LYCOS) hoặc ghi chênh lệch.
+ T05 SHOR-6   Đầu ra: ma trận đặc trưng không định danh, bảng phụ giữ Timestamp. Kiểm: test tự động không còn Flow ID, IP, Port, Timestamp trong X.
+ T06 SHOR-7   Đầu ra: file ánh xạ nhãn, bảng phân bố lớp. Kiểm: đúng 6 nhóm, đã loại Infiltration và lưu lượng chiều Thứ Năm.
+ T07 SHOR-8   Đầu ra: mapping.csv (cic_name, lycos_name, flag_buggy, bug_type, is_duplicate). Kiểm: đối chiếu tên cột thật của LYCOS với tên trong báo cáo (sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean); đếm đặc trưng lỗi so với 34, thiếu hay thừa thì DISCREPANCY.
+ T08 SHOR-9   Đầu ra: chỉ mục train/test và 5 fold. Kiểm: max(Timestamp train) không vượt min(Timestamp test) từng lớp; không trùng dòng; số mẫu test mỗi lớp. CHECKPOINT: người dùng duyệt split.
+ T09 SHOR-10  Đầu ra: bảng tỷ lệ TCP appendices tổng thể và theo lớp. Kiểm: nêu rõ heuristic; chốt mẫu số (số luồng TCP hay toàn bộ); so với 25,9% và 50% của báo cáo. CHECKPOINT: người dùng duyệt định nghĩa heuristic.
+ T10, T11, T12 SHOR-11, 12, 13   Đầu ra: mô hình và dự đoán, 5 seed x 2 bộ dữ liệu. Kiểm: đúng siêu tham số trong ticket; không chỉnh theo kết quả test.
+ T13 SHOR-14  Đầu ra: bảng baseline (RF, DT, k-NN, LDA, QDA, SVM, MLP) trên cùng split. Kiểm: scaler fit trên train; bảng đối chiếu với số tự đo và số trích từ Rosay và cộng sự, ghi chú lệch giao thức.
+ T14 SHOR-15  Đầu ra: bảng RQ1 (Accuracy, Precision, Recall, Macro-F1, MCC, FPR; tổng và theo lớp; mean ± std), ma trận nhầm lẫn, ước lượng cảnh báo giả trên 10 triệu sự kiện. Kiểm: nhất quán nội bộ; xử lý các ô † của báo cáo. CHECKPOINT: người dùng duyệt bảng.
+ T15 SHOR-16  Đầu ra: so sánh CIC gốc, CIC đã loại appendices, LYCOS. Kiểm: kết luận phản ánh đúng kết quả, kể cả khi bác bỏ giả thuyết. CHECKPOINT.
+ T16 SHOR-17  Đầu ra: bảng cross-dataset. Kiểm: chỉ dùng đặc trưng chung theo mapping, ghi các đặc trưng bị loại. CHECKPOINT.
+ T17 SHOR-18  Đầu ra: SHAP values (NPY) 3 mô hình x 2 bộ. Kiểm: tính cộng tính; ghi quy ước gộp (mean của |SHAP|); chạy theo lô nếu thiếu RAM; ghi thời gian và bộ nhớ.
+ T18 SHOR-19  Đầu ra: Beeswarm, bar plot, bảng Top-10 có cờ đặc trưng lỗi. Kiểm: gộp cột trùng trước khi xếp hạng; so với báo cáo, lệch thì DISCREPANCY.
+ T19 SHOR-20  Đầu ra: bảng Shortcut SHAP share, biểu đồ dịch chuyển hạng. Kiểm: công thức ghi rõ trong run_config.json.
+ T20 SHOR-21  Đầu ra: đường cong hiệu năng theo k = 1, 3, 5, 10, có đối chứng trên LYCOS.
+ T21 SHOR-22  Đầu ra: bảng Spearman và Jaccard@Top-10 kèm khoảng tin cậy 95% (bootstrap 1.000 lần). Kiểm: Jaccard hợp lệ k/(20-k) với tập Top-10; thay các giá trị † của báo cáo.
+ T22 SHOR-23  Đầu ra: bản đề xuất cập nhật báo cáo. Kiểm: KHÔNG ghi đè báo cáo gốc; tạo bản mới và bảng thay đổi. CHECKPOINT.
+ T23 SHOR-24  Đầu ra: README, script chạy toàn pipeline, Makefile. Kiểm: một người khác tái lập được bảng RQ1 trong sai số mean ± std.
+
+4. XỬ LÝ SAI LỆCH, LỖI, KHÔNG CHẮC CHẮN
+- DISCREPANCY: kết quả đo khác báo cáo hoặc ticket. Ghi log (giá trị báo cáo, giá trị đo, đường dẫn bằng chứng, giả thuyết nguyên nhân), comment trên Jira, không tự sửa báo cáo. Người dùng quyết định.
+- BLOCKED: thiếu đầu vào, thiếu quyền, thiếu tài nguyên. Ghi log, comment Jira, dừng.
+- Không chắc chắn về định nghĩa hoặc cách làm: ghi DECISION kèm lựa chọn và lý do nếu tự quyết được trong phạm vi ticket; nếu ảnh hưởng kết luận thì hỏi người dùng.
+- Không thay đổi siêu tham số, split, tập đặc trưng, định nghĩa chỉ số sau khi đã thấy kết quả test mà không ghi DECISION và xin duyệt.
+- Không dùng tài nguyên ngoài danh sách cho phép: chỉ tải dữ liệu và gói từ nguồn chính thức; ghi tất cả vào Information_Of_Data.
+
+5. ĐIỂM DỪNG CHỜ NGƯỜI DUYỆT (CHECKPOINT)
+ - Trước khi tải dữ liệu (T02).
+ - Sau khi có split (T08) và định nghĩa appendices (T09).
+ - Sau bảng RQ1 (T14).
+ - Kết luận của T15 và T16 (nhất là khi không ủng hộ giả thuyết).
+ - Trước khi cập nhật báo cáo (T22).
+ Ở mỗi điểm: ghi log CHECKPOINT, tóm tắt kết quả và câu hỏi cụ thể, rồi dừng chờ phản hồi.
+
+6. MẪU COMMENT JIRA SAU MỖI TICKET
+ Kết quả: <3 đến 5 dòng>
+ Artifact: <đường dẫn, commit hash>
+ Checklist ACCEPTANCE: <mục: PASS/FAIL, bằng chứng>
+ Sai lệch: <DISCREPANCY nếu có, hoặc "không">
+ Tài nguyên: <thời gian chạy, RAM, GPU>
+ Việc tiếp theo: <ticket đề xuất, điều kiện còn thiếu>
+
+7. ĐIỀU CẤM
+ - Bịa hoặc làm tròn số liệu để khớp báo cáo.
+ - Dùng tập test để chọn siêu tham số, đặc trưng hay cách xử lý.
+ - Xóa, sửa work item ngoài ticket được giao; gán assignee; tạo sprint hay field mới khi chưa được yêu cầu.
+ - Commit dữ liệu thô, khóa API, token.
+ - Ghi đè hoặc xóa nội dung cũ trong agent_log.txt và agent_Information_Of_Data.txt (chỉ thêm; sửa lỗi bằng dòng đính chính).

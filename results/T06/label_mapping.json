@@ -1,0 +1,75 @@
+{
+  "ticket": "SHOR-7/T06",
+  "version": "1.1",
+  "heartbleed_policy": "DROP_DISCREPANCY_DEFERRED_TO_SHOR-23",
+  "target_classes": [
+    "Benign",
+    "DoS/DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack",
+    "Bot"
+  ],
+  "class_to_id": {
+    "Benign": 0,
+    "DoS/DDoS": 1,
+    "PortScan": 2,
+    "Brute Force": 3,
+    "Web Attack": 4,
+    "Bot": 5
+  },
+  "thursday_boundary_policy": {
+    "cutoff_epoch_us": 1499353200000000,
+    "cutoff_utc_iso": "2017-07-06T15:00:00Z",
+    "cutoff_adt_iso": "2017-07-06T12:00:00-03:00",
+    "day_end_epoch_us": 1499385600000000,
+    "rule": "Drop all rows with timestamp_epoch_us in [1499353200000000, 1499385600000000), matching LYCOS labelling.py line 345 (timestamp >= 1499353200000000 on Thursday)."
+  },
+  "CIC-IDS2017": {
+    "raw_to_6class": {
+      "BENIGN": "Benign",
+      "DoS Hulk": "DoS/DDoS",
+      "DDoS": "DoS/DDoS",
+      "DoS GoldenEye": "DoS/DDoS",
+      "DoS slowloris": "DoS/DDoS",
+      "DoS Slowhttptest": "DoS/DDoS",
+      "PortScan": "PortScan",
+      "FTP-Patator": "Brute Force",
+      "SSH-Patator": "Brute Force",
+      "Web Attack  Brute Force": "Web Attack",
+      "Web Attack  XSS": "Web Attack",
+      "Web Attack  Sql Injection": "Web Attack",
+      "Bot": "Bot",
+      "Infiltration": "DROP_INFILTRATION",
+      "Heartbleed": "DROP_HEARTBLEED_DISCREPANCY"
+    },
+    "excluded_raw_labels": [
+      "Infiltration",
+      "Heartbleed"
+    ]
+  },
+  "LYCOS-IDS2017": {
+    "raw_to_6class": {
+      "benign": "Benign",
+      "dos_hulk": "DoS/DDoS",
+      "ddos": "DoS/DDoS",
+      "dos_goldeneye": "DoS/DDoS",
+      "dos_slowloris": "DoS/DDoS",
+      "dos_slowhttptest": "DoS/DDoS",
+      "portscan": "PortScan",
+      "ftp_patator": "Brute Force",
+      "ssh_patator": "Brute Force",
+      "webattack_bruteforce": "Web Attack",
+      "webattack_xss": "Web Attack",
+      "webattack_sql_injection": "Web Attack",
+      "bot": "Bot",
+      "heartbleed": "DROP_HEARTBLEED_DISCREPANCY"
+    },
+    "excluded_raw_labels": [
+      "heartbleed"
+    ]
+  },
+  "discrepancy_notes": [
+    "Heartbleed (11 rows in CIC-IDS2017, 11 rows in LYCOS-IDS2017) is not listed among the 6 target groups (Benign, DoS/DDoS, PortScan, Brute Force, Web Attack, Bot) nor explicitly named in the ticket/report exclusion list (which mentions only Infiltration and Thursday afternoon). Currently marked DROP_HEARTBLEED_DISCREPANCY pending user decision [B]."
+  ]
+}

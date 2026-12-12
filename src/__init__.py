@@ -1,0 +1,1 @@
+"""ShortcutLens core source package."""

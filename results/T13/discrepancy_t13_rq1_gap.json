@@ -1,0 +1,37 @@
+{
+  "discrepancy_id": "DISCREPANCY-T13-RQ1-MACRO-F1-GAP",
+  "ticket": "SHOR-14/T13",
+  "impact": "Làm thay đổi kết luận RQ1 của báo cáo hiện tại; chuyển xử lý cập nhật báo cáo cho T22 (SHOR-23).",
+  "comparisons": [
+    {
+      "group": "Boosting trên CIC (XGB/LGB/CB)",
+      "reported_macro_f1_pct": "99.86-99.89%",
+      "measured_macro_f1_pct": "88.81-89.81% (XGB 89.81%, CB 89.51%, LGB 88.81%)",
+      "evidence": "results/T10..T12/metrics_summary_5seeds.csv & results/T13/four_way_comparison.csv"
+    },
+    {
+      "group": "RF trên CIC",
+      "reported_macro_f1_pct": "99.90%",
+      "measured_macro_f1_pct": "90.29% ± 0.04%",
+      "evidence": "results/T13/metrics_summary_5seeds.csv"
+    },
+    {
+      "group": "LDA trên LYCOS",
+      "reported_macro_f1_pct": "96.69%",
+      "measured_macro_f1_pct": "59.98% ± 0.00%",
+      "evidence": "results/T13/metrics_summary_5seeds.csv"
+    },
+    {
+      "group": "SVM tuyến tính (SGD, hinge) trên LYCOS",
+      "reported_macro_f1_pct": "99.51%",
+      "measured_macro_f1_pct": "57.24% ± 3.74%",
+      "evidence": "results/T13/metrics_summary_5seeds.csv"
+    }
+  ],
+  "hypotheses": [
+    "Lớp Bot ở tập test rất ít (392 CIC, 147 LYCOS) và có dịch phân phối theo thời gian mạnh trên CIC (46.55% appendices ở train vs 0.00% ở test).",
+    "Khác giao thức chia tập và cấu trúc lớp so với Rosay và cộng sự (6 lớp Intra-class Chronological 80/20 không định danh vs nhị phân/cân bằng hoặc chia ngẫu nhiên).",
+    "SVM sử dụng bản tuyến tính SGD (hinge) trên 2 triệu luồng thay vì kernel phi tuyến."
+  ],
+  "deferred_to": "SHOR-23/T22"
+}

@@ -1,0 +1,63 @@
+{
+  "ticket": "SHOR-15/T14",
+  "dagger_cells_f3_replaced": [
+    {
+      "id": "F3-LDA-LYCOS-ACC",
+      "cell": "Accuracy LDA / LYCOS-IDS2017",
+      "reported_in_table": "99.59% († mâu thuẫn văn bản 96.59%)",
+      "self_measured_temporal_80_20": "96.23% ± 0.00% (95% CI [96.17%, 96.29%])",
+      "resolution": "Thay giá trị † bằng số tự đo 96.23% (gần văn bản 96.59%, bác bỏ lỗi đánh máy 99.59% trong bảng báo cáo)."
+    },
+    {
+      "id": "F3-DT-LYCOS-MACROF1",
+      "cell": "Macro-F1 DT / LYCOS-IDS2017",
+      "reported_in_table": "99.85% († mâu thuẫn Acc/Prec/Rec 99.92%)",
+      "self_measured_temporal_80_20": "98.90% ± 0.13% (95% CI [98.63%, 99.18%]; nhất quán nội bộ với Acc=99.94%, Prec=99.25%, Rec=98.56%)",
+      "resolution": "Thay giá trị † bằng số tự đo 98.90% ± 0.13% (nhất quán nội bộ 100% từ ma trận nhầm lẫn)."
+    }
+  ],
+  "major_discrepancies_vs_report": [
+    {
+      "id": "DISCREPANCY-T14-CIC-BOOST-MACROF1",
+      "item": "Boosting Macro-F1 (6 lớp) trên CIC-IDS2017",
+      "reported": "99.86–99.89%",
+      "measured_temporal": "88.81–89.81% (XGB 89.81%, CB 89.51%, LGB 88.81%)",
+      "measured_temporal_5cls_no_bot": "97.99–98.73% (XGB 98.64%, LGB 98.73%, CB 97.99%; bỏ Bot)",
+      "measured_cv5": "96.17% / 96.66% / 96.07%",
+      "deferred_to": "SHOR-23/T22"
+    },
+    {
+      "id": "DISCREPANCY-T14-CIC-RF-MACROF1",
+      "item": "RF Macro-F1 (6 lớp) trên CIC-IDS2017",
+      "reported": "99.90%",
+      "measured_temporal": "90.29% ± 0.04%",
+      "measured_temporal_5cls_no_bot": "98.50%",
+      "measured_cv5": "93.76% ± 0.54%",
+      "deferred_to": "SHOR-23/T22"
+    },
+    {
+      "id": "DISCREPANCY-T14-LYCOS-LINEAR-MACROF1",
+      "item": "Baseline tuyến tính LDA & SVM tuyến tính (SGD, hinge) trên LYCOS-IDS2017",
+      "reported": "LDA 96.69%; SVM 99.51%",
+      "measured_temporal": "LDA 59.98%; SVM tuyến tính (SGD, hinge) 57.24%",
+      "deferred_to": "SHOR-23/T22"
+    },
+    {
+      "id": "DISCREPANCY-T14-RF-BEATS-BOOSTING",
+      "item": "Thứ hạng RF vs 3 mô hình Boosting",
+      "reported": "Boosting vượt hoặc tương đương RF ở mức ~99.9%",
+      "measured_temporal": "RF (#1/11) vượt cả 3 Boosting trên cả CIC (90.29% vs 88.81–89.81%) và LYCOS (99.36% vs 98.83–99.19%)",
+      "deferred_to": "SHOR-23/T22"
+    }
+  ],
+  "findings_supporting_report": [
+    "LYCOS-IDS2017 vượt trội rõ rệt CIC-IDS2017 trên MỌI mô hình (11/11) ở cả Macro-F1 6 lớp, Macro-F1 5 lớp (bỏ Bot) và FPR.",
+    "Cả 3 mô hình Boosting giảm FPR từ 13.8× đến 23.1× trên LYCOS so với CIC, kéo cảnh báo giả trên 10 triệu sự kiện BENIGN từ ~26,180–36,600 xuống chỉ ~1,480–1,900.",
+    "Các mô hình tuyến tính/bậc hai/mượt (LR, MLP, LDA, QDA, SVM tuyến tính) đều phục hồi mạnh trên LYCOS (+13.2 đến +22.4 pp Macro-F1 so với CIC)."
+  ],
+  "findings_contradicting_report": [
+    "Macro-F1 6 lớp trên split theo thời gian của Boosting/RF trên CIC chỉ đạt 88.81–90.29% (không phải 99.86–99.90%), chủ yếu do sụp đổ Precision lớp Bot (392 mẫu test) khi dịch phân phối theo thời gian.",
+    "Baseline tuyến tính trên LYCOS 6 lớp theo thời gian chỉ đạt 57.24–69.10% Macro-F1 (không phải 96.69–99.51% như bảng trích dẫn Rosay giao thức nhị phân/cân bằng).",
+    "Các ô † (F3): Accuracy LDA/LYCOS thật là 96.23% (bác bỏ 99.59%); Macro-F1 DT/LYCOS thật là 98.90% (bác bỏ 99.85%)."
+  ]
+}
