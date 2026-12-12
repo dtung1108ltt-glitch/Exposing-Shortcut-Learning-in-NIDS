@@ -16,7 +16,7 @@
 
 ## Cảnh báo DISCREPANCY — `Heartbleed`
 - Phát hiện lớp **`Heartbleed`** (`11` mẫu ở CIC-IDS2017, `11` mẫu ở LYCOS-IDS2017) tồn tại trong dữ liệu thực tế nhưng **không thuộc 6 nhóm đích** (`Benign`, `DoS/DDoS`, `PortScan`, `Brute Force`, `Web Attack`, `Bot`) và **không được nêu tên trong danh sách loại bỏ** của mô tả ticket/báo cáo (chỉ nêu `Infiltration` và chiều Thứ Năm).
-- Trong lần chạy hiện tại, `Heartbleed` đang được đánh dấu `DROP_HEARTBLEED_DISCREPANCY` (`11` mẫu CIC + `11` mẫu LYCOS) để đảm bảo đúng 6 nhóm sạch, và **dừng chờ người dùng quyết định theo mục [B]** (`(a)` giữ loại bỏ và ghi chú sửa báo cáo ở `SHOR-23` hay `(b)` gộp/kiểm tra lại theo cách khác).
+- **Quyết định chốt theo [B](a)**: Heartbleed (11 mẫu CIC, 11 mẫu LYCOS) đã bị loại theo DISCREPANCY-T06-HEARTBLEED; đánh dấu [chưa xác minh] / chờ sửa ở SHOR-23.
 
 ## Phân bố nhãn SAU đồng bộ (6 nhóm đích)
 

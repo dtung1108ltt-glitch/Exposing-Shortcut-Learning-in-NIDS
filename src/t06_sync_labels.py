@@ -82,7 +82,8 @@ LYCOS_LABEL_MAP: dict[str, str] = {
 def build_label_mapping_config() -> dict[str, Any]:
     return {
         "ticket": "SHOR-7/T06",
-        "version": "1.0",
+        "version": "1.1",
+        "heartbleed_policy": "DROP_DISCREPANCY_DEFERRED_TO_SHOR-23",
         "target_classes": list(TARGET_CLASSES),
         "class_to_id": CLASS_TO_ID,
         "thursday_boundary_policy": {
