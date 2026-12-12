@@ -164,6 +164,15 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def get_relative_python_executable(root: Path = PROJECT_ROOT) -> str:
+    """Return a project-relative Python executable path (e.g. '.venv/Scripts/python.exe') without leaking absolute local paths."""
+    exe = Path(sys.executable).resolve()
+    try:
+        return exe.relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return exe.name
+
+
 def save_run_config(
     output_dir: Path,
     ticket: str,
@@ -181,7 +190,7 @@ def save_run_config(
         "git_commit": get_git_commit(),
         "git_branch": get_git_branch(),
         "python_version": platform.python_version(),
-        "python_executable": sys.executable,
+        "python_executable": get_relative_python_executable(),
         "platform": platform.platform(),
         "hardware": get_hardware_info(),
         "libraries": get_library_versions(),

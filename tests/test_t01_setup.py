@@ -46,7 +46,21 @@ def test_fixed_seed_reproducibility(tmp_path: Path) -> None:
 def test_run_config_contains_required_metadata(tmp_path: Path) -> None:
     res = run_sample_pipeline(seed=42, output_dir=tmp_path / "cfg", run_name="sample_run")
     cfg = json.loads(Path(res["config_path"]).read_text(encoding="utf-8"))
-    for key in ("timestamp", "ticket", "seed", "git_commit", "python_version", "libraries", "hardware", "params"):
+    for key in (
+        "timestamp",
+        "ticket",
+        "seed",
+        "git_commit",
+        "python_version",
+        "python_executable",
+        "libraries",
+        "hardware",
+        "params",
+    ):
         assert key in cfg, f"Missing key in run_config.json: {key}"
+    py_exe = str(cfg["python_executable"])
+    assert not Path(py_exe).is_absolute(), f"run_config.json must not record absolute path: {py_exe}"
+    assert ":" not in py_exe and "Users" not in py_exe, f"Absolute or user path leaked in run_config.json: {py_exe}"
+    assert ".venv" in py_exe or py_exe.lower().startswith("python")
     assert cfg["seed"] == 42
     assert cfg["ticket"] == "SHOR-2/T01"
