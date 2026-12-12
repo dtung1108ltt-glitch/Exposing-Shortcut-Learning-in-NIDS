@@ -3,6 +3,7 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/**/*.csv
 
 # Virtual environments & caches
 .venv/
@@ -18,7 +19,7 @@ __pycache__/
 .ipynb_checkpoints/
 catboost_info/
 
-# Large model artifacts and binary dumps
+# Large model artifacts, SHAP arrays, captures, and binary dumps
 *.pkl
 *.joblib
 *.model
@@ -29,16 +30,25 @@ catboost_info/
 *.onnx
 *.npy
 *.npz
+results/**/shap*.npy
+data/processed/**/models/*.txt
+*model*.txt
 *.parquet
 *.feather
 *.zip
 *.tar.gz
 *.7z
+*.pcap
+*.pcapng
 
-# Secrets, credentials, and local MCP config
+# Secrets, credentials, private keys, and local MCP config
 .env
 .env.*
 *.key
 *.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
 *token*
 .agents/mcp_config.json
