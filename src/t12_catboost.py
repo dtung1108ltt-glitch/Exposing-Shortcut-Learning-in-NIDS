@@ -46,9 +46,16 @@ from src.t10_xgboost import (
 )
 from src.utils import PROJECT_ROOT, now_vn_iso, save_run_config, set_seed, sha256_file
 
+LEARNING_RATE_FIXED = 0.1
+LEARNING_RATE_RATIONALE = (
+    "fixed to 0.1 to match XGBoost T10 for fair comparison; GPU auto=0.5 caused 77 leaves >50 and unfair comparison"
+)
+
 CB_BASE_PARAMS: dict[str, Any] = {
     "iterations": 500,
     "depth": 6,
+    "learning_rate": LEARNING_RATE_FIXED,
+    "l2_leaf_reg": 3.0,
     "loss_function": "MultiClass",
     "task_type": "GPU",
     "thread_count": 16,
@@ -365,11 +372,70 @@ def build_three_way_comparison(
     return rows
 
 
+def build_before_after_lr_comparison(
+    cb_cic: dict[str, Any],
+    cb_lyc: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Compare CatBoost default auto lr=0.5 (T12_default_auto_lr) vs fixed lr=0.1 (T12 new)."""
+    arch_dir = PROJECT_ROOT / "results" / "T12_default_auto_lr"
+    with (arch_dir / "metrics_summary_5seeds.csv").open("r", encoding="utf-8", newline="") as f:
+        auto_sum = {r["dataset"]: r for r in csv.DictReader(f)}
+    with (arch_dir / "bot_bootstrap_ci.csv").open("r", encoding="utf-8", newline="") as f:
+        auto_boot = {r["dataset"]: r for r in csv.DictReader(f) if int(r["seed"]) == 42}
+
+    metrics = [
+        "f1_macro",
+        "f1_micro",
+        "f1_weighted",
+        "mcc",
+        "fpr",
+        "f1_Benign",
+        "f1_DoS_DDoS",
+        "f1_PortScan",
+        "f1_Brute_Force",
+        "f1_Web_Attack",
+        "f1_Bot",
+    ]
+    rows: list[dict[str, Any]] = []
+    for ds_name, cb_res in (("CIC-IDS2017", cb_cic), ("LYCOS-IDS2017", cb_lyc)):
+        asum = auto_sum[ds_name]
+        nsum = cb_res["summary_row"]
+        for mk in metrics:
+            av, astd = float(asum[f"{mk}_mean"]), float(asum[f"{mk}_std"])
+            nv, nstd = float(nsum[f"{mk}_mean"]), float(nsum[f"{mk}_std"])
+            rows.append(
+                {
+                    "dataset": ds_name,
+                    "metric": mk,
+                    "auto_lr05_mean": round(av, 6),
+                    "auto_lr05_std": round(astd, 6),
+                    "fixed_lr01_mean": round(nv, 6),
+                    "fixed_lr01_std": round(nstd, 6),
+                    "delta_pp": round((nv - av) * 100.0, 4),
+                }
+            )
+        ab = auto_boot[ds_name]
+        nb = cb_res["boot_rows"][0]
+        rows.append(
+            {
+                "dataset": ds_name,
+                "metric": "bot_f1_boot95_ci",
+                "auto_lr05_mean": round(float(ab["bot_f1_point"]), 6),
+                "auto_lr05_std": f"[{float(ab['bot_f1_ci_lower_95'])*100:.2f}%, {float(ab['bot_f1_ci_upper_95'])*100:.2f}%]",
+                "fixed_lr01_mean": round(float(nb["bot_f1_point"]), 6),
+                "fixed_lr01_std": f"[{nb['bot_f1_ci_lower_95']*100:.2f}%, {nb['bot_f1_ci_upper_95']*100:.2f}%]",
+                "delta_pp": round((nb["bot_f1_point"] - float(ab["bot_f1_point"])) * 100.0, 4),
+            }
+        )
+    return rows
+
+
 def write_report(
     results_dir: Path,
     cic_res: dict[str, Any],
     lyc_res: dict[str, Any],
     three_way: list[dict[str, Any]],
+    before_after: list[dict[str, Any]],
     leaf_audit_all: list[dict[str, Any]],
     pass_checks: dict[str, Any],
     dur_sec: float,
@@ -414,6 +480,23 @@ def write_report(
                 )
         return "\n".join(lines)
 
+    def _ba_tbl(ds_name: str) -> str:
+        lines = []
+        for r in before_after:
+            if r["dataset"] != ds_name:
+                continue
+            if r["metric"] == "bot_f1_boot95_ci":
+                lines.append(
+                    f"| `Bot F1 (95% CI)` | {r['auto_lr05_mean']*100:.2f}% `{r['auto_lr05_std']}` | "
+                    f"**{r['fixed_lr01_mean']*100:.2f}%** `{r['fixed_lr01_std']}` | {r['delta_pp']:+.4f} pp |"
+                )
+            else:
+                lines.append(
+                    f"| `{r['metric']}` | {r['auto_lr05_mean']*100:.2f}% ± {r['auto_lr05_std']*100:.2f}% | "
+                    f"**{r['fixed_lr01_mean']*100:.2f}% ± {r['fixed_lr01_std']*100:.2f}%** | {r['delta_pp']:+.4f} pp |"
+                )
+        return "\n".join(lines)
+
     t10_cfg = json.loads((PROJECT_ROOT / "results" / "T10" / "run_config.json").read_text(encoding="utf-8"))
     t11_cfg = json.loads((PROJECT_ROOT / "results" / "T11" / "run_config.json").read_text(encoding="utf-8"))
 
@@ -429,28 +512,33 @@ def write_report(
     lyc_min_leaf = min(r["min_leaf"] for r in lyc_res["leaf_audits"])
     lyc_max_leaf = max(r["max_leaf"] for r in lyc_res["leaf_audits"])
 
-    md = f"""# Báo cáo huấn luyện CatBoost baseline (5 seed) — T12 (`SHOR-13`, CHECKPOINT)
+    md = f"""# Báo cáo huấn luyện CatBoost cố định `learning_rate=0.1` (5 seed) — T12 (`SHOR-13`, CHECKPOINT mới)
 
 - **Thời điểm chạy**: `{now_vn_iso()}`
 - **Phạm vi dữ liệu & split**:
   - Đúng **6 nhóm đích sau T06** (không Heartbleed, **chưa loại appendices** — baseline T12; loại appendices thuộc T15).
   - Dùng nguyên bảng chỉ mục T08 (`cic_split_indices.parquet=388253a4`, `lycos_split_indices.parquet=78796bde`), không chia lại.
   - Đặc trưng baseline T05: **70** đặc trưng CIC-IDS2017 / **73** đặc trưng LYCOS-IDS2017 (0 cột định danh/Timestamp/nhãn).
-- **Cấu hình CatBoost cố định (không dùng tập test để chọn siêu tham số hay early stopping)**:
-  - Phiên bản: `catboost {catboost.__version__}`
-  - Siêu tham số ticket: `iterations={CB_BASE_PARAMS['iterations']}`, `depth={CB_BASE_PARAMS['depth']}`, `loss_function={CB_BASE_PARAMS['loss_function']}`, `random_seed={SEEDS}`.
-  - Cơ chế ổn định mặc định của CatBoost: `l2_leaf_reg={cic_res['effective_l2_leaf_reg']}` (mặc định mạnh gấp 3× XGBoost/LightGBM ổn định) + cây đối xứng (Oblivious Trees); `learning_rate` mặc định tự tính theo kích thước tập (`CIC={cic_res['effective_learning_rate']}`, `LYCOS={lyc_res['effective_learning_rate']}`); `device={cic_res['device']}`, `thread_count={CB_BASE_PARAMS['thread_count']}`, `early_stopping_rounds=None`.
+
+## Sự cố overshoot (bản mặc định `auto lr=0.5` — `DISCREPANCY-T12-CB-AUTO-LR-LEAF-OVERSHOOT`)
+- Ở lần chạy mặc định đầu tiên không ấn định `learning_rate`, CatBoost `1.2.10` GPU tự chọn `learning_rate = 0.5` (gấp 5× XGBoost `0.1` và 10× LightGBM `0.05`), phát sinh **`77 / 1,920,000` lá (`0.0040%`) có `|value| > 50`** (CIC `[-652.67, +655.67]`, LYCOS `[-140.30, +120.67]`), làm **68/69 `pytest` PASS** (`1` FAIL tại `test_t12_all_5_seeds_saved_and_no_test_tuning`) và CatBoost xếp hạng **3/3** về `F1_macro` trên cả CIC (`88.35%`) lẫn LYCOS (`98.37%`).
+- Toàn bộ 11 tệp báo cáo/kết quả bản `auto lr=0.5` đã được lưu nguyên trạng tại `results/T12_default_auto_lr/` (`discrepancy_cb_leaf_overshoot.json=c8d1e405`) cùng 10 `.cbm` + 10 `_test_proba.npy` tại `data/processed/t12_default_auto_lr_aux/`.
+
+## Cấu hình cố định (đã duyệt phương án `(b)` tại Jira `commentId=10040`)
+- Phiên bản: `catboost {catboost.__version__}`
+- **Giữ nguyên 100% siêu tham số ticket**: `depth={CB_BASE_PARAMS['depth']}`, `iterations={CB_BASE_PARAMS['iterations']}`, `loss_function={CB_BASE_PARAMS['loss_function']}`, `l2_leaf_reg={cic_res['effective_l2_leaf_reg']}`, 5 seed cố định `{SEEDS}`.
+- **Cố định `learning_rate = {LEARNING_RATE_FIXED}`** (tương đương XGBoost T10 để so sánh công bằng): `{LEARNING_RATE_RATIONALE}`; `device={cic_res['device']}`, `thread_count={CB_BASE_PARAMS['thread_count']}`, `early_stopping_rounds=None`, không dùng tập test chọn siêu tham số.
 
 ## 1. Bảng xác nhận tiêu chí PASS & Ràng buộc số học (`leaf_stability_audit.json`, `{artifact_hashes['leaf_stability_audit.json'][:8]}`)
 
 | Tiêu chí | Kết quả | Chi tiết thực đo |
 | :--- | :--- | :--- |
 | 10/10 mô hình đủ 500 vòng (`500` cây đối xứng/mô hình) | **`{pass_checks['all_10_models_500_rounds']}`** | CIC: 5/5 đủ `500/500`; LYCOS: 5/5 đủ `500/500` |
-| 0 lá `\\|value\\| > 50` trên 10/10 mô hình | **`{pass_checks['zero_leaves_gt_50']}`** | CIC: `[{cic_min_leaf:+.4f}, {cic_max_leaf:+.4f}]`; LYCOS: `[{lyc_min_leaf:+.4f}, {lyc_max_leaf:+.4f}]`; tổng `>50` = `{pass_checks['total_leaves_gt_50']}` |
+| 0 lá `|value| > 50` trên 10/10 mô hình | **`{pass_checks['zero_leaves_gt_50']}`** | CIC: `[{cic_min_leaf:+.4f}, {cic_max_leaf:+.4f}]`; LYCOS: `[{lyc_min_leaf:+.4f}, {lyc_max_leaf:+.4f}]`; tổng `>50` = `{pass_checks['total_leaves_gt_50']}` |
 | `Bot` F1 95% CI không còn `[0.00%, 0.00%]` | **`{pass_checks['bot_ci_nonzero_both']}`** | CIC: `{c_b42['bot_f1_point']*100:.2f}% [{c_b42['bot_f1_ci_lower_95']*100:.2f}%, {c_b42['bot_f1_ci_upper_95']*100:.2f}%]`; LYCOS: `{l_b42['bot_f1_point']*100:.2f}% [{l_b42['bot_f1_ci_lower_95']*100:.2f}%, {l_b42['bot_f1_ci_upper_95']*100:.2f}%]` |
-| Toàn bộ bộ kiểm thử `pytest` | Xác nhận sau chạy `pytest -v` | Yêu cầu `>= 68/68` PASS |
+| Toàn bộ bộ kiểm thử `pytest` | Xác nhận sau chạy `pytest -v` | Yêu cầu `69/69` PASS |
 
-| Bộ dữ liệu | Seed | Số cây xây / yêu cầu | `min_leaf` | `max_leaf` | Số lá `\\|value\\| > 50` | Đủ 500 vòng? |
+| Bộ dữ liệu | Seed | Số cây xây / yêu cầu | `min_leaf` | `max_leaf` | Số lá `|value| > 50` | Đủ 500 vòng? |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 {_leaf_tbl(leaf_audit_all)}
 
@@ -478,17 +566,17 @@ def write_report(
 - `0` dòng thuộc `boundary_tie_rows.parquet` → mọi chỉ số **bất biến (`0.0000 pp`)**.
 
 ## 5. Bảng so sánh 3 chiều đầy đủ — CIC-IDS2017 (70 đặc trưng)
-| Chỉ số | XGBoost (`T10`) | LightGBM ổn định (`T11`) | CatBoost (`T12`) | `CatBoost − XGB` | `CatBoost − LGB` | Tốt hơn |
+| Chỉ số | XGBoost (`T10`) | LightGBM ổn định (`T11`) | CatBoost cố định `lr=0.1` (`T12`) | `CatBoost − XGB` | `CatBoost − LGB` | Tốt hơn |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 {_three_tbl('CIC-IDS2017')}
 
 ## 6. Bảng so sánh 3 chiều đầy đủ — LYCOS-IDS2017 (73 đặc trưng)
-| Chỉ số | XGBoost (`T10`) | LightGBM ổn định (`T11`) | CatBoost (`T12`) | `CatBoost − XGB` | `CatBoost − LGB` | Tốt hơn |
+| Chỉ số | XGBoost (`T10`) | LightGBM ổn định (`T11`) | CatBoost cố định `lr=0.1` (`T12`) | `CatBoost − XGB` | `CatBoost − LGB` | Tốt hơn |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 {_three_tbl('LYCOS-IDS2017')}
 
 ## 7. Bảng tài nguyên thực thi 3 chiều & Ngân sách đĩa
-| Hạng mục | XGBoost (`T10`, GPU) | LightGBM ổn định (`T11`, CPU) | CatBoost (`T12`, {cic_res['device']}) |
+| Hạng mục | XGBoost (`T10`, GPU) | LightGBM ổn định (`T11`, CPU) | CatBoost cố định `lr=0.1` (`T12`, {cic_res['device']}) |
 | :--- | ---: | ---: | ---: |
 | Thời gian chạy | {t10_cfg['extra']['duration_sec']}s | {t11_cfg['extra']['duration_sec']}s | **{dur_sec}s** |
 | RAM đỉnh (`PeakWorkingSetSize`) | {t10_cfg['extra']['disk_and_ram']['peak_ram_mb']} MiB | {t11_cfg['extra']['disk_and_ram']['peak_ram_mb']} MiB | **{disk_and_ram['peak_ram_mb']} MiB** |
@@ -496,18 +584,31 @@ def write_report(
 | Tổng `data/raw + data/processed` | {t10_cfg['extra']['disk_and_ram']['total_data_gb']} / 10 GB | {t11_cfg['extra']['disk_and_ram']['total_data_gb']} / 10 GB | **{disk_and_ram['total_data_gb']} / 10 GB (`<=10 GB: {disk_and_ram['within_10gb_budget']}`)** |
 | Ổ `D:` còn trống | {t10_cfg['extra']['disk_and_ram']['disk_free_gb']} GB | {t11_cfg['extra']['disk_and_ram']['disk_free_gb']} GB | **{disk_and_ram['disk_free_gb']} GB (`>=20 GB: {disk_and_ram['above_20gb_floor']}`)** |
 
+## 8. Bảng so sánh trước/sau: CatBoost `auto lr=0.5` (`T12_default_auto_lr`) vs CatBoost cố định `lr=0.1` (`T12` mới)
+
+### CIC-IDS2017
+| Chỉ số | CatBoost `auto lr=0.5` | CatBoost cố định `lr=0.1` | Chênh lệch (`lr=0.1 − auto=0.5`) |
+| :--- | ---: | ---: | ---: |
+{_ba_tbl('CIC-IDS2017')}
+
+### LYCOS-IDS2017
+| Chỉ số | CatBoost `auto lr=0.5` | CatBoost cố định `lr=0.1` | Chênh lệch (`lr=0.1 − auto=0.5`) |
+| :--- | ---: | ---: | ---: |
+{_ba_tbl('LYCOS-IDS2017')}
+
 - **Hash bằng chứng (`results/T12/`)**:
   - `metrics_per_seed.csv`: `{artifact_hashes['metrics_per_seed.csv'][:8]}`
   - `metrics_summary_5seeds.csv`: `{artifact_hashes['metrics_summary_5seeds.csv'][:8]}`
   - `bot_bootstrap_ci.csv`: `{artifact_hashes['bot_bootstrap_ci.csv'][:8]}`
   - `boundary_tie_sensitivity.csv`: `{artifact_hashes['boundary_tie_sensitivity.csv'][:8]}`
   - `three_way_comparison.csv`: `{artifact_hashes['three_way_comparison.csv'][:8]}`
+  - `cb_before_after_lr.csv`: `{artifact_hashes['cb_before_after_lr.csv'][:8]}`
   - `leaf_stability_audit.json`: `{artifact_hashes['leaf_stability_audit.json'][:8]}`
   - `confusion_matrices.json`: `{artifact_hashes['confusion_matrices.json'][:8]}`
   - `models_manifest.csv`: `{artifact_hashes['models_manifest.csv'][:8]}`
 
-## 8. CHECKPOINT chờ duyệt
-- Dừng tại trạng thái `In Progress` sau BƯỚC 1 (comment đủ 7 bảng lên Jira `SHOR-13`) để người dùng duyệt trước khi chuyển `SHOR-13` sang `Done` và giao ticket kế tiếp (`SHOR-14` / `T13` – Baselines).
+## 9. CHECKPOINT mới chờ duyệt
+- Dừng tại trạng thái `In Progress` sau khi đăng comment Jira chứa đủ 7 bảng mới + bảng trước/sau, chờ người dùng duyệt trước khi chuyển `SHOR-13` sang `Done` và giao `SHOR-14` (`T13` – Baselines).
 """
     rp = results_dir / "t12_report.md"
     rp.write_text(md, encoding="utf-8")
@@ -559,6 +660,7 @@ def main() -> None:
     )
 
     three_way = build_three_way_comparison(cic_res, lyc_res)
+    before_after = build_before_after_lr_comparison(cic_res, lyc_res)
     leaf_audit_all = cic_res["leaf_audits"] + lyc_res["leaf_audits"]
     pass_checks = {
         "all_10_models_500_rounds": all(r["completed_all_rounds"] for r in leaf_audit_all),
@@ -591,6 +693,9 @@ def main() -> None:
 
     p_three = results_dir / "three_way_comparison.csv"
     _write_csv(p_three, three_way)
+
+    p_ba = results_dir / "cb_before_after_lr.csv"
+    _write_csv(p_ba, before_after)
 
     p_man = results_dir / "models_manifest.csv"
     _write_csv(p_man, cic_res["manifest_rows"] + lyc_res["manifest_rows"])
@@ -636,6 +741,7 @@ def main() -> None:
         "bot_bootstrap_ci.csv": sha256_file(p_boot),
         "boundary_tie_sensitivity.csv": sha256_file(p_sens),
         "three_way_comparison.csv": sha256_file(p_three),
+        "cb_before_after_lr.csv": sha256_file(p_ba),
         "leaf_stability_audit.json": sha256_file(p_leaf),
         "confusion_matrices.json": sha256_file(p_cm),
         "models_manifest.csv": sha256_file(p_man),
@@ -666,6 +772,7 @@ def main() -> None:
         cic_res,
         lyc_res,
         three_way,
+        before_after,
         leaf_audit_all,
         pass_checks,
         dur_sec,
@@ -674,13 +781,15 @@ def main() -> None:
     )
     artifact_hashes["t12_report.md"] = sha256_file(p_rep)
 
-    save_run_config(
+    cfg_path = save_run_config(
         output_dir=results_dir,
         ticket="SHOR-13/T12",
         seed=SEEDS[0],
         params={
             "catboost_version": catboost.__version__,
             "seeds": SEEDS,
+            "learning_rate": LEARNING_RATE_FIXED,
+            "learning_rate_rationale": LEARNING_RATE_RATIONALE,
             "hyperparameters": {
                 **CB_BASE_PARAMS,
                 "effective_device_cic": cic_res["device"],
@@ -699,6 +808,7 @@ def main() -> None:
             "test_used_for_tuning_or_early_stopping": False,
             "appendices_removed": False,
             "boundary_tie_file": "data/processed/t08_split/boundary_tie_rows.parquet",
+            "default_auto_lr_archive": "results/T12_default_auto_lr/",
         },
         extra={
             "duration_sec": dur_sec,
@@ -711,6 +821,10 @@ def main() -> None:
             "artifact_hashes": artifact_hashes,
         },
     )
+    cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg_data["learning_rate"] = LEARNING_RATE_FIXED
+    cfg_data["learning_rate_rationale"] = LEARNING_RATE_RATIONALE
+    cfg_path.write_text(json.dumps(cfg_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print(
         json.dumps(

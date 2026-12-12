@@ -22,6 +22,7 @@ def test_t12_artifacts_exist() -> None:
         "bot_bootstrap_ci.csv",
         "boundary_tie_sensitivity.csv",
         "three_way_comparison.csv",
+        "cb_before_after_lr.csv",
         "leaf_stability_audit.json",
         "confusion_matrices.json",
         "models_manifest.csv",
@@ -43,6 +44,12 @@ def test_t12_all_5_seeds_saved_and_no_test_tuning() -> None:
     assert hp["iterations"] == 500
     assert hp["loss_function"] == "MultiClass"
     assert hp["early_stopping_rounds"] is None
+    assert cfg["learning_rate"] == 0.1
+    assert cfg["learning_rate_rationale"] == (
+        "fixed to 0.1 to match XGBoost T10 for fair comparison; GPU auto=0.5 caused 77 leaves >50 and unfair comparison"
+    )
+    assert (PROJECT_ROOT / "results/T12_default_auto_lr/discrepancy_cb_leaf_overshoot.json").is_file()
+    assert (PROJECT_ROOT / "data/processed/t12_default_auto_lr_aux/models/cb_cic_seed42.cbm").is_file()
 
     with (RESULTS_T12 / "metrics_per_seed.csv").open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
