@@ -1,0 +1,29 @@
+{
+  "cutoff_epoch_us": 1499353200000000,
+  "cutoff_utc_iso": "2017-07-06T15:00:00Z",
+  "CIC-IDS2017": {
+    "total_thursday_rows_before": 458626,
+    "thursday_lt_15utc_kept": 150702,
+    "thursday_ge_15utc_total_dropped": 307924,
+    "thursday_ge_15utc_infiltration": 36,
+    "thursday_ge_15utc_non_infiltration": 307888,
+    "thursday_ge_15utc_by_file": {
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.parquet": 288395,
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.parquet": 19529
+    },
+    "infiltration_total_dropped": 36,
+    "heartbleed_total_dropped": 11
+  },
+  "LYCOS-IDS2017": {
+    "total_thursday_rows_before": 112481,
+    "thursday_lt_15utc_kept": 112481,
+    "thursday_ge_15utc_total_dropped": 0,
+    "thursday_ge_15utc_infiltration": 0,
+    "thursday_ge_15utc_non_infiltration": 0,
+    "thursday_ge_15utc_by_file": {
+      "Thursday-WorkingHours.pcap_lycos.parquet": 0
+    },
+    "infiltration_total_dropped": 0,
+    "heartbleed_total_dropped": 11
+  }
+}

@@ -1,0 +1,42 @@
+dataset,stage,label,count,pct
+CIC-IDS2017,before,BENIGN,2271320,80.318939
+CIC-IDS2017,before,DoS Hulk,230124,8.137698
+CIC-IDS2017,before,PortScan,158804,5.615663
+CIC-IDS2017,before,DDoS,128025,4.527249
+CIC-IDS2017,before,DoS GoldenEye,10293,0.363983
+CIC-IDS2017,before,FTP-Patator,7935,0.280599
+CIC-IDS2017,before,SSH-Patator,5897,0.208531
+CIC-IDS2017,before,DoS slowloris,5796,0.204959
+CIC-IDS2017,before,DoS Slowhttptest,5499,0.194457
+CIC-IDS2017,before,Bot,1956,0.069169
+CIC-IDS2017,before,Web Attack  Brute Force,1507,0.053291
+CIC-IDS2017,before,Web Attack  XSS,652,0.023056
+CIC-IDS2017,before,Infiltration,36,0.001273
+CIC-IDS2017,before,Web Attack  Sql Injection,21,0.000743
+CIC-IDS2017,before,Heartbleed,11,0.000389
+CIC-IDS2017,after_6class,Benign,1963432,77.915792
+CIC-IDS2017,after_6class,DoS/DDoS,379737,15.069281
+CIC-IDS2017,after_6class,PortScan,158804,6.301894
+CIC-IDS2017,after_6class,Brute Force,13832,0.548902
+CIC-IDS2017,after_6class,Web Attack,2180,0.08651
+CIC-IDS2017,after_6class,Bot,1956,0.077621
+LYCOS-IDS2017,before,benign,1395675,75.955185
+LYCOS-IDS2017,before,portscan,160106,8.713261
+LYCOS-IDS2017,before,dos_hulk,158988,8.652418
+LYCOS-IDS2017,before,ddos,95683,5.207244
+LYCOS-IDS2017,before,dos_goldeneye,6765,0.368164
+LYCOS-IDS2017,before,dos_slowloris,5674,0.308789
+LYCOS-IDS2017,before,dos_slowhttptest,4866,0.264817
+LYCOS-IDS2017,before,ftp_patator,4003,0.217851
+LYCOS-IDS2017,before,ssh_patator,2959,0.161034
+LYCOS-IDS2017,before,webattack_bruteforce,1360,0.074014
+LYCOS-IDS2017,before,bot,735,0.04
+LYCOS-IDS2017,before,webattack_xss,661,0.035973
+LYCOS-IDS2017,before,webattack_sql_injection,12,0.000653
+LYCOS-IDS2017,before,heartbleed,11,0.000599
+LYCOS-IDS2017,after_6class,Benign,1395675,75.955639
+LYCOS-IDS2017,after_6class,DoS/DDoS,271976,14.80152
+LYCOS-IDS2017,after_6class,PortScan,160106,8.713313
+LYCOS-IDS2017,after_6class,Brute Force,6962,0.378887
+LYCOS-IDS2017,after_6class,Web Attack,2033,0.11064
+LYCOS-IDS2017,after_6class,Bot,735,0.04
