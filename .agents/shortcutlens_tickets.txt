@@ -1,0 +1,377 @@
+=====================================================================
+SHORTCUTLENS: BỘ TICKET JIRA (nạp cho agent qua Atlassian Rovo MCP)
+Space/project: ShortcutLens, key SHOR
+=====================================================================
+
+[HƯỚNG DẪN CHO AGENT]
+
+Nhiệm vụ: tạo trong Jira space SHOR một Epic và 23 work item mô tả bên dưới.
+
+Quy trình bắt buộc:
+1. Gọi tool lấy danh sách site/cloudId của Atlassian, chọn site chứa space SHOR. Nếu có nhiều site, hỏi lại người dùng.
+2. Kiểm tra space SHOR: các issue type có sẵn (Epic, Story, Task), tên các mức Priority, và field ước lượng (Story point estimate hoặc tương đương). Nếu thiếu issue type hay field nào, KHÔNG tự tạo; dùng Task thay cho loại thiếu, và ghi SP vào đầu phần mô tả dạng "SP: n".
+3. Tạo Epic trước (mục EPIC), ghi lại issue key trả về.
+4. Tạo lần lượt T01 đến T23. Mỗi ticket:
+   - summary = "[Txx] " + TITLE (giữ tiền tố [Txx] để tra cứu phụ thuộc).
+   - issue type = TYPE (Spike thì dùng Task và thêm label "spike").
+   - priority: Critical -> Highest; High -> High; Medium -> Medium.
+   - parent = Epic vừa tạo.
+   - labels = LABELS.
+   - description = DESCRIPTION, sau đó là ACCEPTANCE, mỗi tiêu chí một gạch đầu dòng. Có thể định dạng bằng markdown.
+5. Sau khi tạo xong cả 23 ticket, tạo liên kết "Blocks" theo trường DEPENDS_ON: nếu Txx có DEPENDS_ON = Tyy thì Tyy blocks Txx. Tra issue key theo tiền tố [Tyy] trong summary.
+6. KHÔNG gán assignee, KHÔNG chuyển trạng thái, KHÔNG sửa hay xóa issue có sẵn. Nếu đã có issue trùng summary, bỏ qua và báo lại.
+7. Kết thúc bằng một bảng: Txx | issue key | tạo thành công hay lỗi | link. Nếu một lệnh lỗi, ghi nguyên nhân và tiếp tục ticket sau.
+
+Quy ước chung (đưa vào phần mô tả Epic):
+- Seed cố định: 42, 43, 44, 45, 46; báo cáo mean ± std.
+- FPR = tỷ lệ luồng BENIGN bị dự đoán thành tấn công.
+- Split chính: Intra-class Chronological 80/20 theo Timestamp từng lớp; 5-Fold StratifiedKFold chỉ để đối chứng.
+- Definition of Done: code có test cơ bản, kết quả lưu CSV/NPY có phiên bản kèm commit hash, số liệu đưa vào bảng tổng hợp T22.
+
+Sprint gợi ý (nếu space có sprint, chỉ ghi chú, không tạo sprint): 
+S1 = T01-T08; S2 = T09-T14; S3 = T15-T21; S4 = T22-T23.
+
+=====================================================================
+[EPIC]
+=====================================================================
+TITLE: Đo đạc và kiểm chứng shortcut learning: CIC-IDS2017 vs LYCOS-IDS2017 (RQ1-RQ3)
+TYPE: Epic
+PRIORITY: High
+LABELS: shortcutlens, nids, xai
+DESCRIPTION:
+Tái lập và kiểm chứng toàn bộ số liệu của báo cáo (Macro-F1, MCC, FPR, SHAP, Spearman, Jaccard@Top-10), thay các ô đánh dấu † bằng kết quả đo thật và bổ sung các thí nghiệm kiểm soát còn thiếu. Kèm quy ước chung nêu ở phần hướng dẫn.
+ACCEPTANCE:
+- Mọi con số trong báo cáo truy được về một file kết quả.
+- Không còn nhận định chưa được kiểm chứng.
+
+=====================================================================
+[A. CHUẨN BỊ]
+=====================================================================
+
+--- T01 ---
+TITLE: Thiết lập môi trường và cấu trúc dự án
+TYPE: Task
+PRIORITY: High
+SP: 2
+LABELS: setup
+DEPENDS_ON: none
+DESCRIPTION:
+Tạo repo, môi trường khóa phiên bản (xgboost, lightgbm, catboost, shap, scikit-learn, pandas), cấu trúc data/raw, data/processed, results, notebooks; script đặt seed và ghi log cấu hình.
+ACCEPTANCE:
+- Cài lại từ đầu bằng một lệnh.
+- Chạy script mẫu với seed cố định cho kết quả giống nhau hai lần.
+
+--- T02 ---
+TITLE: Thu thập dữ liệu và lập data card
+TYPE: Task
+PRIORITY: High
+SP: 3
+LABELS: data
+DEPENDS_ON: T01
+DESCRIPTION:
+Tải CIC-IDS2017 (bản ISCX CSV) và LYCOS-IDS2017; ghi checksum, số dòng, số cột, nguồn và phiên bản; xác nhận LYCOS-IDS2017 do LycoSTand sinh ra.
+ACCEPTANCE:
+- Có data card cho từng bộ dữ liệu.
+- Đối chiếu số dòng với số liệu trong bài gốc của Rosay và cộng sự.
+
+=====================================================================
+[B. DỮ LIỆU]
+=====================================================================
+
+--- T03 ---
+TITLE: Làm sạch dữ liệu thô
+TYPE: Story
+PRIORITY: High
+SP: 3
+LABELS: data, preprocessing
+DEPENDS_ON: T02
+DESCRIPTION:
+Strip tên cột; loại dòng rỗng hoàn toàn, NaN, Infinity; ghi số dòng trước và sau từng bước.
+ACCEPTANCE:
+- Có bảng log từng bước.
+- Xác minh con số hơn 280.000 mẫu rỗng ở CIC-IDS2017; nếu lệch, ghi chú để sửa báo cáo.
+
+--- T04 ---
+TITLE: Loại đặc trưng phương sai bằng 0
+TYPE: Task
+PRIORITY: High
+SP: 2
+LABELS: data, preprocessing
+DEPENDS_ON: T03
+DESCRIPTION:
+Tính phương sai toàn bộ cột; xác nhận 8 cột ở CIC (Bwd PSH Flags, Bwd URG Flags, 6 cột Bulk) và 3 cột URG ở LYCOS.
+ACCEPTANCE:
+- Danh sách cột bị loại khớp báo cáo hoặc có ghi chú chênh lệch.
+- Không còn cột phương sai 0.
+
+--- T05 ---
+TITLE: Loại định danh, giữ Timestamp cho việc sắp xếp
+TYPE: Task
+PRIORITY: High
+SP: 2
+LABELS: data, leakage
+DEPENDS_ON: T03
+DESCRIPTION:
+Tách Flow ID, Src/Dst IP, Src/Dst Port, Timestamp khỏi ma trận đặc trưng; giữ Timestamp ở bảng phụ để sắp xếp khi chia tập.
+ACCEPTANCE:
+- Test tự động xác nhận không có cột định danh nào trong X đưa vào mô hình.
+
+--- T06 ---
+TITLE: Đồng bộ nhãn 6 nhóm và loại Infiltration
+TYPE: Story
+PRIORITY: High
+SP: 3
+LABELS: data, labels
+DEPENDS_ON: T03
+DESCRIPTION:
+Quy đổi nhãn về Benign, DoS/DDoS, PortScan, Brute Force, Web Attack, Bot; loại Infiltration và lưu lượng chiều Thứ Năm theo mô tả báo cáo.
+ACCEPTANCE:
+- Bảng phân bố lớp của hai bộ dữ liệu.
+- Ánh xạ nhãn lưu thành file cấu hình.
+
+--- T07 ---
+TITLE: Từ điển ánh xạ đặc trưng 1-1 và gắn cờ lỗi
+TYPE: Story
+PRIORITY: High
+SP: 5
+LABELS: data, features
+DEPENDS_ON: T04
+DESCRIPTION:
+Ánh xạ tên đặc trưng CIC (PascalCase) sang LYCOS (snake_case); xử lý 4 cặp cột trùng (Average Packet Size = Packet Length Mean; Fwd Packet Length Mean = Fwd Segment Size Avg; Bwd Packet Length Mean = Bwd Segment Size Avg; Fwd Header Length = Fwd Header Length.1); gắn cờ 34 đặc trưng tính sai. Đối chiếu tên cột thật của LYCOS với tên trong báo cáo (sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean) và liệt kê đủ 34 đặc trưng lỗi (bản gốc chưa cộng đủ 34).
+ACCEPTANCE:
+- File mapping.csv có cột cic_name, lycos_name, flag_buggy, bug_type, is_duplicate.
+- Số đặc trưng lỗi đúng 34 hoặc có giải thích chênh lệch.
+
+--- T08 ---
+TITLE: Chia dữ liệu theo thời gian và kiểm tra rò rỉ
+TYPE: Story
+PRIORITY: Critical
+SP: 5
+LABELS: data, leakage, split
+DEPENDS_ON: T05, T06
+DESCRIPTION:
+Intra-class Chronological Split 80/20 theo Timestamp từng lớp; thêm 5-Fold StratifiedKFold đối chứng; kiểm tra rò rỉ.
+ACCEPTANCE:
+- Với mỗi lớp, max(Timestamp train) không vượt min(Timestamp test).
+- Không dòng nào xuất hiện ở cả hai tập.
+- Báo cáo số mẫu mỗi lớp ở tập test, đặc biệt lớp thiểu số.
+
+--- T09 ---
+TITLE: Tái lập thống kê TCP appendices trên CIC-IDS2017
+TYPE: Spike
+PRIORITY: Medium
+SP: 3
+LABELS: data, spike, audit
+DEPENDS_ON: T03
+DESCRIPTION:
+Nhận diện appendices bằng heuristic (luồng cực ngắn gồm FIN/ACK, hướng đảo ngược) và đo tỷ lệ tổng thể và theo lớp. Chốt 25,9% là của số luồng TCP hay của toàn bộ dữ liệu (báo cáo ghi không nhất quán).
+ACCEPTANCE:
+- Bảng tỷ lệ appendices theo lớp.
+- So sánh với 25,9% và 50% trong báo cáo, nêu rõ phương pháp nhận diện.
+
+=====================================================================
+[C. HUẤN LUYỆN VÀ RQ1]
+=====================================================================
+
+--- T10 ---
+TITLE: Huấn luyện XGBoost trên hai bộ dữ liệu
+TYPE: Story
+PRIORITY: High
+SP: 3
+LABELS: modeling, xgboost
+DEPENDS_ON: T07, T08
+DESCRIPTION:
+max_depth=6, learning_rate=0.1, n_estimators=300, objective multi:softprob; 5 seed; lưu mô hình và dự đoán.
+ACCEPTANCE:
+- Kết quả từng seed được lưu.
+- Không dùng tập test để chọn siêu tham số.
+
+--- T11 ---
+TITLE: Huấn luyện LightGBM trên hai bộ dữ liệu
+TYPE: Story
+PRIORITY: High
+SP: 3
+LABELS: modeling, lightgbm
+DEPENDS_ON: T07, T08
+DESCRIPTION:
+num_leaves=31, learning_rate=0.05, n_estimators=400, boosting GBDT; 5 seed.
+ACCEPTANCE:
+- Như T10.
+
+--- T12 ---
+TITLE: Huấn luyện CatBoost trên hai bộ dữ liệu
+TYPE: Story
+PRIORITY: High
+SP: 3
+LABELS: modeling, catboost
+DEPENDS_ON: T07, T08
+DESCRIPTION:
+depth=6, iterations=500, loss MultiClass; 5 seed.
+ACCEPTANCE:
+- Như T10.
+
+--- T13 ---
+TITLE: Chạy baseline RF, DT, k-NN, LDA, QDA, SVM, MLP trên cùng split
+TYPE: Story
+PRIORITY: Medium
+SP: 5
+LABELS: modeling, baseline
+DEPENDS_ON: T08
+DESCRIPTION:
+Báo cáo hiện trích baseline từ Rosay và cộng sự, có thể dùng cách chia khác. Chạy lại trên split của dự án; bổ sung k-NN (đã khai báo nhưng chưa có kết quả); chuẩn hóa đặc trưng cho mô hình nhạy với thang đo.
+ACCEPTANCE:
+- Bảng baseline mới.
+- Bảng đối chiếu số tự đo với số trích từ Rosay và cộng sự, có ghi chú lệch giao thức.
+
+--- T14 ---
+TITLE: Tính chỉ số và lập bảng RQ1
+TYPE: Story
+PRIORITY: High
+SP: 7
+LABELS: evaluation, rq1
+DEPENDS_ON: T10, T11, T12, T13
+DESCRIPTION:
+Tính Accuracy, Precision, Recall, Macro-F1, MCC, FPR tổng và theo lớp; mean ± std qua 5 seed; kiểm tra và thay các giá trị † (Accuracy LDA/LYCOS, Macro-F1 DT/LYCOS); ước lượng số cảnh báo giả trên 10 triệu sự kiện cho ba mô hình Boosting trên hai bộ dữ liệu.
+ACCEPTANCE:
+- Bảng RQ1 đầy đủ.
+- Ma trận nhầm lẫn từng mô hình.
+- Accuracy, Precision, Recall, F1 nhất quán nội bộ.
+
+=====================================================================
+[D. KIỂM CHỨNG CƠ CHẾ]
+=====================================================================
+
+--- T15 ---
+TITLE: Thí nghiệm kiểm soát: loại appendices khỏi CIC-IDS2017
+TYPE: Story
+PRIORITY: High
+SP: 8
+LABELS: experiment, rq1, ablation
+DEPENDS_ON: T09, T13
+DESCRIPTION:
+Loại các appendices đã nhận diện khỏi CIC-IDS2017, huấn luyện lại LDA, SVM, QDA, MLP và ba mô hình Boosting. Mục tiêu: kiểm chứng giả thuyết phục hồi khả năng phân tách tuyến tính.
+ACCEPTANCE:
+- Bảng so sánh CIC gốc, CIC đã loại appendices và LYCOS.
+- Kết luận ủng hộ hay bác bỏ giả thuyết; nếu LDA vẫn thấp, nêu nguyên nhân còn lại (lỗi tính đặc trưng).
+
+--- T16 ---
+TITLE: Thí nghiệm liên bộ dữ liệu (cross-dataset)
+TYPE: Story
+PRIORITY: High
+SP: 5
+LABELS: experiment, generalization
+DEPENDS_ON: T07, T10, T11, T12
+DESCRIPTION:
+Huấn luyện trên CIC rồi kiểm thử trên LYCOS và ngược lại, chỉ dùng tập đặc trưng chung theo mapping; đo Macro-F1, MCC, FPR theo từng lớp.
+ACCEPTANCE:
+- Bảng cross-dataset.
+- Ghi rõ các đặc trưng bị loại vì không có đối ứng.
+- Kết luận xác nhận hay bác bỏ nhận định "suy giảm khi triển khai thực tế".
+
+=====================================================================
+[E. XAI, RQ2 VÀ RQ3]
+=====================================================================
+
+--- T17 ---
+TITLE: Tính TreeSHAP
+TYPE: Story
+PRIORITY: High
+SP: 5
+LABELS: xai, shap, rq2
+DEPENDS_ON: T10, T11, T12
+DESCRIPTION:
+Lấy mẫu kiểm thử phân tầng 10.000-20.000; chạy shap.TreeExplainer cho 3 mô hình x 2 bộ dữ liệu; lưu SHAP values dạng NPY. Chốt quy ước gộp qua các lớp (mean của |SHAP|) và dùng chung cho mọi ticket sau. Chạy theo lô nếu thiếu RAM.
+ACCEPTANCE:
+- Kiểm tra tính cộng tính (tổng SHAP + giá trị cơ sở khớp đầu ra mô hình trong sai số).
+- Ghi lại thời gian chạy và bộ nhớ.
+
+--- T18 ---
+TITLE: Biểu đồ SHAP và bảng Top-10 đặc trưng
+TYPE: Story
+PRIORITY: High
+SP: 5
+LABELS: xai, shap, rq2
+DEPENDS_ON: T17, T07
+DESCRIPTION:
+Beeswarm và bar plot cho từng mô hình và bộ dữ liệu; bảng Top-10; gộp các cột trùng trước khi xếp hạng (tránh SHAP bị chia đôi). Kiểm tra đặc trưng đầu bảng của CIC (Fwd Header Length, SYN Flag Count, Init_Win_bytes_backward, Subflow) và của LYCOS có đúng như báo cáo không.
+ACCEPTANCE:
+- Hình độ phân giải in được.
+- Bảng Top-10 có cờ đặc trưng lỗi.
+- Mọi sai khác so với báo cáo được ghi lại.
+
+--- T19 ---
+TITLE: Chỉ số tỷ trọng đường tắt (Shortcut SHAP share)
+TYPE: Story
+PRIORITY: Medium
+SP: 5
+LABELS: xai, rq2, metric
+DEPENDS_ON: T18
+DESCRIPTION:
+Tính phần trăm tổng mean(|SHAP|) thuộc nhóm 34 đặc trưng lỗi trên CIC và nhóm đối ứng trên LYCOS; theo dõi thay đổi thứ hạng từng cặp đặc trưng đã ánh xạ. Biến nhận định định tính của RQ2 thành con số.
+ACCEPTANCE:
+- Bảng tỷ trọng theo mô hình và bộ dữ liệu.
+- Biểu đồ dịch chuyển thứ hạng.
+
+--- T20 ---
+TITLE: Ablation: xóa Top-k đặc trưng đường tắt
+TYPE: Story
+PRIORITY: Medium
+SP: 5
+LABELS: xai, ablation, rq2
+DEPENDS_ON: T18
+DESCRIPTION:
+Huấn luyện lại sau khi xóa k đặc trưng lỗi đứng đầu (k = 1, 3, 5, 10) trên CIC, và xóa k đặc trưng đầu bảng trên LYCOS làm đối chứng; đo mức giảm Macro-F1 và MCC.
+ACCEPTANCE:
+- Đường cong hiệu năng theo k.
+- Kết luận mô hình CIC phụ thuộc đường tắt nhiều hơn LYCOS hay không.
+
+--- T21 ---
+TITLE: Độ ổn định giải thích (RQ3)
+TYPE: Story
+PRIORITY: High
+SP: 5
+LABELS: xai, rq3, stability
+DEPENDS_ON: T18
+DESCRIPTION:
+Tính Spearman rho (xử lý hạng đồng, dùng scipy) và Jaccard@Top-10 cho ba cặp mô hình trên hai bộ dữ liệu; bootstrap 1.000 lần lấy khoảng tin cậy 95%; thêm phép so sánh trong cùng thuật toán giữa các seed làm mốc.
+ACCEPTANCE:
+- Thay các giá trị † (0,50, 0,75, 0,85).
+- Jaccard nhận giá trị hợp lệ k/(20-k) với tập Top-10.
+- Bảng RQ3 kèm khoảng tin cậy.
+
+=====================================================================
+[F. BÁO CÁO]
+=====================================================================
+
+--- T22 ---
+TITLE: Cập nhật báo cáo bằng số liệu đo thật
+TYPE: Story
+PRIORITY: High
+SP: 5
+LABELS: report
+DEPENDS_ON: T14, T15, T16, T19, T20, T21
+DESCRIPTION:
+Thay các bảng và hình ở Chương 4; xóa dấu †; viết lại nhận định cho khớp kết quả (đặc biệt nếu T15, T16 không ủng hộ giả thuyết); cập nhật Phụ lục A.
+ACCEPTANCE:
+- Mọi con số trong báo cáo truy được về một file kết quả.
+- Không còn nhận định chưa kiểm chứng.
+
+--- T23 ---
+TITLE: Đóng gói tái lập và rà soát
+TYPE: Task
+PRIORITY: Medium
+SP: 3
+LABELS: report, reproducibility
+DEPENDS_ON: T22
+DESCRIPTION:
+README, script chạy toàn bộ pipeline, Makefile; một người khác chạy lại từ dữ liệu thô.
+ACCEPTANCE:
+- Người rà soát tái lập được bảng RQ1 trong sai số mean ± std đã báo cáo.
+
+=====================================================================
+[RỦI RO ĐỂ GHI VÀO MÔ TẢ EPIC (dạng bình luận)]
+=====================================================================
+- Lớp thiểu số (Bot, Web Attack) có thể quá ít mẫu ở tập test sau khi chia theo thời gian (xử lý ở T08).
+- Tên cột LYCOS thực tế có thể khác báo cáo (ảnh hưởng T07, T18, T19).
+- SHAP trên mẫu 20.000 và ba mô hình có thể tốn RAM (T17).
+- Kết quả T15, T16 có thể không ủng hộ hoàn toàn giả thuyết hiện tại; báo cáo phải phản ánh đúng kết quả.
