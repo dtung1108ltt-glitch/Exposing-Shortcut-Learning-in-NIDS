@@ -1,9 +1,8 @@
-"""Automated verification tests for T13 (SHOR-14): LR, RF, MLP baselines (5 seeds)."""
+"""Automated verification tests for T13 (SHOR-14): Full 8 baselines (LR, RF, MLP, DT, k-NN, LDA, QDA, SVM)."""
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pandas as pd
 
@@ -11,6 +10,7 @@ from src.t03_clean import MAX_TOTAL_DATA_GB, MIN_FREE_DISK_GB, get_dir_size_byte
 from src.utils import PROJECT_ROOT, sha256_file
 
 T13_DIR = PROJECT_ROOT / "results/T13"
+EXPECTED_MODELS = {"LR", "RF", "MLP", "DT", "k-NN", "LDA", "QDA", "SVM"}
 
 
 def test_t13_artifacts_exist() -> None:
@@ -29,25 +29,26 @@ def test_t13_artifacts_exist() -> None:
     ]
     for name in expected:
         p = T13_DIR / name
-        assert p.exists() and p.stat().st_size > 0, f"Missing or empty T13 artifact: {name}"
+        assert p.exists() and p.is_file() and p.stat().st_size > 0, f"Missing or empty T13 artifact: {name}"
 
 
-def test_t13_all_30_models_saved_zero_leakage_and_numerical_stability() -> None:
+def test_t13_all_80_models_saved_zero_leakage_and_numerical_stability() -> None:
     cfg = json.loads((T13_DIR / "run_config.json").read_text(encoding="utf-8"))
     assert cfg["params"]["seeds"] == [42, 43, 44, 45, 46]
     assert cfg["params"]["test_used_for_tuning_or_early_stopping"] is False
     assert cfg["params"]["appendices_removed"] is False
+    assert set(cfg["params"]["baselines"].keys()) == EXPECTED_MODELS
     assert cfg["params"]["baselines"]["MLP"]["early_stopping"] is False
-    assert cfg["params"]["baselines"]["LR"]["scaling"] == "StandardScaler(fit_train_only)"
-    assert cfg["params"]["baselines"]["MLP"]["scaling"] == "StandardScaler(fit_train_only)"
+    for m in ("LR", "MLP", "k-NN", "LDA", "QDA", "SVM"):
+        assert cfg["params"]["baselines"][m]["scaling"] == "StandardScaler(fit_train_only)"
 
     per_seed = pd.read_csv(T13_DIR / "metrics_per_seed.csv")
-    assert len(per_seed) == 30
-    assert set(per_seed["model"].unique()) == {"LR", "RF", "MLP"}
+    assert len(per_seed) == 80
+    assert set(per_seed["model"].unique()) == EXPECTED_MODELS
     assert set(per_seed["dataset"].unique()) == {"CIC-IDS2017", "LYCOS-IDS2017"}
 
     manifest = pd.read_csv(T13_DIR / "models_manifest.csv")
-    assert len(manifest) == 30
+    assert len(manifest) == 80
     for row in manifest.itertuples():
         mp = PROJECT_ROOT / row.model_path
         pp = PROJECT_ROOT / row.pred_path
@@ -56,34 +57,47 @@ def test_t13_all_30_models_saved_zero_leakage_and_numerical_stability() -> None:
 
     audit = json.loads((T13_DIR / "numerical_stability_audit.json").read_text(encoding="utf-8"))
     pc = audit["pass_checks"]
-    assert len(audit["per_model_audit"]) == 30
+    assert len(audit["per_model_audit"]) == 80
     assert pc["lr_zero_nan_inf_weights"] is True
     assert pc["rf_all_10_models_100_trees"] is True
     assert pc["rf_zero_leaves_gt_50"] is True
     assert pc["mlp_zero_nan_inf_weights"] is True
+    assert pc["dt_zero_leaves_gt_50"] is True
+    assert pc["knn_zero_nan_inf"] is True
+    assert pc["lda_zero_nan_inf_weights"] is True
+    assert pc["qda_zero_nan_inf"] is True
+    assert pc["svm_zero_nan_inf_weights"] is True
+    assert pc["svm_zero_convergence_warnings"] is True
+    assert pc["all_80_models_zero_overflow"] is True
     assert pc["has_numerical_discrepancy"] is False
 
 
-def test_t13_bootstrap_sensitivity_four_way_and_rosay_valid() -> None:
+def test_t13_bootstrap_sensitivity_comparison_rosay_and_report_sections() -> None:
     boot = pd.read_csv(T13_DIR / "bot_bootstrap_ci.csv")
-    assert len(boot) == 30
+    assert len(boot) == 80
     assert (boot["n_bootstrap"] >= 1000).all()
     assert (boot["bootstrap_random_state"] == 42).all()
     for row in boot.itertuples():
         assert row.bot_f1_ci_lower_95 <= row.bot_f1_ci_upper_95 + 1e-9
 
     sens = pd.read_csv(T13_DIR / "boundary_tie_sensitivity.csv")
-    assert len(sens) == 54  # 3 models x 2 datasets x 9 metrics
+    assert len(sens) == 144  # 8 models x 2 datasets x 9 metrics
     lyc = sens[sens["dataset"] == "LYCOS-IDS2017"]
     assert (lyc["delta_pp"].abs() == 0.0).all()
 
     fw = pd.read_csv(T13_DIR / "four_way_comparison.csv")
     assert len(fw) == 24  # 2 datasets x 12 rows (11 metrics + Bot F1 95% CI)
     assert set(fw["dataset"].unique()) == {"CIC-IDS2017", "LYCOS-IDS2017"}
+    for col in ("xgboost_display", "lightgbm_display", "catboost_display", "lr_display", "rf_display", "mlp_display", "dt_display", "knn_display", "lda_display", "qda_display", "svm_display"):
+        assert col in fw.columns
 
     rosay = pd.read_csv(T13_DIR / "rosay_protocol_comparison.csv")
-    assert len(rosay) == 6
+    assert len(rosay) == 16
     assert (rosay["rosay_2022_reported"] == "[chưa xác minh]").all()
+
+    report = (T13_DIR / "t13_report.md").read_text(encoding="utf-8")
+    assert "Ghi chú CIC Bot F1 = 0% trên LR/MLP" in report
+    assert "Bổ sung baseline" in report
 
 
 def test_t13_disk_budget_and_prior_aux_untouched() -> None:
