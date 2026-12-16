@@ -1,0 +1,4 @@
+model,cic_orig_fpr,cic_orig_fa_10m,cic_no_app_fpr_mean,cic_no_app_fpr_std,cic_no_app_fa_10m_mean,cic_no_app_fa_10m_std,cic_no_app_fa_10m_ci95_low,cic_no_app_fa_10m_ci95_high,lycos_fpr,lycos_fa_10m,ratio_orig_to_no_app,ratio_no_app_to_lycos
+XGBoost,0.002618,26180.0,0.002743,0.0,27427.5,0.0,25570.0,29220.0,0.00019,1900.0,0.95,14.44
+LightGBM,0.003425,34250.0,0.002766,3e-06,27661.7,27.2,25800.0,29610.0,0.000148,1480.0,1.24,18.69
+CatBoost,0.00366,36600.0,0.002753,6.3e-05,27531.6,633.6,25830.0,29450.0,0.00018,1800.0,1.33,15.3

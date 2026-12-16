@@ -1,0 +1,241 @@
+{
+  "n_t07_buggy_features_in_cic_matrix": 26,
+  "exact_duplicate_fwd_header_len_persists_100pct": true,
+  "syn_flag_equals_fwd_psh_persists_100pct": true,
+  "qda_reg_param_0_train_error": "LinAlgError: The covariance matrix of class 0 is not full rank. Increase the value of `reg_param` to reduce the collinearity.",
+  "negative_value_bugs_train_audit": [
+    {
+      "feature": "Flow Duration",
+      "train_neg_orig": 64,
+      "train_neg_no_app": 1,
+      "pct_remaining": 1.56,
+      "min_val_no_app": -1.0
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "train_neg_orig": 34,
+      "train_neg_no_app": 1,
+      "pct_remaining": 2.94,
+      "min_val_no_app": -261000000.0
+    },
+    {
+      "feature": "Flow Packets/s",
+      "train_neg_orig": 64,
+      "train_neg_no_app": 1,
+      "pct_remaining": 1.56,
+      "min_val_no_app": -2000000.0
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "train_neg_orig": 64,
+      "train_neg_no_app": 1,
+      "pct_remaining": 1.56,
+      "min_val_no_app": -1.0
+    },
+    {
+      "feature": "Flow IAT Max",
+      "train_neg_orig": 64,
+      "train_neg_no_app": 1,
+      "pct_remaining": 1.56,
+      "min_val_no_app": -1.0
+    },
+    {
+      "feature": "Flow IAT Min",
+      "train_neg_orig": 2045,
+      "train_neg_no_app": 1883,
+      "pct_remaining": 92.08,
+      "min_val_no_app": -14.0
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "train_neg_orig": 11,
+      "train_neg_no_app": 11,
+      "pct_remaining": 100.0,
+      "min_val_no_app": -8.0
+    },
+    {
+      "feature": "Fwd Header Length",
+      "train_neg_orig": 35,
+      "train_neg_no_app": 35,
+      "pct_remaining": 100.0,
+      "min_val_no_app": -32212234240.0
+    },
+    {
+      "feature": "Bwd Header Length",
+      "train_neg_orig": 22,
+      "train_neg_no_app": 22,
+      "pct_remaining": 100.0,
+      "min_val_no_app": -1073741312.0
+    },
+    {
+      "feature": "Fwd Header Length.1",
+      "train_neg_orig": 35,
+      "train_neg_no_app": 35,
+      "pct_remaining": 100.0,
+      "min_val_no_app": -32212234240.0
+    },
+    {
+      "feature": "min_seg_size_forward",
+      "train_neg_orig": 35,
+      "train_neg_no_app": 35,
+      "pct_remaining": 100.0,
+      "min_val_no_app": -536870656.0
+    }
+  ],
+  "matrix_health_train_only": {
+    "CIC_orig": {
+      "n_rows": 2015950,
+      "n_features": 70,
+      "zero_var_cols_after_filter": [
+        "Fwd URG Flags",
+        "CWE Flag Count"
+      ],
+      "effective_rank": 60,
+      "rank_deficiency": 10,
+      "n_near_zero_singular_values": 11,
+      "condition_number_eff_rank": 19355.19,
+      "n_corr_ge_0999_pairs": 11,
+      "n_features_abs_skew_gt_10": 29,
+      "n_features_abs_skew_gt_100": 13,
+      "median_abs_skew": 5.98,
+      "top_skewed_features": [
+        {
+          "feature": "min_seg_size_forward",
+          "abs_skew": 316.22
+        },
+        {
+          "feature": "Fwd Header Length.1",
+          "abs_skew": 311.83
+        },
+        {
+          "feature": "Fwd Header Length",
+          "abs_skew": 311.83
+        },
+        {
+          "feature": "Bwd Header Length",
+          "abs_skew": 309.42
+        },
+        {
+          "feature": "act_data_pkt_fwd",
+          "abs_skew": 181.71
+        },
+        {
+          "feature": "Subflow Bwd Bytes",
+          "abs_skew": 146.26
+        },
+        {
+          "feature": "Total Length of Bwd Packets",
+          "abs_skew": 146.26
+        },
+        {
+          "feature": "Subflow Fwd Packets",
+          "abs_skew": 144.07
+        }
+      ]
+    },
+    "CIC_no_app": {
+      "n_rows": 1514800,
+      "n_features": 70,
+      "zero_var_cols_after_filter": [
+        "Fwd URG Flags",
+        "CWE Flag Count"
+      ],
+      "effective_rank": 59,
+      "rank_deficiency": 11,
+      "n_near_zero_singular_values": 14,
+      "condition_number_eff_rank": 31718.82,
+      "n_corr_ge_0999_pairs": 18,
+      "n_features_abs_skew_gt_10": 30,
+      "n_features_abs_skew_gt_100": 11,
+      "median_abs_skew": 6.56,
+      "top_skewed_features": [
+        {
+          "feature": "min_seg_size_forward",
+          "abs_skew": 316.22
+        },
+        {
+          "feature": "Fwd Header Length.1",
+          "abs_skew": 316.2
+        },
+        {
+          "feature": "Fwd Header Length",
+          "abs_skew": 316.2
+        },
+        {
+          "feature": "Bwd Header Length",
+          "abs_skew": 316.18
+        },
+        {
+          "feature": "act_data_pkt_fwd",
+          "abs_skew": 155.55
+        },
+        {
+          "feature": "Subflow Fwd Packets",
+          "abs_skew": 138.85
+        },
+        {
+          "feature": "Total Fwd Packets",
+          "abs_skew": 138.85
+        },
+        {
+          "feature": "Subflow Bwd Packets",
+          "abs_skew": 138.42
+        }
+      ]
+    },
+    "LYCOS": {
+      "n_rows": 1469987,
+      "n_features": 73,
+      "zero_var_cols_after_filter": [],
+      "effective_rank": 71,
+      "rank_deficiency": 2,
+      "n_near_zero_singular_values": 3,
+      "condition_number_eff_rank": 12089.97,
+      "n_corr_ge_0999_pairs": 24,
+      "n_features_abs_skew_gt_10": 38,
+      "n_features_abs_skew_gt_100": 15,
+      "median_abs_skew": 11.55,
+      "top_skewed_features": [
+        {
+          "feature": "fwd_subflow_pkt_mean",
+          "abs_skew": 188.85
+        },
+        {
+          "feature": "bwd_subflow_bytes_mean",
+          "abs_skew": 188.48
+        },
+        {
+          "feature": "bwd_subflow_pkt_mean",
+          "abs_skew": 188.16
+        },
+        {
+          "feature": "iat_min",
+          "abs_skew": 148.98
+        },
+        {
+          "feature": "bwd_flag_psh",
+          "abs_skew": 146.84
+        },
+        {
+          "feature": "flag_psh",
+          "abs_skew": 140.08
+        },
+        {
+          "feature": "fwd_pkt_cnt",
+          "abs_skew": 131.66
+        },
+        {
+          "feature": "bwd_pkt_len_tot",
+          "abs_skew": 131.65
+        }
+      ]
+    }
+  },
+  "t07_bug_categories_surviving_appendix_removal": [
+    "duplicate_feature: Fwd Header Length == Fwd Header Length.1 (100% dòng, gây suy biến hạng ma trận hiệp phương sai LDA/QDA)",
+    "flag_corruption: SYN Flag Count == Fwd PSH Flags (100% dòng, mất hoàn toàn tín hiệu bắt tay TCP SYN thật)",
+    "negative_value_bugs: Flow Duration, Flow Bytes/s, Flow Packets/s, Flow IAT Mean/Max/Min, Fwd IAT Min, Fwd/Bwd Header Length vẫn giữ giá trị âm lớn sau khi bỏ appendices",
+    "off_by_one_and_bulk_subflow_bugs: Packet Length Mean/Std/Variance, Subflow*, Avg*, Active/Idle, Init_Win_bytes_backward bị lỗi công thức CICFlowMeter trên mọi luồng TCP dài (không phải appendices)",
+    "cic_bot_time_shift_and_minority_imbalance: ngay cả khi loại 46.55% appendices Bot ở tập train (giảm từ 1,564 xuống 836 mẫu), các mô hình tuyến tính/bậc hai (LDA/QDA/SVM) vẫn gặp dịch chuyển phân phối thời gian và đa cộng tuyến/độ lệch phân phối cực đại (skewness > 100)"
+  ]
+}
