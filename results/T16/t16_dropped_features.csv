@@ -1,0 +1,16 @@
+dataset,feature_name,mapping_status,flag_buggy,bug_type,is_duplicate,unmapped_reason,evidence_note
+CIC-IDS2017,Average Packet Size,unmapped_cic_n_vs_n_plus_1,True,N_vs_N+1,False,"NOT duplicate of 'Packet Length Mean': N vs N+1 formula divergence (max_abs_diff=1228, pct_neq=86.9535%, gt_1e5_rows=2191178)",ticket_ref=Average Packet Size = Packet Length Mean
+CIC-IDS2017,Avg Fwd Segment Size,cic_duplicate_of_mapped,True,duplicate_column,True,"confirmed duplicate of canonical CIC 'Fwd Packet Length Mean' (max_abs_diff=1.81899e-12, gt_1e5_rows=0)",ticket_ref=Fwd Packet Length Mean = Fwd Segment Size Avg
+CIC-IDS2017,Avg Bwd Segment Size,cic_duplicate_of_mapped,True,duplicate_column,True,"confirmed duplicate of canonical CIC 'Bwd Packet Length Mean' (max_abs_diff=1e-06, gt_1e5_rows=0)",ticket_ref=Bwd Packet Length Mean = Bwd Segment Size Avg
+CIC-IDS2017,Fwd Header Length.1,cic_duplicate_of_mapped,True,duplicate_column;negative_value_bug,True,"confirmed duplicate of canonical CIC 'Fwd Header Length' (max_abs_diff=0, gt_1e5_rows=0)",ticket_ref=Fwd Header Length = Fwd Header Length.1
+CIC-IDS2017,Fwd URG Flags,unmapped_cic_lycos_zero_var,True,unmapped_lycos_zero_var,False,LYCOS counterpart fwd_flag_urg was constant 0 and dropped in T04,lycos_t04_dropped=fwd_flag_urg
+CIC-IDS2017,URG Flag Count,unmapped_cic_lycos_zero_var,True,unmapped_lycos_zero_var,False,LYCOS counterpart flag_urg was constant 0 and dropped in T04,lycos_t04_dropped=flag_urg
+LYCOS-IDS2017,bwd_flag_psh,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Bwd PSH Flags was constant 0 and dropped in T04,cic_t04_dropped=Bwd PSH Flags
+LYCOS-IDS2017,fwd_bulk_bytes_mean,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Fwd Avg Bytes/Bulk was constant 0 and dropped in T04,cic_t04_dropped=Fwd Avg Bytes/Bulk
+LYCOS-IDS2017,fwd_bulk_pkt_mean,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Fwd Avg Packets/Bulk was constant 0 and dropped in T04,cic_t04_dropped=Fwd Avg Packets/Bulk
+LYCOS-IDS2017,fwd_bulk_rate_mean,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Fwd Avg Bulk Rate was constant 0 and dropped in T04,cic_t04_dropped=Fwd Avg Bulk Rate
+LYCOS-IDS2017,bwd_bulk_bytes_mean,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Bwd Avg Bytes/Bulk was constant 0 and dropped in T04,cic_t04_dropped=Bwd Avg Bytes/Bulk
+LYCOS-IDS2017,bwd_bulk_pkt_mean,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Bwd Avg Packets/Bulk was constant 0 and dropped in T04,cic_t04_dropped=Bwd Avg Packets/Bulk
+LYCOS-IDS2017,bwd_bulk_rate_mean,unmapped_lycos_cic_zero_var,True,unmapped_cic_zero_var,False,CIC counterpart Bwd Avg Bulk Rate was constant 0 and dropped in T04,cic_t04_dropped=Bwd Avg Bulk Rate
+LYCOS-IDS2017,bwd_pkt_hdr_len_min,unmapped_lycos_only,False,none,False,LYCOS-only backward symmetric feature; no min_seg_size_backward in CIC-IDS2017,new symmetric LycoSTand feature
+LYCOS-IDS2017,bwd_non_empty_pkt_cnt,unmapped_lycos_only,False,none,False,LYCOS-only backward symmetric feature; no act_data_pkt_bwd in CIC-IDS2017,new symmetric LycoSTand feature

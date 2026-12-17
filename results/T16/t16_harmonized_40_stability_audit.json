@@ -1,0 +1,904 @@
+{
+  "n_features": 40,
+  "n_models_audited": 30,
+  "all_completed_rounds": true,
+  "total_nan_inf_leaves": 0,
+  "total_leaves_abs_gt_50": 10,
+  "n_evaluations_consistency_checked": 60,
+  "all_internally_consistent": true,
+  "max_internal_consistency_abs_diff": 2.220446049250313e-16,
+  "models": [
+    {
+      "model": "XGBoost",
+      "dataset": "CIC_40",
+      "seed": 42,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 40540,
+      "min_leaf": -73.944855,
+      "max_leaf": 66.762085,
+      "n_abs_gt_50": 2,
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "CIC_40",
+      "seed": 43,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 40540,
+      "min_leaf": -73.944855,
+      "max_leaf": 66.762085,
+      "n_abs_gt_50": 2,
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "CIC_40",
+      "seed": 44,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 40540,
+      "min_leaf": -73.944855,
+      "max_leaf": 66.762085,
+      "n_abs_gt_50": 2,
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "CIC_40",
+      "seed": 45,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 40540,
+      "min_leaf": -73.944855,
+      "max_leaf": 66.762085,
+      "n_abs_gt_50": 2,
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "CIC_40",
+      "seed": 46,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 40540,
+      "min_leaf": -73.944855,
+      "max_leaf": 66.762085,
+      "n_abs_gt_50": 2,
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 42,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 63755,
+      "min_leaf": -7.203132,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 43,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 63868,
+      "min_leaf": -7.203132,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 44,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 63780,
+      "min_leaf": -7.203132,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 45,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 63777,
+      "min_leaf": -7.203132,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 46,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 63666,
+      "min_leaf": -7.203132,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 42,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -2.169917,
+      "max_leaf": 2.352907,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 43,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -1.817644,
+      "max_leaf": 3.181252,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 44,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -2.4384,
+      "max_leaf": 3.131145,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 45,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -1.503033,
+      "max_leaf": 2.182192,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "dataset": "CIC_40",
+      "seed": 46,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -1.771128,
+      "max_leaf": 2.045267,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "CIC-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "LYCOS_40",
+      "seed": 42,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 30775,
+      "min_leaf": -40.66145,
+      "max_leaf": 21.638273,
+      "n_abs_gt_50": 0,
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "LYCOS_40",
+      "seed": 43,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 30775,
+      "min_leaf": -40.66145,
+      "max_leaf": 21.638273,
+      "n_abs_gt_50": 0,
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "LYCOS_40",
+      "seed": 44,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 30775,
+      "min_leaf": -40.66145,
+      "max_leaf": 21.638273,
+      "n_abs_gt_50": 0,
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "LYCOS_40",
+      "seed": 45,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 30775,
+      "min_leaf": -40.66145,
+      "max_leaf": 21.638273,
+      "n_abs_gt_50": 0,
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "model": "XGBoost",
+      "dataset": "LYCOS_40",
+      "seed": 46,
+      "num_trees_built": 1800,
+      "expected_trees": 1800,
+      "completed_all_rounds": true,
+      "n_leaves_total": 30775,
+      "min_leaf": -40.66145,
+      "max_leaf": 21.638273,
+      "n_abs_gt_50": 0,
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 42,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 46729,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 43,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 46244,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 44,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 46736,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 45,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 46659,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 46,
+      "num_trees_built": 2400,
+      "expected_trees": 2400,
+      "completed_all_rounds": true,
+      "n_leaves_total": 46646,
+      "min_leaf": -7.865652,
+      "max_leaf": 0.05,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "model": "LightGBM",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 42,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -3.941875,
+      "max_leaf": 3.08187,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 43,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -3.926858,
+      "max_leaf": 2.126844,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 44,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -3.639397,
+      "max_leaf": 2.525626,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 45,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -4.143374,
+      "max_leaf": 2.704253,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    },
+    {
+      "dataset": "LYCOS_40",
+      "seed": 46,
+      "num_trees_built": 500,
+      "expected_trees": 500,
+      "completed_all_rounds": true,
+      "n_leaves_total": 192000,
+      "min_leaf": -2.105179,
+      "max_leaf": 3.02138,
+      "n_abs_gt_50": 0,
+      "n_nan": 0,
+      "effective_learning_rate": 0.1,
+      "effective_l2_leaf_reg": 3.0,
+      "effective_task_type": "GPU",
+      "model": "CatBoost",
+      "n_nan_inf": 0,
+      "train_dataset": "LYCOS-IDS2017"
+    }
+  ],
+  "consistency_checks": [
+    {
+      "model": "XGBoost",
+      "direction": "CIC->CIC",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->CIC",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->CIC",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->CIC",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->CIC",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "XGBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->CIC",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->LYCOS",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->CIC",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->LYCOS",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->CIC",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->LYCOS",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->CIC",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->LYCOS",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->CIC",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "model": "LightGBM",
+      "direction": "CIC->LYCOS",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->CIC",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->CIC",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->CIC",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->CIC",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->CIC",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "CIC->LYCOS",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "XGBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->LYCOS",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->CIC",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->LYCOS",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->CIC",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->LYCOS",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->CIC",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->LYCOS",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->CIC",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->LYCOS",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "LightGBM",
+      "direction": "LYCOS->CIC",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 42,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 43,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 44,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 45,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->LYCOS",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 0.0
+    },
+    {
+      "model": "CatBoost",
+      "direction": "LYCOS->CIC",
+      "seed": 46,
+      "consistent": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    }
+  ]
+}
