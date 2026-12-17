@@ -1,0 +1,392 @@
+{
+  "timestamp": "2026-12-17T08:08:30+07:00",
+  "ticket": "SHOR-17/T16",
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "git_commit": "40dd3dc",
+  "git_branch": "shor-17-cross-dataset",
+  "python_version": "3.12.8",
+  "python_executable": ".venv/Scripts/python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "n_common_features": 64,
+    "n_dropped_active_cic": 6,
+    "n_dropped_active_lycos": 9,
+    "models": [
+      "XGBoost",
+      "LightGBM",
+      "CatBoost"
+    ],
+    "xgb_params": {
+      "n_estimators": 300,
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "objective": "multi:softprob",
+      "num_class": 6,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "tree_method": "hist",
+      "device": "cuda",
+      "max_bin": 256,
+      "n_jobs": 8,
+      "early_stopping_rounds": null,
+      "eval_metric": "mlogloss"
+    },
+    "lgb_params": {
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "n_estimators": 400,
+      "boosting_type": "gbdt",
+      "objective": "multiclass",
+      "num_class": 6,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "reg_lambda": 1.0,
+      "max_delta_step": 1.0,
+      "min_sum_hessian_in_leaf": 1.0,
+      "device": "cpu",
+      "n_jobs": 16,
+      "force_col_wise": true,
+      "deterministic": true,
+      "early_stopping_rounds": null,
+      "verbose": -1
+    },
+    "cb_params": {
+      "iterations": 500,
+      "depth": 6,
+      "learning_rate": 0.1,
+      "l2_leaf_reg": 3.0,
+      "loss_function": "MultiClass",
+      "task_type": "GPU",
+      "thread_count": 16,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42
+  },
+  "extra": {
+    "inputs": {
+      "mapping_csv": "results/T07/mapping.csv",
+      "mapping_sha256": "21f53be3",
+      "cic_split_sha256": "388253a4",
+      "lycos_split_sha256": "78796bde",
+      "boundary_tie_sha256": "61d3a2ad",
+      "cic_appendices_sha256": "e6dc4e30"
+    },
+    "common_feature_pairs_64": [
+      [
+        "Protocol",
+        "ip_prot"
+      ],
+      [
+        "Flow Duration",
+        "flow_duration"
+      ],
+      [
+        "Total Fwd Packets",
+        "fwd_pkt_cnt"
+      ],
+      [
+        "Total Backward Packets",
+        "bwd_pkt_cnt"
+      ],
+      [
+        "Total Length of Fwd Packets",
+        "fwd_pkt_len_tot"
+      ],
+      [
+        "Total Length of Bwd Packets",
+        "bwd_pkt_len_tot"
+      ],
+      [
+        "Fwd Packet Length Max",
+        "fwd_pkt_len_max"
+      ],
+      [
+        "Fwd Packet Length Min",
+        "fwd_pkt_len_min"
+      ],
+      [
+        "Fwd Packet Length Mean",
+        "fwd_pkt_len_mean"
+      ],
+      [
+        "Fwd Packet Length Std",
+        "fwd_pkt_len_std"
+      ],
+      [
+        "Bwd Packet Length Max",
+        "bwd_pkt_len_max"
+      ],
+      [
+        "Bwd Packet Length Min",
+        "bwd_pkt_len_min"
+      ],
+      [
+        "Bwd Packet Length Mean",
+        "bwd_pkt_len_mean"
+      ],
+      [
+        "Bwd Packet Length Std",
+        "bwd_pkt_len_std"
+      ],
+      [
+        "Flow Bytes/s",
+        "bytes_per_s"
+      ],
+      [
+        "Flow Packets/s",
+        "pkt_per_s"
+      ],
+      [
+        "Flow IAT Mean",
+        "iat_mean"
+      ],
+      [
+        "Flow IAT Std",
+        "iat_std"
+      ],
+      [
+        "Flow IAT Max",
+        "iat_max"
+      ],
+      [
+        "Flow IAT Min",
+        "iat_min"
+      ],
+      [
+        "Fwd IAT Total",
+        "fwd_iat_tot"
+      ],
+      [
+        "Fwd IAT Mean",
+        "fwd_iat_mean"
+      ],
+      [
+        "Fwd IAT Std",
+        "fwd_iat_std"
+      ],
+      [
+        "Fwd IAT Max",
+        "fwd_iat_max"
+      ],
+      [
+        "Fwd IAT Min",
+        "fwd_iat_min"
+      ],
+      [
+        "Bwd IAT Total",
+        "bwd_iat_tot"
+      ],
+      [
+        "Bwd IAT Mean",
+        "bwd_iat_mean"
+      ],
+      [
+        "Bwd IAT Std",
+        "bwd_iat_std"
+      ],
+      [
+        "Bwd IAT Max",
+        "bwd_iat_max"
+      ],
+      [
+        "Bwd IAT Min",
+        "bwd_iat_min"
+      ],
+      [
+        "Fwd PSH Flags",
+        "fwd_flag_psh"
+      ],
+      [
+        "Fwd Header Length",
+        "fwd_pkt_hdr_len_tot"
+      ],
+      [
+        "Bwd Header Length",
+        "bwd_pkt_hdr_len_tot"
+      ],
+      [
+        "Fwd Packets/s",
+        "fwd_pkt_per_s"
+      ],
+      [
+        "Bwd Packets/s",
+        "bwd_pkt_per_s"
+      ],
+      [
+        "Min Packet Length",
+        "pkt_len_min"
+      ],
+      [
+        "Max Packet Length",
+        "pkt_len_max"
+      ],
+      [
+        "Packet Length Mean",
+        "pkt_len_mean"
+      ],
+      [
+        "Packet Length Std",
+        "pkt_len_std"
+      ],
+      [
+        "Packet Length Variance",
+        "pkt_len_var"
+      ],
+      [
+        "FIN Flag Count",
+        "flag_fin"
+      ],
+      [
+        "SYN Flag Count",
+        "flag_SYN"
+      ],
+      [
+        "RST Flag Count",
+        "flag_rst"
+      ],
+      [
+        "PSH Flag Count",
+        "flag_psh"
+      ],
+      [
+        "ACK Flag Count",
+        "flag_ack"
+      ],
+      [
+        "CWE Flag Count",
+        "flag_cwr"
+      ],
+      [
+        "ECE Flag Count",
+        "flag_ece"
+      ],
+      [
+        "Down/Up Ratio",
+        "down_up_ratio"
+      ],
+      [
+        "Subflow Fwd Packets",
+        "fwd_subflow_pkt_mean"
+      ],
+      [
+        "Subflow Fwd Bytes",
+        "fwd_subflow_bytes_mean"
+      ],
+      [
+        "Subflow Bwd Packets",
+        "bwd_subflow_pkt_mean"
+      ],
+      [
+        "Subflow Bwd Bytes",
+        "bwd_subflow_bytes_mean"
+      ],
+      [
+        "Init_Win_bytes_forward",
+        "fwd_tcp_init_win_bytes"
+      ],
+      [
+        "Init_Win_bytes_backward",
+        "bwd_tcp_init_win_bytes"
+      ],
+      [
+        "act_data_pkt_fwd",
+        "fwd_non_empty_pkt_cnt"
+      ],
+      [
+        "min_seg_size_forward",
+        "fwd_pkt_hdr_len_min"
+      ],
+      [
+        "Active Mean",
+        "active_mean"
+      ],
+      [
+        "Active Std",
+        "active_std"
+      ],
+      [
+        "Active Max",
+        "active_max"
+      ],
+      [
+        "Active Min",
+        "active_min"
+      ],
+      [
+        "Idle Mean",
+        "idle_mean"
+      ],
+      [
+        "Idle Std",
+        "idle_std"
+      ],
+      [
+        "Idle Max",
+        "idle_max"
+      ],
+      [
+        "Idle Min",
+        "idle_min"
+      ]
+    ],
+    "verdict_ac3": "XÁC NHẬN MẠNH (cả hai chiều CIC→LYCOS và LYCOS→CIC đều suy giảm nghiêm trọng Macro-F1 và MCC so với đánh giá nội miền trên đúng 64 đặc trưng chung)",
+    "stability_summary": {
+      "n_models_audited": 30,
+      "all_completed_rounds": true,
+      "total_nan_inf_leaves": 0,
+      "total_leaves_abs_gt_50": 5,
+      "all_internally_consistent": true,
+      "max_internal_consistency_abs_diff": 2.220446049250313e-16
+    },
+    "resources": {
+      "duration_sec": 2822.66,
+      "peak_ram_mb": 3255.91,
+      "npz_path": "data/processed/t16_aux/t16_test_ypred.npz",
+      "npz_sha256": "decd0c1c",
+      "npz_mb": 0.4,
+      "raw_gb": 3.422,
+      "processed_gb": 2.062,
+      "total_data_gb": 5.484,
+      "disk_free_d_gb": 24.517
+    },
+    "artifact_hashes": {
+      "t16_cross_dataset_summary.csv": "f5e9bf10",
+      "t16_per_class_metrics.csv": "9573757a",
+      "t16_metrics_per_seed.csv": "4fd265b0",
+      "t16_dropped_features.csv": "287bf32f",
+      "t16_sensitivity_checks.csv": "2e472de9",
+      "t16_false_alarms_10m.csv": "7f75a907",
+      "t16_confusion_matrices.json": "6aeaa151",
+      "t16_numerical_stability_audit.json": "bfaef90d",
+      "t16_shift_and_importance_diagnostics.json": "43641ff9",
+      "t16_report.md": "1846cf11",
+      "jira_checkpoint_comment.md": "4e58a473"
+    }
+  }
+}

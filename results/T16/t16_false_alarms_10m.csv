@@ -1,0 +1,4 @@
+model,t14_cic_full_fa10m,cic_to_cic_64_fa10m,lycos_to_cic_64_fa10m,lycos_to_cic_64_fa10m_ci95_low,lycos_to_cic_64_fa10m_ci95_high,ratio_lycos_to_cic_over_cic_in64,t14_lycos_full_fa10m,lycos_to_lycos_64_fa10m,cic_to_lycos_64_fa10m,cic_to_lycos_64_fa10m_ci95_low,cic_to_lycos_64_fa10m_ci95_high,ratio_cic_to_lycos_over_lycos_in64
+XGBoost,26180.0,31730.1,27248.2,25670.0,28780.0,0.86,1900.0,1970.4,2292.8,1720.0,2830.0,1.16
+LightGBM,34250.0,30996.7,7217.0,10110.0,12220.0,0.23,1480.0,1562.0,179.1,40.0,360.0,0.12
+CatBoost,36600.0,31714.8,293317.6,351140.0,362150.0,9.25,1800.0,1841.4,601.8,250.0,750.0,0.33
