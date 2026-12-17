@@ -1,0 +1,65 @@
+cic_name,lycos_name,flag_buggy_20,bug_type,binary_vs_count_flag_6,in_both_groups,harmonized_status,removal_reason
+Protocol,ip_prot,False,none,False,False,kept_40,kept_harmonized
+Flow Duration,flow_duration,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Total Fwd Packets,fwd_pkt_cnt,False,none,False,False,kept_40,kept_harmonized
+Total Backward Packets,bwd_pkt_cnt,False,none,False,False,kept_40,kept_harmonized
+Total Length of Fwd Packets,fwd_pkt_len_tot,False,none,False,False,kept_40,kept_harmonized
+Total Length of Bwd Packets,bwd_pkt_len_tot,False,none,False,False,kept_40,kept_harmonized
+Fwd Packet Length Max,fwd_pkt_len_max,False,none,False,False,kept_40,kept_harmonized
+Fwd Packet Length Min,fwd_pkt_len_min,False,none,False,False,kept_40,kept_harmonized
+Fwd Packet Length Mean,fwd_pkt_len_mean,False,none,False,False,kept_40,kept_harmonized
+Fwd Packet Length Std,fwd_pkt_len_std,False,none,False,False,kept_40,kept_harmonized
+Bwd Packet Length Max,bwd_pkt_len_max,False,none,False,False,kept_40,kept_harmonized
+Bwd Packet Length Min,bwd_pkt_len_min,False,none,False,False,kept_40,kept_harmonized
+Bwd Packet Length Mean,bwd_pkt_len_mean,False,none,False,False,kept_40,kept_harmonized
+Bwd Packet Length Std,bwd_pkt_len_std,False,none,False,False,kept_40,kept_harmonized
+Flow Bytes/s,bytes_per_s,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Flow Packets/s,pkt_per_s,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Flow IAT Mean,iat_mean,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Flow IAT Std,iat_std,False,none,False,False,kept_40,kept_harmonized
+Flow IAT Max,iat_max,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Flow IAT Min,iat_min,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Fwd IAT Total,fwd_iat_tot,False,none,False,False,kept_40,kept_harmonized
+Fwd IAT Mean,fwd_iat_mean,False,none,False,False,kept_40,kept_harmonized
+Fwd IAT Std,fwd_iat_std,False,none,False,False,kept_40,kept_harmonized
+Fwd IAT Max,fwd_iat_max,False,none,False,False,kept_40,kept_harmonized
+Fwd IAT Min,fwd_iat_min,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Bwd IAT Total,bwd_iat_tot,False,none,False,False,kept_40,kept_harmonized
+Bwd IAT Mean,bwd_iat_mean,False,none,False,False,kept_40,kept_harmonized
+Bwd IAT Std,bwd_iat_std,False,none,False,False,kept_40,kept_harmonized
+Bwd IAT Max,bwd_iat_max,False,none,False,False,kept_40,kept_harmonized
+Bwd IAT Min,bwd_iat_min,False,none,False,False,kept_40,kept_harmonized
+Fwd PSH Flags,fwd_flag_psh,False,none,True,False,removed_24,binary_cic_vs_count_lycos_tcp_flag
+Fwd Header Length,fwd_pkt_hdr_len_tot,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Bwd Header Length,bwd_pkt_hdr_len_tot,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Fwd Packets/s,fwd_pkt_per_s,False,none,False,False,kept_40,kept_harmonized
+Bwd Packets/s,bwd_pkt_per_s,False,none,False,False,kept_40,kept_harmonized
+Min Packet Length,pkt_len_min,False,none,False,False,kept_40,kept_harmonized
+Max Packet Length,pkt_len_max,False,none,False,False,kept_40,kept_harmonized
+Packet Length Mean,pkt_len_mean,True,off_by_one_pkt_len,False,False,removed_24,t07_flag_buggy(off_by_one_pkt_len)
+Packet Length Std,pkt_len_std,True,off_by_one_pkt_len,False,False,removed_24,t07_flag_buggy(off_by_one_pkt_len)
+Packet Length Variance,pkt_len_var,True,off_by_one_pkt_len,False,False,removed_24,t07_flag_buggy(off_by_one_pkt_len)
+FIN Flag Count,flag_fin,False,none,False,False,kept_40,kept_harmonized
+SYN Flag Count,flag_SYN,True,flag_misassignment,True,True,removed_24,t07_flag_buggy(flag_misassignment); binary_cic_vs_count_lycos_tcp_flag
+RST Flag Count,flag_rst,False,none,False,False,kept_40,kept_harmonized
+PSH Flag Count,flag_psh,False,none,True,False,removed_24,binary_cic_vs_count_lycos_tcp_flag
+ACK Flag Count,flag_ack,False,none,True,False,removed_24,binary_cic_vs_count_lycos_tcp_flag
+CWE Flag Count,flag_cwr,True,flag_misassignment,True,True,removed_24,t07_flag_buggy(flag_misassignment); binary_cic_vs_count_lycos_tcp_flag
+ECE Flag Count,flag_ece,False,none,True,False,removed_24,binary_cic_vs_count_lycos_tcp_flag
+Down/Up Ratio,down_up_ratio,True,truncation_bug,False,False,removed_24,t07_flag_buggy(truncation_bug)
+Subflow Fwd Packets,fwd_subflow_pkt_mean,True,subflow_equals_total,False,False,removed_24,t07_flag_buggy(subflow_equals_total)
+Subflow Fwd Bytes,fwd_subflow_bytes_mean,True,subflow_equals_total,False,False,removed_24,t07_flag_buggy(subflow_equals_total)
+Subflow Bwd Packets,bwd_subflow_pkt_mean,True,subflow_equals_total,False,False,removed_24,t07_flag_buggy(subflow_equals_total)
+Subflow Bwd Bytes,bwd_subflow_bytes_mean,True,subflow_equals_total,False,False,removed_24,t07_flag_buggy(subflow_equals_total)
+Init_Win_bytes_forward,fwd_tcp_init_win_bytes,False,none,False,False,kept_40,kept_harmonized
+Init_Win_bytes_backward,bwd_tcp_init_win_bytes,False,none,False,False,kept_40,kept_harmonized
+act_data_pkt_fwd,fwd_non_empty_pkt_cnt,False,none,False,False,kept_40,kept_harmonized
+min_seg_size_forward,fwd_pkt_hdr_len_min,True,negative_value_bug,False,False,removed_24,t07_flag_buggy(negative_value_bug)
+Active Mean,active_mean,False,none,False,False,kept_40,kept_harmonized
+Active Std,active_std,False,none,False,False,kept_40,kept_harmonized
+Active Max,active_max,False,none,False,False,kept_40,kept_harmonized
+Active Min,active_min,False,none,False,False,kept_40,kept_harmonized
+Idle Mean,idle_mean,False,none,False,False,kept_40,kept_harmonized
+Idle Std,idle_std,False,none,False,False,kept_40,kept_harmonized
+Idle Max,idle_max,False,none,False,False,kept_40,kept_harmonized
+Idle Min,idle_min,False,none,False,False,kept_40,kept_harmonized

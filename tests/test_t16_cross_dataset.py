@@ -144,3 +144,99 @@ def test_t16_stability_consistency_cms_and_disk_budget() -> None:
     free_gb = get_free_gb(PROJECT_ROOT)
     assert total_gb <= MAX_TOTAL_DATA_GB
     assert free_gb >= MIN_FREE_DISK_GB
+
+
+def test_t16_part_a_revisions_and_verbatim_ac3() -> None:
+    from src.t16_part_a_revise import VERBATIM_AC3_CONCLUSION
+
+    summary = pd.read_csv(T16_DIR / "t16_cross_dataset_summary.csv")
+    for col in [
+        "fnr_attack_binary_mean",
+        "fnr_attack_binary_std",
+        "pooled5_f1_macro_6cls_ci95_low",
+        "pooled5_f1_macro_6cls_ci95_high",
+        "pooled5_mcc_ci95_low",
+        "pooled5_fpr_ci95_low",
+        "pooled5_fnr_attack_binary_ci95_low",
+    ]:
+        assert col in summary.columns, f"Missing Part A column in summary: {col}"
+
+    fa = pd.read_csv(T16_DIR / "t16_false_alarms_10m.csv")
+    for col in [
+        "lycos_to_cic_64_fnr_attack_mean",
+        "cic_to_lycos_64_fnr_attack_mean",
+        "cic_to_lycos_recall_portscan_mean",
+        "lycos_to_cic_recall_dos_ddos_mean",
+        "lycos_to_cic_64_fa10m_pooled5_ci95_low",
+    ]:
+        assert col in fa.columns, f"Missing Part A column in false_alarms_10m: {col}"
+
+    cms = json.loads((T16_DIR / "t16_confusion_matrices.json").read_text(encoding="utf-8"))
+    for key, entry in cms["directions"].items():
+        cm_p5 = np.asarray(entry["pooled_5seeds"])
+        assert cm_p5.shape == (6, 6)
+        expected_tot = 5 * (503_991 if key.endswith("->CIC") else 367_500)
+        assert int(cm_p5.sum()) == expected_tot
+
+    report_txt = (T16_DIR / "t16_report.md").read_text(encoding="utf-8")
+    jira_txt = (T16_DIR / "jira_checkpoint_comment.md").read_text(encoding="utf-8")
+    cfg = json.loads((T16_DIR / "run_config.json").read_text(encoding="utf-8"))
+
+    assert VERBATIM_AC3_CONCLUSION in report_txt
+    assert VERBATIM_AC3_CONCLUSION in jira_txt
+    assert cfg["extra"]["verdict_ac3"] == VERBATIM_AC3_CONCLUSION
+    assert "XÁC NHẬN MẠNH" not in report_txt
+    assert "XÁC NHẬN MẠNH" not in jira_txt
+    assert "CI bootstrap của seed 42 (không phải của giá trị trung bình)" in report_txt
+    assert "không đáng tin vì mẫu nhỏ và biến thiên lớn giữa mô hình" in report_txt
+    assert cfg["extra"]["hyperparameter_provenance_a6"]["test_used_for_hyperparam_selection"] is False
+
+
+def test_t16_part_b1_harmonized_40_and_part_b2_label_audit() -> None:
+    hf = pd.read_csv(T16_DIR / "t16_harmonized_features.csv")
+    assert len(hf) == 64
+    assert int(hf["flag_buggy_20"].astype(bool).sum()) == 20
+    assert int(hf["binary_vs_count_flag_6"].astype(bool).sum()) == 6
+    assert int(hf["in_both_groups"].astype(bool).sum()) == 2
+    assert int((hf["harmonized_status"] == "removed_24").sum()) == 24
+    assert int((hf["harmonized_status"] == "kept_40").sum()) == 40
+    kept_cic = hf.loc[hf["harmonized_status"] == "kept_40", "cic_name"].tolist()
+    kept_lyc = hf.loc[hf["harmonized_status"] == "kept_40", "lycos_name"].tolist()
+    assert_no_identifiers(kept_cic)
+    assert_no_identifiers(kept_lyc)
+
+    s40 = pd.read_csv(T16_DIR / "t16_harmonized_40_summary.csv")
+    assert len(s40) == 12
+    assert (s40["n_features"] == 40).all()
+    pc40 = pd.read_csv(T16_DIR / "t16_harmonized_40_per_class.csv")
+    assert len(pc40) == 72
+    ps40 = pd.read_csv(T16_DIR / "t16_harmonized_40_metrics_per_seed.csv")
+    assert len(ps40) == 60
+    assert (ps40["internal_consistent"].astype(bool)).all()
+    assert (ps40["max_abs_diff"] < 1e-9).all()
+
+    a40 = json.loads((T16_DIR / "t16_harmonized_40_stability_audit.json").read_text(encoding="utf-8"))
+    assert a40["n_features"] == 40
+    assert a40["n_models_audited"] == 30
+    assert a40["all_completed_rounds"] is True
+    assert a40["total_nan_inf_leaves"] == 0
+    assert a40["all_internally_consistent"] is True
+    for m in a40["models"]:
+        assert max(abs(float(m["min_leaf"])), abs(float(m["max_leaf"]))) < 100.0
+        if m["model"] in {"LightGBM", "CatBoost"} or m["dataset"] == "LYCOS_40":
+            assert int(m["n_abs_gt_50"]) == 0
+
+    npz40 = np.load(PROJECT_ROOT / "data/processed/t16_aux/t16_harmonized_40_ypred.npz")
+    assert len(npz40.files) == 60
+
+    daily = pd.read_csv(T16_DIR / "t16_label_audit_daily.csv")
+    grand = daily[daily["day"] == "ALL_5_DAYS"].iloc[0]
+    assert int(grand["cic_rows"]) == 2_519_941
+    assert int(grand["lycos_rows"]) == 1_837_487
+
+    pd_audit = pd.read_csv(T16_DIR / "t16_label_audit_portscan_dos.csv")
+    assert len(pd_audit) == 6
+    rules = json.loads((T16_DIR / "t16_label_audit_rules.json").read_text(encoding="utf-8"))
+    assert rules["downloaded_new_data"] is False
+    assert rules["t08_split_composition"]["CIC-IDS2017"]["DoS/DDoS"]["test_raw_subtypes"] == {"DDoS": 75948}
+    assert rules["t08_split_composition"]["LYCOS-IDS2017"]["DoS/DDoS"]["test_raw_subtypes"] == {"ddos": 54396}

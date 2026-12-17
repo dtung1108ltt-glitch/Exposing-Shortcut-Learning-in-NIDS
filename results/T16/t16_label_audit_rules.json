@@ -1,0 +1,495 @@
+{
+  "generated_at": "2026-12-17T09:00:57+07:00",
+  "downloaded_new_data": false,
+  "labelling_py_path": "data/raw/lycos_official/lycos-ids2017/labelling.py",
+  "subtype_rule_audit": {
+    "DoS slowloris / dos_slowloris": {
+      "cic_count": 5796,
+      "lycos_count": 5674,
+      "cic_ts_min_utc": "2017-07-05 12:01:00 UTC",
+      "cic_ts_max_utc": "2017-07-05 17:25:00 UTC",
+      "lycos_ts_min_utc": "2017-07-05 12:01:00 UTC",
+      "lycos_ts_max_utc": "2017-07-05 17:24:56 UTC",
+      "cic_match_ip_port_prot_count": 5796,
+      "cic_match_ip_port_prot_pct": 100.0,
+      "cic_reversed_ip_count": 0,
+      "cic_other_ip_or_prot_count": 0,
+      "cic_in_window_exact_count": 5796,
+      "cic_in_window_tol60s_count": 5796,
+      "cic_appendix_count": 1780,
+      "cic_appendix_pct": 30.71,
+      "cic_benign_fwd_inside_lycos_rule": 0,
+      "cic_benign_rev_in_attack_window": 364,
+      "cic_benign_rev_in_attack_window_is_appendix": 4
+    },
+    "DoS Slowhttptest / dos_slowhttptest": {
+      "cic_count": 5499,
+      "lycos_count": 4866,
+      "cic_ts_min_utc": "2017-07-05 13:15:00 UTC",
+      "cic_ts_max_utc": "2017-07-05 13:37:00 UTC",
+      "lycos_ts_min_utc": "2017-07-05 13:15:37 UTC",
+      "lycos_ts_max_utc": "2017-07-05 13:35:24 UTC",
+      "cic_match_ip_port_prot_count": 5499,
+      "cic_match_ip_port_prot_pct": 100.0,
+      "cic_reversed_ip_count": 0,
+      "cic_other_ip_or_prot_count": 0,
+      "cic_in_window_exact_count": 5499,
+      "cic_in_window_tol60s_count": 5499,
+      "cic_appendix_count": 293,
+      "cic_appendix_pct": 5.33,
+      "cic_benign_fwd_inside_lycos_rule": 0,
+      "cic_benign_rev_in_attack_window": 627,
+      "cic_benign_rev_in_attack_window_is_appendix": 6
+    },
+    "DoS Hulk / dos_hulk": {
+      "cic_count": 230124,
+      "lycos_count": 158988,
+      "cic_ts_min_utc": "2017-07-05 13:43:00 UTC",
+      "cic_ts_max_utc": "2017-07-05 14:07:00 UTC",
+      "lycos_ts_min_utc": "2017-07-05 13:43:23 UTC",
+      "lycos_ts_max_utc": "2017-07-05 14:01:34 UTC",
+      "cic_match_ip_port_prot_count": 230124,
+      "cic_match_ip_port_prot_pct": 100.0,
+      "cic_reversed_ip_count": 0,
+      "cic_other_ip_or_prot_count": 0,
+      "cic_in_window_exact_count": 230124,
+      "cic_in_window_tol60s_count": 230124,
+      "cic_appendix_count": 68275,
+      "cic_appendix_pct": 29.67,
+      "cic_benign_fwd_inside_lycos_rule": 0,
+      "cic_benign_rev_in_attack_window": 5592,
+      "cic_benign_rev_in_attack_window_is_appendix": 1686
+    },
+    "DoS GoldenEye / dos_goldeneye": {
+      "cic_count": 10293,
+      "lycos_count": 6765,
+      "cic_ts_min_utc": "2017-07-05 14:10:00 UTC",
+      "cic_ts_max_utc": "2017-07-05 14:19:00 UTC",
+      "lycos_ts_min_utc": "2017-07-05 14:10:03 UTC",
+      "lycos_ts_max_utc": "2017-07-05 14:18:58 UTC",
+      "cic_match_ip_port_prot_count": 10293,
+      "cic_match_ip_port_prot_pct": 100.0,
+      "cic_reversed_ip_count": 0,
+      "cic_other_ip_or_prot_count": 0,
+      "cic_in_window_exact_count": 10293,
+      "cic_in_window_tol60s_count": 10293,
+      "cic_appendix_count": 2577,
+      "cic_appendix_pct": 25.04,
+      "cic_benign_fwd_inside_lycos_rule": 0,
+      "cic_benign_rev_in_attack_window": 206,
+      "cic_benign_rev_in_attack_window_is_appendix": 3
+    },
+    "DDoS / ddos": {
+      "cic_count": 128025,
+      "lycos_count": 95683,
+      "cic_ts_min_utc": "2017-07-07 18:56:00 UTC",
+      "cic_ts_max_utc": "2017-07-07 19:16:00 UTC",
+      "lycos_ts_min_utc": "2017-07-07 18:56:31 UTC",
+      "lycos_ts_max_utc": "2017-07-07 19:16:10 UTC",
+      "cic_match_ip_port_prot_count": 128022,
+      "cic_match_ip_port_prot_pct": 99.998,
+      "cic_reversed_ip_count": 3,
+      "cic_other_ip_or_prot_count": 0,
+      "cic_in_window_exact_count": 125587,
+      "cic_in_window_tol60s_count": 128025,
+      "cic_appendix_count": 23166,
+      "cic_appendix_pct": 18.09,
+      "cic_benign_fwd_inside_lycos_rule": 0,
+      "cic_benign_rev_in_attack_window": 31340,
+      "cic_benign_rev_in_attack_window_is_appendix": 0
+    },
+    "PortScan / portscan": {
+      "cic_count": 158804,
+      "lycos_count": 160106,
+      "cic_ts_min_utc": "2017-07-07 16:05:00 UTC",
+      "cic_ts_max_utc": "2017-07-07 18:23:00 UTC",
+      "lycos_ts_min_utc": "2017-07-07 16:05:33 UTC",
+      "lycos_ts_max_utc": "2017-07-07 18:23:53 UTC",
+      "cic_match_ip_port_prot_count": 158797,
+      "cic_match_ip_port_prot_pct": 99.996,
+      "cic_reversed_ip_count": 0,
+      "cic_other_ip_or_prot_count": 7,
+      "cic_in_window_exact_count": 158799,
+      "cic_in_window_tol60s_count": 158804,
+      "cic_appendix_count": 4,
+      "cic_appendix_pct": 0.0,
+      "cic_benign_fwd_inside_lycos_rule": 0,
+      "cic_benign_rev_in_attack_window": 791,
+      "cic_benign_rev_in_attack_window_is_appendix": 787
+    }
+  },
+  "bidirectional_attacker_victim_audit": {
+    "CIC-IDS2017": {
+      "Wednesday": {
+        "fwd_172_to_192": {
+          "DoS Hulk": 230124,
+          "DoS GoldenEye": 10293,
+          "DoS slowloris": 5796,
+          "DoS Slowhttptest": 5499
+        },
+        "rev_192_to_172": {
+          "BENIGN": 6789
+        }
+      },
+      "Friday": {
+        "fwd_172_to_192": {
+          "PortScan": 158804,
+          "DDoS": 128022,
+          "BENIGN": 10
+        },
+        "rev_192_to_172": {
+          "BENIGN": 32135,
+          "DDoS": 3
+        }
+      }
+    },
+    "LYCOS-IDS2017": {
+      "Wednesday": {
+        "fwd_172_to_192": {
+          "dos_hulk": 158988,
+          "dos_goldeneye": 6765,
+          "dos_slowloris": 5674,
+          "dos_slowhttptest": 4866,
+          "benign": 932
+        },
+        "rev_192_to_172": {
+          "benign": 6
+        }
+      },
+      "Friday": {
+        "fwd_172_to_192": {
+          "portscan": 160106,
+          "ddos": 95683,
+          "benign": 337
+        },
+        "rev_192_to_172": {
+          "benign": 7
+        }
+      }
+    }
+  },
+  "t08_split_composition": {
+    "CIC-IDS2017": {
+      "DoS/DDoS": {
+        "train_total": 303789,
+        "test_total": 75948,
+        "train_ts_min_utc": "2017-07-05 12:01:00 UTC",
+        "train_ts_max_utc": "2017-07-07 19:04:00 UTC",
+        "test_ts_min_utc": "2017-07-07 19:04:00 UTC",
+        "test_ts_max_utc": "2017-07-07 19:16:00 UTC",
+        "train_raw_subtypes": {
+          "DoS Hulk": 230124,
+          "DDoS": 52077,
+          "DoS GoldenEye": 10293,
+          "DoS slowloris": 5796,
+          "DoS Slowhttptest": 5499
+        },
+        "test_raw_subtypes": {
+          "DDoS": 75948
+        },
+        "train_appendix_pct": 26.99,
+        "test_appendix_pct": 18.57
+      },
+      "PortScan": {
+        "train_total": 127043,
+        "test_total": 31761,
+        "train_ts_min_utc": "2017-07-07 16:05:00 UTC",
+        "train_ts_max_utc": "2017-07-07 17:55:00 UTC",
+        "test_ts_min_utc": "2017-07-07 17:55:00 UTC",
+        "test_ts_max_utc": "2017-07-07 18:23:00 UTC",
+        "train_raw_subtypes": {
+          "PortScan": 127043
+        },
+        "test_raw_subtypes": {
+          "PortScan": 31761
+        },
+        "train_appendix_pct": 0.0,
+        "test_appendix_pct": 0.0
+      }
+    },
+    "LYCOS-IDS2017": {
+      "DoS/DDoS": {
+        "train_total": 217580,
+        "test_total": 54396,
+        "train_ts_min_utc": "2017-07-05 12:01:00 UTC",
+        "train_ts_max_utc": "2017-07-07 19:05:09 UTC",
+        "test_ts_min_utc": "2017-07-07 19:05:09 UTC",
+        "test_ts_max_utc": "2017-07-07 19:16:10 UTC",
+        "train_raw_subtypes": {
+          "dos_hulk": 158988,
+          "ddos": 41287,
+          "dos_goldeneye": 6765,
+          "dos_slowloris": 5674,
+          "dos_slowhttptest": 4866
+        },
+        "test_raw_subtypes": {
+          "ddos": 54396
+        }
+      },
+      "PortScan": {
+        "train_total": 128084,
+        "test_total": 32022,
+        "train_ts_min_utc": "2017-07-07 16:05:33 UTC",
+        "train_ts_max_utc": "2017-07-07 17:55:45 UTC",
+        "test_ts_min_utc": "2017-07-07 17:55:45 UTC",
+        "test_ts_max_utc": "2017-07-07 18:23:53 UTC",
+        "train_raw_subtypes": {
+          "portscan": 128084
+        },
+        "test_raw_subtypes": {
+          "portscan": 32022
+        }
+      }
+    }
+  },
+  "friday_205_174_165_73_drop_audit": {
+    "cic_fri_205_174_165_73_all": {
+      "Bot": 1952,
+      "BENIGN": 973
+    },
+    "cic_fri_205_174_165_73_after_1499436193": {
+      "BENIGN": 973,
+      "Bot": 483
+    }
+  },
+  "train_only_40feat_class_median_shift": {
+    "PortScan_train": [
+      {
+        "cic_name": "Total Length of Bwd Packets",
+        "lycos_name": "bwd_pkt_len_tot",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 6.0,
+        "lycos_median": 0.0,
+        "cic_p90": 6.0,
+        "lycos_p90": 0.0,
+        "shift_score": 2.9189
+      },
+      {
+        "cic_name": "Bwd Packet Length Max",
+        "lycos_name": "bwd_pkt_len_max",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 6.0,
+        "lycos_median": 0.0,
+        "cic_p90": 6.0,
+        "lycos_p90": 0.0,
+        "shift_score": 2.9189
+      },
+      {
+        "cic_name": "Bwd Packet Length Min",
+        "lycos_name": "bwd_pkt_len_min",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 6.0,
+        "lycos_median": 0.0,
+        "cic_p90": 6.0,
+        "lycos_p90": 0.0,
+        "shift_score": 2.9189
+      },
+      {
+        "cic_name": "Bwd Packet Length Mean",
+        "lycos_name": "bwd_pkt_len_mean",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 6.0,
+        "lycos_median": 0.0,
+        "cic_p90": 6.0,
+        "lycos_p90": 0.0,
+        "shift_score": 2.9189
+      },
+      {
+        "cic_name": "Max Packet Length",
+        "lycos_name": "pkt_len_max",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 6.0,
+        "lycos_median": 0.0,
+        "cic_p90": 6.0,
+        "lycos_p90": 0.0,
+        "shift_score": 2.9189
+      },
+      {
+        "cic_name": "RST Flag Count",
+        "lycos_name": "flag_rst",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 0.0,
+        "lycos_median": 1.0,
+        "cic_p90": 0.0,
+        "lycos_p90": 1.0,
+        "shift_score": 1.0397
+      },
+      {
+        "cic_name": "Total Length of Fwd Packets",
+        "lycos_name": "fwd_pkt_len_tot",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 2.0,
+        "lycos_p90": 0.0,
+        "shift_score": 0.5493
+      },
+      {
+        "cic_name": "Fwd Packet Length Max",
+        "lycos_name": "fwd_pkt_len_max",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 2.0,
+        "lycos_p90": 0.0,
+        "shift_score": 0.5493
+      },
+      {
+        "cic_name": "Fwd Packet Length Min",
+        "lycos_name": "fwd_pkt_len_min",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 2.0,
+        "lycos_p90": 0.0,
+        "shift_score": 0.5493
+      },
+      {
+        "cic_name": "Fwd Packet Length Mean",
+        "lycos_name": "fwd_pkt_len_mean",
+        "n_cic_train": 127043,
+        "n_lycos_train": 128084,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 2.0,
+        "lycos_p90": 0.0,
+        "shift_score": 0.5493
+      }
+    ],
+    "DDoS_train": [
+      {
+        "cic_name": "Idle Max",
+        "lycos_name": "idle_max",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 68400000.0,
+        "lycos_p90": 0.0,
+        "shift_score": 9.0204
+      },
+      {
+        "cic_name": "Idle Mean",
+        "lycos_name": "idle_mean",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 39240000.0,
+        "lycos_p90": 0.0,
+        "shift_score": 8.7426
+      },
+      {
+        "cic_name": "Fwd IAT Max",
+        "lycos_name": "fwd_iat_max",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 172046.0,
+        "lycos_median": 1952.0,
+        "cic_p90": 68400000.0,
+        "lycos_p90": 24253.8,
+        "shift_score": 8.4507
+      },
+      {
+        "cic_name": "Fwd IAT Total",
+        "lycos_name": "fwd_iat_tot",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 173053.0,
+        "lycos_median": 2133.0,
+        "cic_p90": 73800000.0,
+        "lycos_p90": 24762.2,
+        "shift_score": 8.3955
+      },
+      {
+        "cic_name": "Fwd IAT Std",
+        "lycos_name": "fwd_iat_std",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 88143.2262,
+        "lycos_median": 980.7571,
+        "cic_p90": 25400000.0,
+        "lycos_p90": 16960.9461,
+        "shift_score": 8.1532
+      },
+      {
+        "cic_name": "Idle Min",
+        "lycos_name": "idle_min",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 11700000.0,
+        "lycos_p90": 0.0,
+        "shift_score": 8.1375
+      },
+      {
+        "cic_name": "Init_Win_bytes_backward",
+        "lycos_name": "bwd_tcp_init_win_bytes",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 229.0,
+        "lycos_median": 29200.0,
+        "cic_p90": 229.0,
+        "lycos_p90": 29200.0,
+        "shift_score": 7.2658
+      },
+      {
+        "cic_name": "Fwd IAT Mean",
+        "lycos_name": "fwd_iat_mean",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 50751.0,
+        "lycos_median": 1078.0,
+        "cic_p90": 10300000.0,
+        "lycos_p90": 12512.7,
+        "shift_score": 7.2075
+      },
+      {
+        "cic_name": "Active Mean",
+        "lycos_name": "active_mean",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 5982.0,
+        "lycos_p90": 0.0,
+        "shift_score": 4.3483
+      },
+      {
+        "cic_name": "Active Max",
+        "lycos_name": "active_max",
+        "n_cic_train": 52077,
+        "n_lycos_train": 41287,
+        "cic_median": 0.0,
+        "lycos_median": 0.0,
+        "cic_p90": 5982.0,
+        "lycos_p90": 0.0,
+        "shift_score": 4.3483
+      }
+    ]
+  },
+  "key_findings_bullets": [
+    "**Chênh lệch số luồng theo ngày (cùng PCAP, 6 lớp T06)**: Tổng CIC = `2,519,941` vs LYCOS = `1,837,487` (`-682,454`, tỷ số `0.729×`), giảm đồng đều ~25%–31% trên cả 5 ngày (Monday `0.694×`, Tuesday `0.717×`, Wednesday `0.716×`, Thursday `0.746×`, Friday `0.773×`) do CICFlowMeter tách nhỏ luồng dài và tạo TCP appendices. Riêng lớp `DoS/DDoS` giảm từ `379,737` (CIC) xuống `271,976` (LYCOS, `0.716×`), `Brute Force` giảm từ `13,832` xuống `6,962` (`0.503×`), `Bot` giảm từ `1,956` xuống `735` (`0.376×`, do `labelling.py` xóa luồng `dst=205.174.165.73` sau `14:03:13 UTC` [483 Bot + 973 BENIGN trong CIC] và IP `52.6.13.28`/`52.7.235.158`), trong khi **`PortScan` lại tăng nhẹ từ `158,804` (CIC) lên `160,106` (LYCOS, `+1,302`, `1.008×`)**.",
+    "**Quy tắc gán nhãn `PortScan` & `DoS/DDoS` trong `labelling.py` KHỚP gần như tuyệt đối với CIC về IP, cổng/giao thức và khung giờ**: `100.00%` luồng CIC thuộc 4 lớp DoS Thứ Tư (`slowloris`, `Slowhttptest`, `Hulk`, `GoldenEye`), `99.998%` (`128,022/128,025`) luồng CIC `DDoS` Thứ Sáu, và `99.996%` (`158,797/158,804`, chỉ 7 luồng không phải TCP) luồng CIC `PortScan` Thứ Sáu khớp đúng quy tắc `(172.16.0.1 -> 192.168.10.50, dport=80 hoặc ip_prot=6)` của `labelling.py`. Về khung giờ, `100.00%` khớp trong biên độ `±60s` (do CIC làm tròn nhãn thời gian về phút nguyên `:00`; chỉ `1.9%` DDoS ở phút `18:56:00` nằm trước mốc `18:56:31` của LYCOS do làm tròn phút), và có đúng **`0`** luồng CIC-BENIGN chiều xuôi nằm trong quy tắc tấn công của LYCOS.",
+    "**Khác biệt thực sự về nhãn/luồng nằm ở các luồng đảo hướng & TCP appendices của CIC**: Trong chính khung giờ tấn công, CICFlowMeter sinh ra **`31,340`** luồng đảo hướng `192.168.10.50 -> 172.16.0.1` gắn nhãn **`BENIGN`** ở Thứ Sáu DDoS (trong đó `0` là appendices), **`6,789`** luồng đảo hướng gắn nhãn `BENIGN` ở Thứ Tư DoS, và **`791`** luồng đảo hướng gắn nhãn `BENIGN` ở Thứ Sáu PortScan (so với chỉ `7` luồng ở LYCOS Thứ Sáu và `6` ở LYCOS Thứ Tư). Ngoài ra, bản thân các luồng gắn nhãn tấn công `DoS/DDoS` của CIC chứa **`18.1%–30.7%`** TCP appendices (`DoS Hulk` `68,275` = `29.7%`, `DDoS` `23,166` = `18.1%`), trong khi `PortScan` có `0.00%` (`4/158,804`) appendices.",
+    "**Cấu trúc chia thời gian `T08` (`Train 80%` / `Test 20%`) đồng nhất giữa hai bộ**: Ở **cả hai bộ dữ liệu**, tập `Test (20%)` của `DoS/DDoS` đều là **`100%` lớp con `DDoS` Thứ Sáu** (`CIC = 75,948`, `LYCOS = 54,396`), còn tập `Train (80%)` chứa đủ 4 lớp DoS Thứ Tư cộng phần đầu `DDoS` Thứ Sáu (`CIC = 52,077`, `LYCOS = 41,287`). Với `PortScan`, ranh giới thời gian Train/Test cũng gần như trùng khớp (`CIC`: `17:55:00 UTC`, `LYCOS`: `17:55:45 UTC`).",
+    "**Bằng chứng tách nguyên nhân trực tiếp trên tập `Train` (40 đặc trưng hài hòa, 0 rò rỉ test)**: Vì quy tắc nhãn `PortScan` và `DoS/DDoS` giữa CIC và LYCOS khớp `99.996%–100%` về IP/cổng/khung giờ, **khác biệt nhãn KHÔNG phải nguyên nhân chính làm `PortScan` và `DoS/DDoS` thất bại**. Kiểm tra trên tập `Train` của **chính 40 đặc trưng hài hòa** (`flag_buggy=False` ở T07) phát hiện khác biệt sâu ở cấp độ trích xuất đặc trưng của hai công cụ trên cùng lưu lượng PCAP: (i) với **`PortScan`**, CICFlowMeter xuất `Bwd Packet Length Max/Min/Mean` trung vị = **`6` bytes** (gồm 6 byte đệm Ethernet của khung TCP RST-ACK ngắn) trong khi LycoSTand xuất **`0` bytes** (chỉ tính payload TCP), và `RST Flag Count` trung vị CIC = **`0`** vs LYCOS `flag_rst` = **`1`**; (ii) với **`DDoS` (trên tập Train)**, `Init_Win_bytes_backward` trung vị CIC = **`229`** vs LYCOS `bwd_tcp_init_win_bytes` = **`29200`** (lệch `128×`), `FIN Flag Count` trung vị CIC = `0` vs LYCOS `flag_fin` = `1`, và `Fwd IAT Total` trung vị CIC = **`173,053` µs** (`p90 = 73,800,000` µs) vs LYCOS `fwd_iat_tot` = **`2,133` µs** (`p90 = 24,762` µs, trung vị lệch **`81×`** do cơ chế đóng luồng/timeout khác nhau)."
+  ],
+  "one_line_summary": "Quy tắc nhãn PortScan & DoS/DDoS (IP, cổng/giao thức, khung giờ ±60s) khớp 99.996%–100% giữa CIC và labelling.py (0 CIC-BENIGN chiều xuôi rơi vào quy tắc LYCOS; Test DoS/DDoS là 100% Friday DDoS ở cả 2 bộ); khác biệt nhãn chỉ tập trung ở luồng đảo hướng gắn BENIGN (31,340 DDoS, 6,789 DoS, 791 PortScan) và 18–31% appendices trong CIC DoS/DDoS -> thất bại PortScan/DoS chủ yếu do khác biệt trích xuất đặc trưng tồn dư ngay trong 40 đặc trưng hài hòa (PortScan: đệm Ethernet 6 byte vs 0 byte, RST 0 vs 1; DDoS Train: Init_Win_bwd 229 vs 29,200, FIN 0 vs 1, Fwd IAT Total trung vị lệch 81×).",
+  "resources": {
+    "duration_sec": 4.73,
+    "peak_ram_mb": 2117.94,
+    "total_data_gb": 5.484,
+    "disk_free_d_gb": 23.757
+  }
+}
