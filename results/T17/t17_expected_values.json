@@ -1,0 +1,722 @@
+{
+  "xgb_cic_seed42": {
+    "model": "XGBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 42,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.948584794998169,
+      2.0914855003356934,
+      0.9835942983627319,
+      -1.9138011932373047,
+      -3.0015475749969482,
+      -3.1983141899108887
+    ],
+    "model_sha256": "f82423cc616c068a7630a9191e7e16c4a90e6d043cb1a0231a47b3c3bbfb116f",
+    "npy_path": "data/processed/t17_shap/shap_xgb_cic_seed42.npy",
+    "npy_sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14"
+  },
+  "xgb_cic_seed43": {
+    "model": "XGBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 43,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.948584794998169,
+      2.0914855003356934,
+      0.9835942983627319,
+      -1.9138011932373047,
+      -3.0015475749969482,
+      -3.1983141899108887
+    ],
+    "model_sha256": "f82423cc616c068a7630a9191e7e16c4a90e6d043cb1a0231a47b3c3bbfb116f",
+    "npy_path": "data/processed/t17_shap/shap_xgb_cic_seed43.npy",
+    "npy_sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14"
+  },
+  "xgb_cic_seed44": {
+    "model": "XGBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 44,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.948584794998169,
+      2.0914855003356934,
+      0.9835942983627319,
+      -1.9138011932373047,
+      -3.0015475749969482,
+      -3.1983141899108887
+    ],
+    "model_sha256": "f82423cc616c068a7630a9191e7e16c4a90e6d043cb1a0231a47b3c3bbfb116f",
+    "npy_path": "data/processed/t17_shap/shap_xgb_cic_seed44.npy",
+    "npy_sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14"
+  },
+  "xgb_cic_seed45": {
+    "model": "XGBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 45,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.948584794998169,
+      2.0914855003356934,
+      0.9835942983627319,
+      -1.9138011932373047,
+      -3.0015475749969482,
+      -3.1983141899108887
+    ],
+    "model_sha256": "f82423cc616c068a7630a9191e7e16c4a90e6d043cb1a0231a47b3c3bbfb116f",
+    "npy_path": "data/processed/t17_shap/shap_xgb_cic_seed45.npy",
+    "npy_sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14"
+  },
+  "xgb_cic_seed46": {
+    "model": "XGBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 46,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.948584794998169,
+      2.0914855003356934,
+      0.9835942983627319,
+      -1.9138011932373047,
+      -3.0015475749969482,
+      -3.1983141899108887
+    ],
+    "model_sha256": "f82423cc616c068a7630a9191e7e16c4a90e6d043cb1a0231a47b3c3bbfb116f",
+    "npy_path": "data/processed/t17_shap/shap_xgb_cic_seed46.npy",
+    "npy_sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14"
+  },
+  "lgb_cic_seed42": {
+    "model": "LightGBM",
+    "dataset": "CIC-IDS2017",
+    "seed": 42,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.668745972426551,
+      -7.421287940971506,
+      -9.957071252643605,
+      -11.610305666019457,
+      -13.282119576298353,
+      -12.811851712812425
+    ],
+    "model_sha256": "a1dfbb33246e66782ab75e24de3ecadd723dfe1e519a8338b4557816eac3d4e5",
+    "npy_path": "data/processed/t17_shap/shap_lgb_cic_seed42.npy",
+    "npy_sha256": "816b686a6985de6ee624d5f4929fca6b3a6807eb34674e4322b45cb665e2d81c"
+  },
+  "lgb_cic_seed43": {
+    "model": "LightGBM",
+    "dataset": "CIC-IDS2017",
+    "seed": 43,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.6189701592875108,
+      -7.4661565000050505,
+      -9.961637524942384,
+      -11.526134585113352,
+      -13.53201757669626,
+      -13.03202159822778
+    ],
+    "model_sha256": "02d12bc6f6176ac56cff0c5bfc0aa25f0630478e5e8345fe1965812dbb63b32a",
+    "npy_path": "data/processed/t17_shap/shap_lgb_cic_seed43.npy",
+    "npy_sha256": "48b47b01dff0d4dcffa3f5881ec7b56c8bfb38547192a112e8be23359a4c2511"
+  },
+  "lgb_cic_seed44": {
+    "model": "LightGBM",
+    "dataset": "CIC-IDS2017",
+    "seed": 44,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.684189849076316,
+      -7.296778511205573,
+      -9.747626873222094,
+      -11.413876967428912,
+      -13.427716221547792,
+      -12.858905977647598
+    ],
+    "model_sha256": "d3a326481ce8e471792a009a697e68f136d47d112b7f95658f4c555ecc9df827",
+    "npy_path": "data/processed/t17_shap/shap_lgb_cic_seed44.npy",
+    "npy_sha256": "fb5a13121e1ff94a875a96f4362af1ec9dd680505a77064c3f88be6b0771f27e"
+  },
+  "lgb_cic_seed45": {
+    "model": "LightGBM",
+    "dataset": "CIC-IDS2017",
+    "seed": 45,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.596452818770202,
+      -7.341817934585855,
+      -10.100454884024863,
+      -11.615755918206478,
+      -13.328377065658268,
+      -12.947100648182124
+    ],
+    "model_sha256": "bb9a32b35b2dc986c4371a57c0ecd8452ef5e7aa69f841f81a47acaf2f613b01",
+    "npy_path": "data/processed/t17_shap/shap_lgb_cic_seed45.npy",
+    "npy_sha256": "f684722287b87d640a4391158ac12fcbccc4425543cb6fb74de1d50a29544578"
+  },
+  "lgb_cic_seed46": {
+    "model": "LightGBM",
+    "dataset": "CIC-IDS2017",
+    "seed": 46,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.765028354480407,
+      -7.4961914722304535,
+      -9.79957139868036,
+      -11.50435759464545,
+      -13.40039353766805,
+      -12.923563571998654
+    ],
+    "model_sha256": "dd157a2d18dc7851eea0812b4e13818c74ef7c68523271eb25ccc64d2c5ea2ee",
+    "npy_path": "data/processed/t17_shap/shap_lgb_cic_seed46.npy",
+    "npy_sha256": "bfde19ff39b676ec7a5f700b304e213737aefa33bcbfdd66693ae2c235f74265"
+  },
+  "cb_cic_seed42": {
+    "model": "CatBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 42,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.514304563584313,
+      5.538631166686509,
+      1.026380565977873,
+      0.757198065681007,
+      -1.4094818516328231,
+      0.0
+    ],
+    "model_sha256": "b8f6eb27997c2ba6a99d7a9a9fed3c687b8badec94b7149d8c4c8cb130dcd40c",
+    "npy_path": "data/processed/t17_shap/shap_cb_cic_seed42.npy",
+    "npy_sha256": "dbac0f78b2691230367d36fd9a914000f5e84939e77f5438d09d676944738945"
+  },
+  "cb_cic_seed43": {
+    "model": "CatBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 43,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.443921535386306,
+      5.5713661937686645,
+      0.9941479674655133,
+      0.3965819370150749,
+      -2.185019710702615,
+      0.0
+    ],
+    "model_sha256": "65b385c9819b202ca638d47ad50154cc90edce0d02f00801260026374150037f",
+    "npy_path": "data/processed/t17_shap/shap_cb_cic_seed43.npy",
+    "npy_sha256": "8331708ce24e932efb631c96f60d7c81175f4d1f2a3c5de532a1120fd6710d21"
+  },
+  "cb_cic_seed44": {
+    "model": "CatBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 44,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.6549040488329,
+      5.891611661973289,
+      1.3165354747691511,
+      1.0770225126598314,
+      -1.6546018238366924,
+      0.0
+    ],
+    "model_sha256": "25f6075af96c7e467041c8080f4fd78a18f55b798dd3c61e6552029542e3f245",
+    "npy_path": "data/processed/t17_shap/shap_cb_cic_seed44.npy",
+    "npy_sha256": "41eeb007dd12e497f6f1b563f9373bea69a9b73bfca2fe1e17fdc849a53c004f"
+  },
+  "cb_cic_seed45": {
+    "model": "CatBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 45,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.17560050005424,
+      5.191332112541313,
+      1.0825792993679857,
+      0.3777351934228184,
+      -1.688906207540445,
+      0.0
+    ],
+    "model_sha256": "406265fcbd77dc46e5dc4ebba9d052078565f203a88e9d59a47b90fbf928b6c7",
+    "npy_path": "data/processed/t17_shap/shap_cb_cic_seed45.npy",
+    "npy_sha256": "401cf509c687804b868e056111f3ccee88720158d7dc0298bf5207a9b074a4af"
+  },
+  "cb_cic_seed46": {
+    "model": "CatBoost",
+    "dataset": "CIC-IDS2017",
+    "seed": 46,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.42143188775139,
+      5.550395411531783,
+      1.2582258432053026,
+      0.39231005929994395,
+      -1.788692491653814,
+      0.0
+    ],
+    "model_sha256": "b1281c54eac4a1ce8b2cbe96f551e37e7506a15f2ea162ec76c524515ea17396",
+    "npy_path": "data/processed/t17_shap/shap_cb_cic_seed46.npy",
+    "npy_sha256": "92ff702021361f945c17abcdcd864dbcd1a410c0e3fd588527f93f9b07d8ca71"
+  },
+  "xgb_lycos_seed42": {
+    "model": "XGBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 42,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      4.004778861999512,
+      2.2047646045684814,
+      1.3551335334777832,
+      -4.2316813468933105,
+      -3.953758955001831,
+      -3.5556414127349854
+    ],
+    "model_sha256": "60c6c46eee8ba7c21b246390f757720fb42c2df082bac44a8b058add90d59f13",
+    "npy_path": "data/processed/t17_shap/shap_xgb_lycos_seed42.npy",
+    "npy_sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd"
+  },
+  "xgb_lycos_seed43": {
+    "model": "XGBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 43,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      4.004778861999512,
+      2.2047646045684814,
+      1.3551335334777832,
+      -4.2316813468933105,
+      -3.953758955001831,
+      -3.5556414127349854
+    ],
+    "model_sha256": "60c6c46eee8ba7c21b246390f757720fb42c2df082bac44a8b058add90d59f13",
+    "npy_path": "data/processed/t17_shap/shap_xgb_lycos_seed43.npy",
+    "npy_sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd"
+  },
+  "xgb_lycos_seed44": {
+    "model": "XGBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 44,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      4.004778861999512,
+      2.2047646045684814,
+      1.3551335334777832,
+      -4.2316813468933105,
+      -3.953758955001831,
+      -3.5556414127349854
+    ],
+    "model_sha256": "60c6c46eee8ba7c21b246390f757720fb42c2df082bac44a8b058add90d59f13",
+    "npy_path": "data/processed/t17_shap/shap_xgb_lycos_seed44.npy",
+    "npy_sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd"
+  },
+  "xgb_lycos_seed45": {
+    "model": "XGBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 45,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      4.004778861999512,
+      2.2047646045684814,
+      1.3551335334777832,
+      -4.2316813468933105,
+      -3.953758955001831,
+      -3.5556414127349854
+    ],
+    "model_sha256": "60c6c46eee8ba7c21b246390f757720fb42c2df082bac44a8b058add90d59f13",
+    "npy_path": "data/processed/t17_shap/shap_xgb_lycos_seed45.npy",
+    "npy_sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd"
+  },
+  "xgb_lycos_seed46": {
+    "model": "XGBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 46,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      4.004778861999512,
+      2.2047646045684814,
+      1.3551335334777832,
+      -4.2316813468933105,
+      -3.953758955001831,
+      -3.5556414127349854
+    ],
+    "model_sha256": "60c6c46eee8ba7c21b246390f757720fb42c2df082bac44a8b058add90d59f13",
+    "npy_path": "data/processed/t17_shap/shap_xgb_lycos_seed46.npy",
+    "npy_sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd"
+  },
+  "lgb_lycos_seed42": {
+    "model": "LightGBM",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 42,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.2040288822875804,
+      -6.282710299137733,
+      -8.96794269607343,
+      -10.906632881439277,
+      -11.46137868253998,
+      -10.952851158344746
+    ],
+    "model_sha256": "18a6cc3db33d92da217c0a056d163d11ae4ef0851c8a9199bde787e079eeeca1",
+    "npy_path": "data/processed/t17_shap/shap_lgb_lycos_seed42.npy",
+    "npy_sha256": "229200b113204a4d31939d6cd106de9d90b4fde1496e7130f1d712d01bea64df"
+  },
+  "lgb_lycos_seed43": {
+    "model": "LightGBM",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 43,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.004608155293901,
+      -6.393745931984886,
+      -9.113495573857154,
+      -11.180090145912702,
+      -11.515838851458009,
+      -11.078743738050234
+    ],
+    "model_sha256": "d609bd4b519fd01a5e2f5755d7496a35581f3532604c9b355d31def5327be37a",
+    "npy_path": "data/processed/t17_shap/shap_lgb_lycos_seed43.npy",
+    "npy_sha256": "2eb55df3190d8309c4b22399905c55857abd5ab77abdc5ed591b777ad6940910"
+  },
+  "lgb_lycos_seed44": {
+    "model": "LightGBM",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 44,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.1548435982612064,
+      -6.218231243819375,
+      -9.068600159203548,
+      -11.42057481566609,
+      -11.812803261196105,
+      -11.138566120168335
+    ],
+    "model_sha256": "02bc07f522b543fb3d34d76218ceaf3be8e8309bc57ba7922647c8add5d6c178",
+    "npy_path": "data/processed/t17_shap/shap_lgb_lycos_seed44.npy",
+    "npy_sha256": "bed6374b13e0d8e0f945461c0cc82a1ac8b9466e40e4d23db50d52c04e559988"
+  },
+  "lgb_lycos_seed45": {
+    "model": "LightGBM",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 45,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      3.3281861736002125,
+      -6.337258083449777,
+      -8.917495874326871,
+      -11.231237953706161,
+      -11.19973788726228,
+      -11.14567459551838
+    ],
+    "model_sha256": "5e4b8bea5c29f4803ba3685e017e278a58f199ca88d3f33b7b4ce46656b9eac9",
+    "npy_path": "data/processed/t17_shap/shap_lgb_lycos_seed45.npy",
+    "npy_sha256": "413c8007ffe365ab47b5a468cb484982e82d6aa3d695c8dbed80cf5662baa1fb"
+  },
+  "lgb_lycos_seed46": {
+    "model": "LightGBM",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 46,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      2.998461209038571,
+      -6.433555968423858,
+      -8.979924588730286,
+      -11.211080918317435,
+      -11.650186524812435,
+      -11.0234097799759
+    ],
+    "model_sha256": "c613ceeacff2442ce114ad63440a41001c79d0426718e2a034e44cc521860732",
+    "npy_path": "data/processed/t17_shap/shap_lgb_lycos_seed46.npy",
+    "npy_sha256": "69dfbd59b19f5e7a3e2a55fab63a6325e92dbc343937e390a78b72ee1de127de"
+  },
+  "cb_lycos_seed42": {
+    "model": "CatBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 42,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.760342572946717,
+      5.579871146441303,
+      3.6057268854178535,
+      1.2886443585472158,
+      0.5408047330435897,
+      0.0
+    ],
+    "model_sha256": "8bf64446acff9214e7ec883bff4b2e0783f2fc240241c135f6b60f68b81f27f2",
+    "npy_path": "data/processed/t17_shap/shap_cb_lycos_seed42.npy",
+    "npy_sha256": "14fe5044c0784f79b3e9a978aeab70d32a4deedc5007ab7001144bc3c3b7716f"
+  },
+  "cb_lycos_seed43": {
+    "model": "CatBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 43,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.815817007297817,
+      5.461423504934745,
+      3.4207685396577947,
+      1.3539734428783194,
+      0.3672919432246753,
+      0.0
+    ],
+    "model_sha256": "a29dbf07637009e9f172eb4b32523d71420d6e19167f0090357018f022a049fc",
+    "npy_path": "data/processed/t17_shap/shap_cb_lycos_seed43.npy",
+    "npy_sha256": "c67d895b97a6cd0c3c147c6ed922dafd34e5e8d4c2327a9d613ebfa14a40351b"
+  },
+  "cb_lycos_seed44": {
+    "model": "CatBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 44,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      14.524330483783837,
+      6.155492901125225,
+      3.7537123893412097,
+      2.043539854309035,
+      1.0306205765428835,
+      0.0
+    ],
+    "model_sha256": "e14b05d05d33934c14eba56fbf2aacf164c0ca9f9a8c59975c995848cfe922ba",
+    "npy_path": "data/processed/t17_shap/shap_cb_lycos_seed44.npy",
+    "npy_sha256": "b59920a68d5ebe1c28499f7d2f51022b97ab5589fd9a42dfb5405b8c070fb0ce"
+  },
+  "cb_lycos_seed45": {
+    "model": "CatBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 45,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.882698624369066,
+      5.738998268315042,
+      3.4080611732772876,
+      1.4473895496420006,
+      0.3759461845616926,
+      0.0
+    ],
+    "model_sha256": "562b2fd09dcd4b38bd096f562d0adf4789d15a002311cbd7f98526eccd9dbb81",
+    "npy_path": "data/processed/t17_shap/shap_cb_lycos_seed45.npy",
+    "npy_sha256": "977433d293a2381b667900970807c531f5327d1019d6fe86f183ea9e4f986bc1"
+  },
+  "cb_lycos_seed46": {
+    "model": "CatBoost",
+    "dataset": "LYCOS-IDS2017",
+    "seed": 46,
+    "classes": [
+      "Benign",
+      "DoS/DDoS",
+      "PortScan",
+      "Brute Force",
+      "Web Attack",
+      "Bot"
+    ],
+    "expected_value": [
+      13.72769696844604,
+      5.401453586823075,
+      3.395442350098382,
+      1.2395197392447022,
+      0.5709269518984166,
+      0.0
+    ],
+    "model_sha256": "2a57e901d4bcdb0641a93054659cb654dbfe907f0bd416223344fee40dea9655",
+    "npy_path": "data/processed/t17_shap/shap_cb_lycos_seed46.npy",
+    "npy_sha256": "1bf030e99fb1a2361ed5059bdd6a0519e31e29931808866cecae80211b3e0414"
+  }
+}

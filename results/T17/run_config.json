@@ -1,0 +1,493 @@
+{
+  "timestamp": "2026-12-18T13:12:50+07:00",
+  "ticket": "SHOR-18/T17",
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "git_commit": "c5c288d",
+  "git_branch": "shor-18-treeshap",
+  "python_version": "3.12.8",
+  "python_executable": ".venv/Scripts/python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "sample_n": 20000,
+    "sample_seed": 42,
+    "batch_size": 2000,
+    "explainer": "shap.TreeExplainer (XGBoost/LightGBM) + CatBoost native TreeSHAP shap_calc_type='Exact'",
+    "explainer_compatibility_note": "In shap 0.54.1 (_tree.py:591-604), shap.TreeExplainer delegates directly to each library's C++ TreeSHAP engine (XGBoost pred_contribs, LightGBM pred_contrib, CatBoost get_feature_importance(fstr_type='ShapValues')). For CatBoost 1.2.10, omitting shap_calc_type defaults to 'Regular' which violates exact additivity by up to 7.04e-2 on ~10% of rows; invoking the exact same C++ TreeSHAP call with shap_calc_type='Exact' restores machine-precision additivity (~1e-14). For XGBoost, expected_value is read after shap_values() so it reflects XGBoost's C++ pred_contribs base margin.",
+    "feature_perturbation": "tree_path_dependent",
+    "model_output": "raw",
+    "additivity_tol_f64": 0.001,
+    "additivity_tol_f32": 0.001,
+    "proba_match_tol": 0.0001,
+    "models": [
+      "XGBoost",
+      "LightGBM",
+      "CatBoost"
+    ],
+    "datasets": [
+      "CIC-IDS2017",
+      "LYCOS-IDS2017"
+    ]
+  },
+  "extra": {
+    "aggregation_convention": {
+      "version": "1.0",
+      "locked_in_ticket": "SHOR-18/T17",
+      "applies_to_tickets": [
+        "SHOR-18/T17",
+        "SHOR-19/T18",
+        "SHOR-20/T19",
+        "SHOR-21/T20",
+        "SHOR-22/T21"
+      ],
+      "explainer": "shap.TreeExplainer (XGBoost/LightGBM) + CatBoost native TreeSHAP shap_calc_type='Exact'",
+      "explainer_compatibility_note": "In shap 0.54.1 (_tree.py:591-604), shap.TreeExplainer delegates directly to each library's C++ TreeSHAP engine (XGBoost pred_contribs, LightGBM pred_contrib, CatBoost get_feature_importance(fstr_type='ShapValues')). For CatBoost 1.2.10, omitting shap_calc_type defaults to 'Regular' which violates exact additivity by up to 7.04e-2 on ~10% of rows; invoking the exact same C++ TreeSHAP call with shap_calc_type='Exact' restores machine-precision additivity (~1e-14). For XGBoost, expected_value is read after shap_values() so it reflects XGBoost's C++ pred_contribs base margin.",
+      "feature_perturbation": "tree_path_dependent",
+      "model_output": "raw",
+      "output_space_description": "Raw multiclass log-odds / margin before softmax: XGBoost output_margin=True, LightGBM raw_score=True, CatBoost prediction_type='RawFormulaVal'.",
+      "tensor_shape": "[N_sample, N_features, N_classes]",
+      "tensor_dtype_disk": "float32",
+      "tensor_dtype_compute": "float64",
+      "sample_size_per_dataset": 20000,
+      "sample_strategy": "StratifiedShuffleSplit(n_splits=1, test_size=20000, random_state=42) on T08 test set only",
+      "classes_order": [
+        "Benign",
+        "DoS/DDoS",
+        "PortScan",
+        "Brute Force",
+        "Web Attack",
+        "Bot"
+      ],
+      "per_sample_class_aggregation": "a[i, f] = mean_c(|S[i, f, c]|) = (1/C) * sum_{c=0}^{C-1} |S[i, f, c]|",
+      "global_feature_importance": "I[f] = mean_i(a[i, f]) = mean_{i, c}(|S[i, f, c]|)",
+      "per_class_feature_importance": "I[f, c] = mean_i(|S[i, f, c]|), satisfying I[f] = mean_c(I[f, c])",
+      "duplicate_column_merge_rule_for_t18_plus": "By Shapley linear additivity, merge duplicate columns BEFORE taking absolute values: S_merged[i, G, c] = sum_{f in G} S[i, f, c], then apply I[G] = mean_{i, c}(|S_merged[i, G, c]|). Full signed (N, F, C) tensors are saved in T17 so T18/T19/T21 perform exact signed merging.",
+      "multi_seed_policy": "All 5 fixed seeds (42..46) are computed. Seed 42 is the primary single-model reference for instance-level plots (T18 beeswarm); 5-seed mean +/- std quantifies across-seed sensitivity and provides the within-algorithm baseline for T21. Note: XGBoost (subsample=1.0, colsample_bytree=1.0, tree_method='hist' on CUDA) produces byte-identical models across seeds 42..46, so XGBoost std=0.0 reflects determinism and must NOT be interpreted as stochastic stability."
+    },
+    "xgb_models_byte_identical_across_seeds": {
+      "CIC-IDS2017": true,
+      "LYCOS-IDS2017": true
+    },
+    "total_dur_sec": 313.59,
+    "overall_peak_ram_mb": 1507.54,
+    "disk_info": {
+      "raw_gb": 3.422,
+      "processed_gb": 3.032,
+      "total_data_gb": 6.455,
+      "max_total_data_gb": 10.0,
+      "t17_shap_mb": 993.44,
+      "free_disk_d_gb": 22.607,
+      "min_free_disk_gb": 20.0,
+      "disk_budget_ok": true
+    },
+    "n_models_computed": 30,
+    "n_models_additivity_pass": 30,
+    "result_artifacts": {
+      "shap_aggregation_convention.json": {
+        "path": "results/T17/shap_aggregation_convention.json",
+        "sha256": "b34ab2a29f46a1167c97a38c04c3c6a882275c22ea85aaaa3918e26ecf7dadbb",
+        "size_bytes": 2691
+      },
+      "t17_additivity_audit.csv": {
+        "path": "results/T17/t17_additivity_audit.csv",
+        "sha256": "7e1ffbd40bf7c50d823030c379b4e79549679cf8aa1b059a3667317d2a9c1c1b",
+        "size_bytes": 7218
+      },
+      "t17_runtime_memory_log.csv": {
+        "path": "results/T17/t17_runtime_memory_log.csv",
+        "sha256": "dd04d5a7e81091652f45ab08d4d6195f6bf97c8c95e0d541700cf2db31e286e5",
+        "size_bytes": 2918
+      },
+      "t17_global_importance_all_seeds.csv": {
+        "path": "results/T17/t17_global_importance_all_seeds.csv",
+        "sha256": "d4f20048849dadc7065857dce5eeb5ce62b94382d43b8eae9bfebd2f98b75bff",
+        "size_bytes": 177634
+      },
+      "t17_global_importance_summary.csv": {
+        "path": "results/T17/t17_global_importance_summary.csv",
+        "sha256": "69d461478061bd98c352b33122ce4092b0bea3eca01a2ef38f8a01fc670468a4",
+        "size_bytes": 57774
+      },
+      "t17_per_class_importance_seed42.csv": {
+        "path": "results/T17/t17_per_class_importance_seed42.csv",
+        "sha256": "34bc6ab3187fba3ac55f9f267ceb14a35039a43a337370398365b1046ad19205",
+        "size_bytes": 68212
+      },
+      "t17_expected_values.json": {
+        "path": "results/T17/t17_expected_values.json",
+        "sha256": "2b3d71242cb7ac4219ebde26c6b1128e95f71022f5a418587ef65a86d64fa59c",
+        "size_bytes": 20240
+      },
+      "t17_sample_audit.json": {
+        "path": "results/T17/t17_sample_audit.json",
+        "sha256": "cfbb40c7099edde0c6fe64303a84038217a1270cabf34f6997ed2956e545a8bf",
+        "size_bytes": 5195
+      },
+      "t17_report.md": {
+        "path": "results/T17/t17_report.md",
+        "sha256": "750f115f741b58902b7006fdf935d4bf128c77f3c36c40ee09015058762893d8",
+        "size_bytes": 7134
+      },
+      "jira_done_comment.md": {
+        "path": "results/T17/jira_done_comment.md",
+        "sha256": "4b6d3349bf1aa960be572a31c14e86d2ff7c79e3561a962f11cb39d458629d93",
+        "size_bytes": 2858
+      }
+    },
+    "npy_manifest": {
+      "xgb_cic_seed42": {
+        "path": "data/processed/t17_shap/shap_xgb_cic_seed42.npy",
+        "sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_cic_seed43": {
+        "path": "data/processed/t17_shap/shap_xgb_cic_seed43.npy",
+        "sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_cic_seed44": {
+        "path": "data/processed/t17_shap/shap_xgb_cic_seed44.npy",
+        "sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_cic_seed45": {
+        "path": "data/processed/t17_shap/shap_xgb_cic_seed45.npy",
+        "sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_cic_seed46": {
+        "path": "data/processed/t17_shap/shap_xgb_cic_seed46.npy",
+        "sha256": "bda609b798040d64d947f3bbf81744dc320f4ac700256a70d5fc0601f9341c14",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_cic_seed42": {
+        "path": "data/processed/t17_shap/shap_lgb_cic_seed42.npy",
+        "sha256": "816b686a6985de6ee624d5f4929fca6b3a6807eb34674e4322b45cb665e2d81c",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_cic_seed43": {
+        "path": "data/processed/t17_shap/shap_lgb_cic_seed43.npy",
+        "sha256": "48b47b01dff0d4dcffa3f5881ec7b56c8bfb38547192a112e8be23359a4c2511",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_cic_seed44": {
+        "path": "data/processed/t17_shap/shap_lgb_cic_seed44.npy",
+        "sha256": "fb5a13121e1ff94a875a96f4362af1ec9dd680505a77064c3f88be6b0771f27e",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_cic_seed45": {
+        "path": "data/processed/t17_shap/shap_lgb_cic_seed45.npy",
+        "sha256": "f684722287b87d640a4391158ac12fcbccc4425543cb6fb74de1d50a29544578",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_cic_seed46": {
+        "path": "data/processed/t17_shap/shap_lgb_cic_seed46.npy",
+        "sha256": "bfde19ff39b676ec7a5f700b304e213737aefa33bcbfdd66693ae2c235f74265",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_cic_seed42": {
+        "path": "data/processed/t17_shap/shap_cb_cic_seed42.npy",
+        "sha256": "dbac0f78b2691230367d36fd9a914000f5e84939e77f5438d09d676944738945",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_cic_seed43": {
+        "path": "data/processed/t17_shap/shap_cb_cic_seed43.npy",
+        "sha256": "8331708ce24e932efb631c96f60d7c81175f4d1f2a3c5de532a1120fd6710d21",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_cic_seed44": {
+        "path": "data/processed/t17_shap/shap_cb_cic_seed44.npy",
+        "sha256": "41eeb007dd12e497f6f1b563f9373bea69a9b73bfca2fe1e17fdc849a53c004f",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_cic_seed45": {
+        "path": "data/processed/t17_shap/shap_cb_cic_seed45.npy",
+        "sha256": "401cf509c687804b868e056111f3ccee88720158d7dc0298bf5207a9b074a4af",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_cic_seed46": {
+        "path": "data/processed/t17_shap/shap_cb_cic_seed46.npy",
+        "sha256": "92ff702021361f945c17abcdcd864dbcd1a410c0e3fd588527f93f9b07d8ca71",
+        "size_bytes": 33600128,
+        "shape": [
+          20000,
+          70,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_lycos_seed42": {
+        "path": "data/processed/t17_shap/shap_xgb_lycos_seed42.npy",
+        "sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_lycos_seed43": {
+        "path": "data/processed/t17_shap/shap_xgb_lycos_seed43.npy",
+        "sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_lycos_seed44": {
+        "path": "data/processed/t17_shap/shap_xgb_lycos_seed44.npy",
+        "sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_lycos_seed45": {
+        "path": "data/processed/t17_shap/shap_xgb_lycos_seed45.npy",
+        "sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "xgb_lycos_seed46": {
+        "path": "data/processed/t17_shap/shap_xgb_lycos_seed46.npy",
+        "sha256": "272d8a6c908fe9ec2d83d57d1b2135d27a76a370af7462ae47f393b0c50242cd",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_lycos_seed42": {
+        "path": "data/processed/t17_shap/shap_lgb_lycos_seed42.npy",
+        "sha256": "229200b113204a4d31939d6cd106de9d90b4fde1496e7130f1d712d01bea64df",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_lycos_seed43": {
+        "path": "data/processed/t17_shap/shap_lgb_lycos_seed43.npy",
+        "sha256": "2eb55df3190d8309c4b22399905c55857abd5ab77abdc5ed591b777ad6940910",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_lycos_seed44": {
+        "path": "data/processed/t17_shap/shap_lgb_lycos_seed44.npy",
+        "sha256": "bed6374b13e0d8e0f945461c0cc82a1ac8b9466e40e4d23db50d52c04e559988",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_lycos_seed45": {
+        "path": "data/processed/t17_shap/shap_lgb_lycos_seed45.npy",
+        "sha256": "413c8007ffe365ab47b5a468cb484982e82d6aa3d695c8dbed80cf5662baa1fb",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "lgb_lycos_seed46": {
+        "path": "data/processed/t17_shap/shap_lgb_lycos_seed46.npy",
+        "sha256": "69dfbd59b19f5e7a3e2a55fab63a6325e92dbc343937e390a78b72ee1de127de",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_lycos_seed42": {
+        "path": "data/processed/t17_shap/shap_cb_lycos_seed42.npy",
+        "sha256": "14fe5044c0784f79b3e9a978aeab70d32a4deedc5007ab7001144bc3c3b7716f",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_lycos_seed43": {
+        "path": "data/processed/t17_shap/shap_cb_lycos_seed43.npy",
+        "sha256": "c67d895b97a6cd0c3c147c6ed922dafd34e5e8d4c2327a9d613ebfa14a40351b",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_lycos_seed44": {
+        "path": "data/processed/t17_shap/shap_cb_lycos_seed44.npy",
+        "sha256": "b59920a68d5ebe1c28499f7d2f51022b97ab5589fd9a42dfb5405b8c070fb0ce",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_lycos_seed45": {
+        "path": "data/processed/t17_shap/shap_cb_lycos_seed45.npy",
+        "sha256": "977433d293a2381b667900970807c531f5327d1019d6fe86f183ea9e4f986bc1",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      },
+      "cb_lycos_seed46": {
+        "path": "data/processed/t17_shap/shap_cb_lycos_seed46.npy",
+        "sha256": "1bf030e99fb1a2361ed5059bdd6a0519e31e29931808866cecae80211b3e0414",
+        "size_bytes": 35040128,
+        "shape": [
+          20000,
+          73,
+          6
+        ],
+        "dtype": "float32"
+      }
+    }
+  }
+}

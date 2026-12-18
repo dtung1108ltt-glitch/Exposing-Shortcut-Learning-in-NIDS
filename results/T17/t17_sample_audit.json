@@ -1,0 +1,178 @@
+{
+  "CIC-IDS2017": {
+    "dataset": "CIC-IDS2017",
+    "ds_slug": "cic",
+    "n_full_test": 503991,
+    "n_sample": 20000,
+    "n_features": 70,
+    "n_boundary_tie_in_sample": 693,
+    "n_appendix_h1_in_sample": 3963,
+    "class_audit": [
+      {
+        "class_id": 0,
+        "label_6class": "Benign",
+        "full_test_count": 392687,
+        "full_test_pct": 77.9155,
+        "sample_count": 15583,
+        "sample_pct": 77.915,
+        "expected_exact": 15583.096,
+        "abs_pct_diff_pp": 0.0005
+      },
+      {
+        "class_id": 1,
+        "label_6class": "DoS/DDoS",
+        "full_test_count": 75948,
+        "full_test_pct": 15.0693,
+        "sample_count": 3014,
+        "sample_pct": 15.07,
+        "expected_exact": 3013.863,
+        "abs_pct_diff_pp": 0.0007
+      },
+      {
+        "class_id": 2,
+        "label_6class": "PortScan",
+        "full_test_count": 31761,
+        "full_test_pct": 6.3019,
+        "sample_count": 1260,
+        "sample_pct": 6.3,
+        "expected_exact": 1260.38,
+        "abs_pct_diff_pp": 0.0019
+      },
+      {
+        "class_id": 3,
+        "label_6class": "Brute Force",
+        "full_test_count": 2767,
+        "full_test_pct": 0.549,
+        "sample_count": 110,
+        "sample_pct": 0.55,
+        "expected_exact": 109.804,
+        "abs_pct_diff_pp": 0.001
+      },
+      {
+        "class_id": 4,
+        "label_6class": "Web Attack",
+        "full_test_count": 436,
+        "full_test_pct": 0.0865,
+        "sample_count": 17,
+        "sample_pct": 0.085,
+        "expected_exact": 17.302,
+        "abs_pct_diff_pp": 0.0015
+      },
+      {
+        "class_id": 5,
+        "label_6class": "Bot",
+        "full_test_count": 392,
+        "full_test_pct": 0.0778,
+        "sample_count": 16,
+        "sample_pct": 0.08,
+        "expected_exact": 15.556,
+        "abs_pct_diff_pp": 0.0022
+      }
+    ],
+    "artifacts": {
+      "indices_parquet": {
+        "path": "data/processed/t17_shap/sample_cic_indices.parquet",
+        "sha256": "a58d79fbbdee69619f16b147943586b156b7584173a3bfa9bc957e5a116e9c1a",
+        "size_bytes": 249959
+      },
+      "X_npy": {
+        "path": "data/processed/t17_shap/sample_cic_X.npy",
+        "sha256": "df1ceaa9624229235481e1d06f1a4858aed26bce5d7a87130a960725d3a8ed1e",
+        "size_bytes": 5600128
+      },
+      "y_npy": {
+        "path": "data/processed/t17_shap/sample_cic_y.npy",
+        "sha256": "a8c4d9eb8a08997a0e2f3cead7ebc8b29c4b9885852c639687092081d09a0150",
+        "size_bytes": 80128
+      }
+    }
+  },
+  "LYCOS-IDS2017": {
+    "dataset": "LYCOS-IDS2017",
+    "ds_slug": "lycos",
+    "n_full_test": 367500,
+    "n_sample": 20000,
+    "n_features": 73,
+    "n_boundary_tie_in_sample": 0,
+    "n_appendix_h1_in_sample": 0,
+    "class_audit": [
+      {
+        "class_id": 0,
+        "label_6class": "Benign",
+        "full_test_count": 279135,
+        "full_test_pct": 75.9551,
+        "sample_count": 15191,
+        "sample_pct": 75.955,
+        "expected_exact": 15191.02,
+        "abs_pct_diff_pp": 0.0001
+      },
+      {
+        "class_id": 1,
+        "label_6class": "DoS/DDoS",
+        "full_test_count": 54396,
+        "full_test_pct": 14.8016,
+        "sample_count": 2960,
+        "sample_pct": 14.8,
+        "expected_exact": 2960.327,
+        "abs_pct_diff_pp": 0.0016
+      },
+      {
+        "class_id": 2,
+        "label_6class": "PortScan",
+        "full_test_count": 32022,
+        "full_test_pct": 8.7135,
+        "sample_count": 1743,
+        "sample_pct": 8.715,
+        "expected_exact": 1742.694,
+        "abs_pct_diff_pp": 0.0015
+      },
+      {
+        "class_id": 3,
+        "label_6class": "Brute Force",
+        "full_test_count": 1393,
+        "full_test_pct": 0.379,
+        "sample_count": 76,
+        "sample_pct": 0.38,
+        "expected_exact": 75.81,
+        "abs_pct_diff_pp": 0.001
+      },
+      {
+        "class_id": 4,
+        "label_6class": "Web Attack",
+        "full_test_count": 407,
+        "full_test_pct": 0.1107,
+        "sample_count": 22,
+        "sample_pct": 0.11,
+        "expected_exact": 22.15,
+        "abs_pct_diff_pp": 0.0007
+      },
+      {
+        "class_id": 5,
+        "label_6class": "Bot",
+        "full_test_count": 147,
+        "full_test_pct": 0.04,
+        "sample_count": 8,
+        "sample_pct": 0.04,
+        "expected_exact": 8.0,
+        "abs_pct_diff_pp": 0.0
+      }
+    ],
+    "artifacts": {
+      "indices_parquet": {
+        "path": "data/processed/t17_shap/sample_lycos_indices.parquet",
+        "sha256": "f8df75f95a1b609cab622354ec5b1a574a9f73d7eb38b1769db1a43bf9480b01",
+        "size_bytes": 246394
+      },
+      "X_npy": {
+        "path": "data/processed/t17_shap/sample_lycos_X.npy",
+        "sha256": "4d3b37c610453fbdac22ac9bb7cb8797835ef549436d2d4bfcf60f680a6a9a57",
+        "size_bytes": 5840128
+      },
+      "y_npy": {
+        "path": "data/processed/t17_shap/sample_lycos_y.npy",
+        "sha256": "cb5e4f9305dc719d656b0f81fcea946b4ddc06448e75e01ad8543ac316df0899",
+        "size_bytes": 80128
+      }
+    }
+  }
+}

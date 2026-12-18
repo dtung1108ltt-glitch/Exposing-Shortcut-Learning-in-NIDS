@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "locked_in_ticket": "SHOR-18/T17",
+  "applies_to_tickets": [
+    "SHOR-18/T17",
+    "SHOR-19/T18",
+    "SHOR-20/T19",
+    "SHOR-21/T20",
+    "SHOR-22/T21"
+  ],
+  "explainer": "shap.TreeExplainer (XGBoost/LightGBM) + CatBoost native TreeSHAP shap_calc_type='Exact'",
+  "explainer_compatibility_note": "In shap 0.54.1 (_tree.py:591-604), shap.TreeExplainer delegates directly to each library's C++ TreeSHAP engine (XGBoost pred_contribs, LightGBM pred_contrib, CatBoost get_feature_importance(fstr_type='ShapValues')). For CatBoost 1.2.10, omitting shap_calc_type defaults to 'Regular' which violates exact additivity by up to 7.04e-2 on ~10% of rows; invoking the exact same C++ TreeSHAP call with shap_calc_type='Exact' restores machine-precision additivity (~1e-14). For XGBoost, expected_value is read after shap_values() so it reflects XGBoost's C++ pred_contribs base margin.",
+  "feature_perturbation": "tree_path_dependent",
+  "model_output": "raw",
+  "output_space_description": "Raw multiclass log-odds / margin before softmax: XGBoost output_margin=True, LightGBM raw_score=True, CatBoost prediction_type='RawFormulaVal'.",
+  "tensor_shape": "[N_sample, N_features, N_classes]",
+  "tensor_dtype_disk": "float32",
+  "tensor_dtype_compute": "float64",
+  "sample_size_per_dataset": 20000,
+  "sample_strategy": "StratifiedShuffleSplit(n_splits=1, test_size=20000, random_state=42) on T08 test set only",
+  "classes_order": [
+    "Benign",
+    "DoS/DDoS",
+    "PortScan",
+    "Brute Force",
+    "Web Attack",
+    "Bot"
+  ],
+  "per_sample_class_aggregation": "a[i, f] = mean_c(|S[i, f, c]|) = (1/C) * sum_{c=0}^{C-1} |S[i, f, c]|",
+  "global_feature_importance": "I[f] = mean_i(a[i, f]) = mean_{i, c}(|S[i, f, c]|)",
+  "per_class_feature_importance": "I[f, c] = mean_i(|S[i, f, c]|), satisfying I[f] = mean_c(I[f, c])",
+  "duplicate_column_merge_rule_for_t18_plus": "By Shapley linear additivity, merge duplicate columns BEFORE taking absolute values: S_merged[i, G, c] = sum_{f in G} S[i, f, c], then apply I[G] = mean_{i, c}(|S_merged[i, G, c]|). Full signed (N, F, C) tensors are saved in T17 so T18/T19/T21 perform exact signed merging.",
+  "multi_seed_policy": "All 5 fixed seeds (42..46) are computed. Seed 42 is the primary single-model reference for instance-level plots (T18 beeswarm); 5-seed mean +/- std quantifies across-seed sensitivity and provides the within-algorithm baseline for T21. Note: XGBoost (subsample=1.0, colsample_bytree=1.0, tree_method='hist' on CUDA) produces byte-identical models across seeds 42..46, so XGBoost std=0.0 reflects determinism and must NOT be interpreted as stochastic stability."
+}
