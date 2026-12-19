@@ -1,0 +1,674 @@
+{
+  "generated_at": "2026-12-19T20:42:11+07:00",
+  "ticket": "SHOR-19/T18",
+  "cic_reported_targets_audit": {
+    "Fwd Header Length": {
+      "in_top10_models_count": 1,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 15,
+          "rank_seed42": 15,
+          "mean_5seed": 0.229743,
+          "std_5seed": 0.0,
+          "share_pct": 2.282,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "negative_value_bug",
+          "had_merged_duplicate": true
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 16,
+          "rank_seed42": 14,
+          "mean_5seed": 0.115565,
+          "std_5seed": 0.012904,
+          "share_pct": 2.074,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "negative_value_bug",
+          "had_merged_duplicate": true
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 4,
+          "rank_seed42": 4,
+          "mean_5seed": 0.394579,
+          "std_5seed": 0.060908,
+          "share_pct": 5.386,
+          "in_top10": true,
+          "flag_buggy": true,
+          "bug_type": "negative_value_bug",
+          "had_merged_duplicate": true
+        }
+      }
+    },
+    "SYN Flag Count": {
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 60,
+          "rank_seed42": 60,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "flag_misassignment",
+          "had_merged_duplicate": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 59,
+          "rank_seed42": 58,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "flag_misassignment",
+          "had_merged_duplicate": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 63,
+          "rank_seed42": 63,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "flag_misassignment",
+          "had_merged_duplicate": false
+        }
+      }
+    },
+    "Init_Win_bytes_backward": {
+      "in_top10_models_count": 3,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 3,
+          "rank_seed42": 3,
+          "mean_5seed": 0.720168,
+          "std_5seed": 0.0,
+          "share_pct": 7.153,
+          "in_top10": true,
+          "flag_buggy": false,
+          "bug_type": "none",
+          "had_merged_duplicate": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 2,
+          "rank_seed42": 2,
+          "mean_5seed": 0.379836,
+          "std_5seed": 0.004257,
+          "share_pct": 6.818,
+          "in_top10": true,
+          "flag_buggy": false,
+          "bug_type": "none",
+          "had_merged_duplicate": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 3,
+          "rank_seed42": 3,
+          "mean_5seed": 0.463299,
+          "std_5seed": 0.012746,
+          "share_pct": 6.324,
+          "in_top10": true,
+          "flag_buggy": false,
+          "bug_type": "none",
+          "had_merged_duplicate": false
+        }
+      }
+    },
+    "Subflow Fwd Packets": {
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 60,
+          "rank_seed42": 60,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 59,
+          "rank_seed42": 58,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 40,
+          "rank_seed42": 47,
+          "mean_5seed": 0.050666,
+          "std_5seed": 0.025339,
+          "share_pct": 0.692,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        }
+      }
+    },
+    "Subflow Fwd Bytes": {
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 60,
+          "rank_seed42": 60,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 59,
+          "rank_seed42": 58,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 43,
+          "rank_seed42": 45,
+          "mean_5seed": 0.046983,
+          "std_5seed": 0.021346,
+          "share_pct": 0.641,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        }
+      }
+    },
+    "Subflow Bwd Packets": {
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 60,
+          "rank_seed42": 60,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 59,
+          "rank_seed42": 58,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 52,
+          "rank_seed42": 57,
+          "mean_5seed": 0.021784,
+          "std_5seed": 0.010475,
+          "share_pct": 0.297,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        }
+      }
+    },
+    "Subflow Bwd Bytes": {
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 58,
+          "rank_seed42": 58,
+          "mean_5seed": 0.000159,
+          "std_5seed": 0.0,
+          "share_pct": 0.002,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 59,
+          "rank_seed42": 58,
+          "mean_5seed": 0.0,
+          "std_5seed": 0.0,
+          "share_pct": 0.0,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 39,
+          "rank_seed42": 35,
+          "mean_5seed": 0.052332,
+          "std_5seed": 0.014663,
+          "share_pct": 0.714,
+          "in_top10": false,
+          "flag_buggy": true,
+          "bug_type": "subflow_equals_total",
+          "had_merged_duplicate": false
+        }
+      }
+    }
+  },
+  "cic_subflow_group_summary": {
+    "XGBoost": {
+      "best_subflow_feature": "Subflow Bwd Bytes",
+      "best_rank_mean_5seed": 58,
+      "any_subflow_in_top10": false,
+      "total_subflow_share_pct": 0.002
+    },
+    "LightGBM": {
+      "best_subflow_feature": "Subflow Fwd Packets",
+      "best_rank_mean_5seed": 59,
+      "any_subflow_in_top10": false,
+      "total_subflow_share_pct": 0.0
+    },
+    "CatBoost": {
+      "best_subflow_feature": "Subflow Bwd Bytes",
+      "best_rank_mean_5seed": 39,
+      "any_subflow_in_top10": false,
+      "total_subflow_share_pct": 2.345
+    }
+  },
+  "lycos_f2_audit": [
+    {
+      "reported_name": "sbytes",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_pkt_len_tot",
+      "in_top10_models_count": 1,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 33,
+          "rank_seed42": 33,
+          "mean_5seed": 0.09914,
+          "std_5seed": 0.0,
+          "share_pct": 1.205,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 37,
+          "rank_seed42": 33,
+          "mean_5seed": 0.049218,
+          "std_5seed": 0.006007,
+          "share_pct": 1.027,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 4,
+          "rank_seed42": 3,
+          "mean_5seed": 0.259311,
+          "std_5seed": 0.143004,
+          "share_pct": 3.947,
+          "in_top10": true,
+          "cic_counterpart_flag_buggy": false
+        }
+      },
+      "note": "UNSW-NB15 naming, not present in LYCOS-IDS2017"
+    },
+    {
+      "reported_name": "sintpkt",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_iat_mean",
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 45,
+          "rank_seed42": 45,
+          "mean_5seed": 0.057477,
+          "std_5seed": 0.0,
+          "share_pct": 0.699,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 46,
+          "rank_seed42": 50,
+          "mean_5seed": 0.025989,
+          "std_5seed": 0.008193,
+          "share_pct": 0.542,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 38,
+          "rank_seed42": 37,
+          "mean_5seed": 0.065627,
+          "std_5seed": 0.041806,
+          "share_pct": 0.999,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        }
+      },
+      "note": "UNSW-NB15 naming, not present in LYCOS-IDS2017"
+    },
+    {
+      "reported_name": "smeansz",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_pkt_len_mean",
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 20,
+          "rank_seed42": 20,
+          "mean_5seed": 0.139226,
+          "std_5seed": 0.0,
+          "share_pct": 1.693,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 23,
+          "rank_seed42": 28,
+          "mean_5seed": 0.073357,
+          "std_5seed": 0.007392,
+          "share_pct": 1.53,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 50,
+          "rank_seed42": 38,
+          "mean_5seed": 0.031695,
+          "std_5seed": 0.013526,
+          "share_pct": 0.482,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": false
+        }
+      },
+      "note": "UNSW-NB15 naming, not present in LYCOS-IDS2017"
+    },
+    {
+      "reported_name": "fwd_header_len",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "fwd_pkt_hdr_len_tot",
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 18,
+          "rank_seed42": 18,
+          "mean_5seed": 0.155106,
+          "std_5seed": 0.0,
+          "share_pct": 1.886,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": true
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 20,
+          "rank_seed42": 15,
+          "mean_5seed": 0.082543,
+          "std_5seed": 0.019573,
+          "share_pct": 1.722,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": true
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 27,
+          "rank_seed42": 33,
+          "mean_5seed": 0.097649,
+          "std_5seed": 0.025968,
+          "share_pct": 1.486,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": true
+        }
+      },
+      "note": "Shortened name, actual LycoSTand column is fwd_pkt_hdr_len_tot"
+    },
+    {
+      "reported_name": "flow_iat_mean",
+      "exists_in_lycos": false,
+      "actual_lycos_name": "iat_mean",
+      "in_top10_models_count": 0,
+      "per_model": {
+        "XGBoost": {
+          "rank_mean_5seed": 31,
+          "rank_seed42": 31,
+          "mean_5seed": 0.103073,
+          "std_5seed": 0.0,
+          "share_pct": 1.253,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": true
+        },
+        "LightGBM": {
+          "rank_mean_5seed": 31,
+          "rank_seed42": 40,
+          "mean_5seed": 0.060603,
+          "std_5seed": 0.013587,
+          "share_pct": 1.264,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": true
+        },
+        "CatBoost": {
+          "rank_mean_5seed": 49,
+          "rank_seed42": 49,
+          "mean_5seed": 0.032315,
+          "std_5seed": 0.009055,
+          "share_pct": 0.492,
+          "in_top10": false,
+          "cic_counterpart_flag_buggy": true
+        }
+      },
+      "note": "Prefixed name, actual LycoSTand column is iat_mean"
+    }
+  ],
+  "actual_top10_summary": {
+    "CIC-IDS2017": {
+      "XGBoost": {
+        "top10_features": [
+          "Init_Win_bytes_forward",
+          "Bwd Packets/s",
+          "Init_Win_bytes_backward",
+          "min_seg_size_forward",
+          "Flow IAT Min",
+          "Flow Duration",
+          "PSH Flag Count",
+          "Bwd Packet Length Mean",
+          "Flow IAT Max",
+          "Total Length of Fwd Packets"
+        ],
+        "top10_total_share_pct": 58.86,
+        "n_buggy_in_top10": 4,
+        "buggy_features_in_top10": [
+          "min_seg_size_forward",
+          "Flow IAT Min",
+          "Flow Duration",
+          "Flow IAT Max"
+        ],
+        "n_cic_counterpart_buggy_in_top10": 4
+      },
+      "LightGBM": {
+        "top10_features": [
+          "Init_Win_bytes_forward",
+          "Init_Win_bytes_backward",
+          "Bwd Packets/s",
+          "Bwd Packet Length Mean",
+          "Flow IAT Min",
+          "min_seg_size_forward",
+          "Flow IAT Max",
+          "PSH Flag Count",
+          "Total Length of Bwd Packets",
+          "Flow Bytes/s"
+        ],
+        "top10_total_share_pct": 48.82,
+        "n_buggy_in_top10": 4,
+        "buggy_features_in_top10": [
+          "Flow IAT Min",
+          "min_seg_size_forward",
+          "Flow IAT Max",
+          "Flow Bytes/s"
+        ],
+        "n_cic_counterpart_buggy_in_top10": 4
+      },
+      "CatBoost": {
+        "top10_features": [
+          "Init_Win_bytes_forward",
+          "min_seg_size_forward",
+          "Init_Win_bytes_backward",
+          "Fwd Header Length",
+          "PSH Flag Count",
+          "Average Packet Size",
+          "Bwd Packet Length Mean",
+          "Bwd Packet Length Std",
+          "Fwd Packet Length Max",
+          "Bwd Packets/s"
+        ],
+        "top10_total_share_pct": 56.32,
+        "n_buggy_in_top10": 3,
+        "buggy_features_in_top10": [
+          "min_seg_size_forward",
+          "Fwd Header Length",
+          "Average Packet Size"
+        ],
+        "n_cic_counterpart_buggy_in_top10": 3
+      }
+    },
+    "LYCOS-IDS2017": {
+      "XGBoost": {
+        "top10_features": [
+          "flow_duration",
+          "fwd_iat_max",
+          "fwd_pkt_hdr_len_min",
+          "fwd_pkt_per_s",
+          "bwd_pkt_len_std",
+          "bwd_tcp_init_win_bytes",
+          "pkt_len_mean",
+          "pkt_len_min",
+          "flag_rst",
+          "fwd_iat_min"
+        ],
+        "top10_total_share_pct": 44.42,
+        "n_buggy_in_top10": 0,
+        "buggy_features_in_top10": [],
+        "n_cic_counterpart_buggy_in_top10": 4
+      },
+      "LightGBM": {
+        "top10_features": [
+          "pkt_len_mean",
+          "fwd_tcp_init_win_bytes",
+          "bwd_pkt_len_std",
+          "flag_rst",
+          "flag_SYN",
+          "fwd_pkt_per_s",
+          "fwd_pkt_hdr_len_min",
+          "fwd_iat_min",
+          "bwd_tcp_init_win_bytes",
+          "flow_duration"
+        ],
+        "top10_total_share_pct": 44.46,
+        "n_buggy_in_top10": 0,
+        "buggy_features_in_top10": [],
+        "n_cic_counterpart_buggy_in_top10": 5
+      },
+      "CatBoost": {
+        "top10_features": [
+          "bwd_tcp_init_win_bytes",
+          "bwd_pkt_len_std",
+          "fwd_pkt_hdr_len_min",
+          "fwd_pkt_len_tot",
+          "fwd_subflow_pkt_mean",
+          "fwd_pkt_len_std",
+          "pkt_len_mean",
+          "fwd_tcp_init_win_bytes",
+          "flag_psh",
+          "bwd_pkt_hdr_len_min"
+        ],
+        "top10_total_share_pct": 42.32,
+        "n_buggy_in_top10": 0,
+        "buggy_features_in_top10": [],
+        "n_cic_counterpart_buggy_in_top10": 3
+      }
+    }
+  },
+  "cic_buggy_in_top10_counts": {
+    "XGBoost": 4,
+    "LightGBM": 4,
+    "CatBoost": 3
+  },
+  "cic_buggy_in_top10_lists": {
+    "XGBoost": [
+      "min_seg_size_forward",
+      "Flow IAT Min",
+      "Flow Duration",
+      "Flow IAT Max"
+    ],
+    "LightGBM": [
+      "Flow IAT Min",
+      "min_seg_size_forward",
+      "Flow IAT Max",
+      "Flow Bytes/s"
+    ],
+    "CatBoost": [
+      "min_seg_size_forward",
+      "Fwd Header Length",
+      "Average Packet Size"
+    ]
+  },
+  "discrepancies": [
+    {
+      "id": "DISCREPANCY-T18-CIC-FWD-HEADER-LEN",
+      "category": "CIC_top_feature_rank",
+      "reported": "Báo cáo nêu 'Fwd Header Length' là đặc trưng đầu bảng trên CIC-IDS2017",
+      "measured": "Sau gộp chính xác Fwd Header Length + Fwd Header Length.1 (67 đặc trưng): XGBoost=#15 (2.28%), LightGBM=#16 (2.07%), CatBoost=#4 (5.39%); vào Top-10 ở 1/3 mô hình.",
+      "hypothesis": "Giá trị lỗi âm tràn số nguyên của Fwd Header Length chỉ xuất hiện trên 35/2,519,941 dòng, trong khi min_seg_size_forward (cùng lỗi âm header nhưng tách nhánh trực tiếp theo chiều dài header tối thiểu) và Init_Win_bytes_forward/backward có sức phân tách rộng hơn trên toàn bộ 20,000 mẫu test.",
+      "evidence": "results/T18/t18_top10_tables.csv; results/T18/t18_duplicate_merge_audit.json",
+      "status": "RECORDED_DEFERRED_TO_SHOR-23"
+    },
+    {
+      "id": "DISCREPANCY-T18-CIC-SYN-FLAG",
+      "category": "CIC_top_feature_rank",
+      "reported": "Báo cáo nêu 'SYN Flag Count' là đặc trưng đầu bảng trên CIC-IDS2017",
+      "measured": "Thực đo 5-seed (67 đặc trưng): XGBoost=#60 (0.00%), LightGBM=#59 (0.00%), CatBoost=#63 (0.00%); vào Top-10 ở 0/3 mô hình. Kiểm tra độ nhạy cộng có dấu với Fwd PSH Flags (đồng nhất 100% do lỗi gán cờ T07): XGBoost: combined(SYN+Fwd PSH)=0.0337 (hypo_rank=#45); LightGBM: combined(SYN+Fwd PSH)=0.0144 (hypo_rank=#50); CatBoost: combined(SYN+Fwd PSH)=0.0047 (hypo_rank=#59).",
+      "hypothesis": "Trong CICFlowMeter, SYN Flag Count thực chất bị gán nhầm bằng Fwd PSH Flags (100% trùng giá trị, T07), không phản ánh cờ SYN thật; đồng thời các mô hình cây ưu tiên PSH Flag Count, Init_Win_bytes_forward/backward và tốc độ gói hơn cột nhị phân bị gán nhầm này.",
+      "evidence": "results/T18/t18_merged_importance_summary.csv; results/T18/t18_duplicate_merge_audit.json",
+      "status": "RECORDED_DEFERRED_TO_SHOR-23"
+    },
+    {
+      "id": "DISCREPANCY-T18-CIC-SUBFLOW",
+      "category": "CIC_top_feature_rank",
+      "reported": "Báo cáo nêu nhóm đặc trưng 'Subflow' là đặc trưng đầu bảng trên CIC-IDS2017",
+      "measured": "Thực đo 5-seed (4 cột Subflow trên 67 đặc trưng): XGBoost: best=Subflow Bwd Bytes (#58), sum4=0.00%, LightGBM: best=Subflow Fwd Packets (#59), sum4=0.00%, CatBoost: best=Subflow Bwd Bytes (#39), sum4=2.35%; có cột Subflow lọt Top-10 ở 0/3 mô hình.",
+      "hypothesis": "Ở CIC-IDS2017, 4 cột Subflow trùng hệt (>=99.995%) với 4 cột Total Fwd/Bwd Packets/Bytes (T07) nhưng đứng sau trong thứ tự cột (chỉ mục 54–57 so với 2–5). Khi cây duyệt chia nhánh theo thứ tự cột (XGBoost/LightGBM), các cột Total đứng trước thường nhận phần lớn phân tách, làm SHAP của Subflow thấp hơn; xem kiểm tra độ nhạy Subflow+Total trong t18_duplicate_merge_audit.json.",
+      "evidence": "results/T18/t18_merged_importance_summary.csv; results/T18/t18_duplicate_merge_audit.json",
+      "status": "RECORDED_DEFERRED_TO_SHOR-23"
+    },
+    {
+      "id": "DISCREPANCY-T18-CIC-INIT-WIN-STATUS",
+      "category": "CIC_top_feature_interpretation",
+      "reported": "Báo cáo nêu 'Init_Win_bytes_backward' trong nhóm đặc trưng đầu bảng CIC (nhưng chưa nêu rõ Init_Win_bytes_forward đứng #1 ở cả 3 mô hình và cả 2 cột Init_Win đều flag_buggy=False theo T07)",
+      "measured": "Init_Win_bytes_backward ĐÚNG nằm trong Top-3 ở cả 3/3 mô hình (XGBoost=#3 (7.15%), LightGBM=#2 (6.82%), CatBoost=#3 (6.32%)), nhưng đặc trưng #1 thực sự trên CIC ở cả 3/3 mô hình là Init_Win_bytes_forward (XGBoost=#1 (12.54%), LightGBM=#1 (8.82%), CatBoost=#1 (16.69%)); hơn nữa theo T07 cả hai cột Init_Win đều có flag_buggy=False (giá trị -1 là mã sentinel cho luồng không có gói TCP chiều tương ứng, tồn tại ở cả CIC lẫn LYCOS).",
+      "hypothesis": "Cửa sổ TCP khởi tạo phản ánh đặc trưng hệ điều hành/ngăn xếp mạng của máy tấn công/nạn nhân trong môi trường giả lập (đường tắt môi trường/testbed hoặc hành vi TCP thật — ngay trên LYCOS, fwd_tcp_init_win_bytes và bwd_tcp_init_win_bytes cũng lọt Top-2/Top-1), không phải lỗi tính toán của CICFlowMeter.",
+      "evidence": "results/T18/t18_top10_tables.csv; results/T07/mapping.csv",
+      "status": "RECORDED_DEFERRED_TO_SHOR-23"
+    },
+    {
+      "id": "DISCREPANCY-T18-LYCOS-F2-NAMES-AND-RANKS",
+      "category": "LYCOS_F2_names_and_ranks",
+      "reported": "Báo cáo liệt kê 5 tên cột LYCOS (sbytes, sintpkt, smeansz, fwd_header_len, flow_iat_mean) ở nhóm đầu bảng LYCOS-IDS2017 (F2)",
+      "measured": "0/5 tên cột tồn tại trong LYCOS-IDS2017 (đã chốt ở T07). Khi ánh xạ sang 5 tên cột LycoSTand thật trên 73 đặc trưng (thứ tự XGB/LGB/CB): sbytes->fwd_pkt_len_tot (XGB/LGB/CB: #33/#37/#4); sintpkt->fwd_iat_mean (XGB/LGB/CB: #45/#46/#38); smeansz->fwd_pkt_len_mean (XGB/LGB/CB: #20/#23/#50); fwd_header_len->fwd_pkt_hdr_len_tot (XGB/LGB/CB: #18/#20/#27); flow_iat_mean->iat_mean (XGB/LGB/CB: #31/#31/#49). Chỉ 1/5 cột đối ứng thật lọt Top-10 ở ít nhất 1 mô hình; các đặc trưng đầu bảng thực tế trên LYCOS là XGB: flow_duration, fwd_iat_max, fwd_pkt_hdr_len_min; LGB: pkt_len_mean, fwd_tcp_init_win_bytes, bwd_pkt_len_std; CB: bwd_tcp_init_win_bytes, bwd_pkt_len_std, fwd_pkt_hdr_len_min.",
+      "hypothesis": "Báo cáo gốc trộn quy ước đặt tên của UNSW-NB15 (sbytes, sintpkt, smeansz) và tên viết tắt tự đặt, cũng như xếp hạng chưa đo bằng TreeSHAP thực trên split thời gian T08.",
+      "evidence": "results/T18/t18_top10_tables.csv; results/T07/report_lycos_names_check.json",
+      "status": "RECORDED_DEFERRED_TO_SHOR-23"
+    }
+  ],
+  "n_discrepancies": 5
+}

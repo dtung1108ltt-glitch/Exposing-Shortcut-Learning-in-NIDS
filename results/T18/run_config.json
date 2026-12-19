@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-12-19T20:43:07+07:00",
+  "ticket": "SHOR-19/T18",
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "git_commit": "a182acb",
+  "git_branch": "shor-19-shap-plots",
+  "python_version": "3.12.8",
+  "python_executable": ".venv/Scripts/python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "source_t17_sample_n": 20000,
+    "beeswarm_sample_n": 5000,
+    "beeswarm_seed": 42,
+    "beeswarm_axis": "attack_direction_neg_benign_shap (-S[:, :, 0])",
+    "top_k_table": 10,
+    "top_k_plot_individual": 15,
+    "top_k_plot_grid": 10,
+    "plot_dpi": 300,
+    "merged_cic_features": 67,
+    "lycos_features": 73,
+    "confirmed_merge_pairs": {
+      "Avg Fwd Segment Size": "Fwd Packet Length Mean",
+      "Avg Bwd Segment Size": "Bwd Packet Length Mean",
+      "Fwd Header Length.1": "Fwd Header Length"
+    },
+    "unmerged_average_packet_size": true,
+    "lycos_is_buggy_all_false": true
+  },
+  "extra": {
+    "dur_sec": 69.82,
+    "peak_ram_mb": 531.83,
+    "disk_info": {
+      "raw_gb": 3.422,
+      "processed_gb": 3.032,
+      "total_data_gb": 6.455,
+      "max_total_data_gb": 10.0,
+      "free_disk_d_gb": 22.558,
+      "min_free_disk_gb": 20.0
+    },
+    "max_merge_additivity_err": 0.0,
+    "n_discrepancies": 5,
+    "n_plots": 14,
+    "plots": [
+      {
+        "path": "results/T18/plots/bar_xgb_cic.png",
+        "sha256": "6c373222b152d7fea016b1a6d91c1020102340bb2c1ba1a7afb65016af88b469",
+        "size_bytes": 389472,
+        "dpi": 300,
+        "plot_type": "bar_individual",
+        "dataset": "CIC-IDS2017",
+        "model": "XGBoost"
+      },
+      {
+        "path": "results/T18/plots/beeswarm_xgb_cic.png",
+        "sha256": "c06e1dfcd7ce4305043ab4dc28892b77c4b468e275ca59d0066bde742e5ae460",
+        "size_bytes": 848552,
+        "dpi": 300,
+        "plot_type": "beeswarm_individual",
+        "dataset": "CIC-IDS2017",
+        "model": "XGBoost",
+        "x_display_limits": [
+          -4.5399,
+          3.7959
+        ],
+        "n_clipped_points": 1
+      },
+      {
+        "path": "results/T18/plots/bar_lgb_cic.png",
+        "sha256": "f927f30c3e4915720972384cce659419e85c93f2d5c46b577e0530bd0b110228",
+        "size_bytes": 399037,
+        "dpi": 300,
+        "plot_type": "bar_individual",
+        "dataset": "CIC-IDS2017",
+        "model": "LightGBM"
+      },
+      {
+        "path": "results/T18/plots/beeswarm_lgb_cic.png",
+        "sha256": "97f3da95046eba4b7f21612d136a3bb96f0523ede1de31538097d9878ce12688",
+        "size_bytes": 1023224,
+        "dpi": 300,
+        "plot_type": "beeswarm_individual",
+        "dataset": "CIC-IDS2017",
+        "model": "LightGBM",
+        "x_display_limits": [
+          -2.7674,
+          3.7634
+        ],
+        "n_clipped_points": 36
+      },
+      {
+        "path": "results/T18/plots/bar_cb_cic.png",
+        "sha256": "1d44e8128b55fcd5cc69c229f9055ad596a9d4bb2b2f22dd988036432083b89e",
+        "size_bytes": 393877,
+        "dpi": 300,
+        "plot_type": "bar_individual",
+        "dataset": "CIC-IDS2017",
+        "model": "CatBoost"
+      },
+      {
+        "path": "results/T18/plots/beeswarm_cb_cic.png",
+        "sha256": "942e38c8660bd917997706f6e56679911280c31048381286ff32717e40aba4b1",
+        "size_bytes": 973524,
+        "dpi": 300,
+        "plot_type": "beeswarm_individual",
+        "dataset": "CIC-IDS2017",
+        "model": "CatBoost",
+        "x_display_limits": [
+          -3.1113,
+          4.0443
+        ],
+        "n_clipped_points": 2
+      },
+      {
+        "path": "results/T18/plots/bar_xgb_lycos.png",
+        "sha256": "03338c3c3ba141683e94a78ecd0ee09982c0050afe9f432df4aea1f9a0540378",
+        "size_bytes": 342789,
+        "dpi": 300,
+        "plot_type": "bar_individual",
+        "dataset": "LYCOS-IDS2017",
+        "model": "XGBoost"
+      },
+      {
+        "path": "results/T18/plots/beeswarm_xgb_lycos.png",
+        "sha256": "1e317cad6b97d2f67cdb96eaec7f37cda137522081d7456b5c9c7e743ef7eaf3",
+        "size_bytes": 668450,
+        "dpi": 300,
+        "plot_type": "beeswarm_individual",
+        "dataset": "LYCOS-IDS2017",
+        "model": "XGBoost",
+        "x_display_limits": [
+          -3.807,
+          2.8637
+        ],
+        "n_clipped_points": 0
+      },
+      {
+        "path": "results/T18/plots/bar_lgb_lycos.png",
+        "sha256": "f0127376abdf41cb78f2e09d49ddb715ef91f9154194fac3a89371c3c3dc4069",
+        "size_bytes": 353689,
+        "dpi": 300,
+        "plot_type": "bar_individual",
+        "dataset": "LYCOS-IDS2017",
+        "model": "LightGBM"
+      },
+      {
+        "path": "results/T18/plots/beeswarm_lgb_lycos.png",
+        "sha256": "7d6c5882404794d45f26fbc78e12201676c1f466084ee5a3c9d1848e4ac5dcdd",
+        "size_bytes": 998313,
+        "dpi": 300,
+        "plot_type": "beeswarm_individual",
+        "dataset": "LYCOS-IDS2017",
+        "model": "LightGBM",
+        "x_display_limits": [
+          -2.5966,
+          2.243
+        ],
+        "n_clipped_points": 57
+      },
+      {
+        "path": "results/T18/plots/bar_cb_lycos.png",
+        "sha256": "58e01c990fc0deabafa777a2f78ce6c0184e613f3a61b293fa9dfa72bfe89549",
+        "size_bytes": 354722,
+        "dpi": 300,
+        "plot_type": "bar_individual",
+        "dataset": "LYCOS-IDS2017",
+        "model": "CatBoost"
+      },
+      {
+        "path": "results/T18/plots/beeswarm_cb_lycos.png",
+        "sha256": "f5e7457b69de8d531b04b2fa07af96393c432de4dbc5fa0f2b8557e665c3ddd5",
+        "size_bytes": 884382,
+        "dpi": 300,
+        "plot_type": "beeswarm_individual",
+        "dataset": "LYCOS-IDS2017",
+        "model": "CatBoost",
+        "x_display_limits": [
+          -2.2224,
+          2.6942
+        ],
+        "n_clipped_points": 14
+      },
+      {
+        "path": "results/T18/plots/summary_bar_2x3.png",
+        "sha256": "3d9b161956e7bab4fe1e8095e52a5c519e33c8d55030d014243dc337597229ea",
+        "size_bytes": 902762,
+        "dpi": 300,
+        "plot_type": "bar_summary_2x3"
+      },
+      {
+        "path": "results/T18/plots/summary_beeswarm_2x3.png",
+        "sha256": "2227b0623f9607c484e1e71206cc8b91f9d95440b4f93280653bb6981ac28ebc",
+        "size_bytes": 2199322,
+        "dpi": 300,
+        "plot_type": "beeswarm_summary_2x3"
+      }
+    ],
+    "artifact_sha256": {
+      "results/T18/t18_merged_importance_all_seeds.csv": "ee15172e6f00745abbb6671c6748055227d06186889f3c002fc0bbb446ceccab",
+      "results/T18/t18_merged_importance_summary.csv": "24e392bc6a456dd424137352a7a94afa0fe41abb5c4ab12102f800db395c6e51",
+      "results/T18/t18_merged_per_class_seed42.csv": "76c4ceb5fc3ad9067fd8d214f332c5c6f333f4fddc841016754aa42195fd258f",
+      "results/T18/t18_top10_tables.csv": "652fd109f73f2a3bb84dbfb3c5788a80b84ce448f0334b7e953029819e033b11",
+      "results/T18/t18_duplicate_merge_audit.json": "2b23ad575451ee89e3dfaf3f2e3f3fa05e25e9b1c2877dbaa5852c4d26af303b",
+      "results/T18/t18_report_discrepancies.json": "26b4b3707ae1d11fc4292fef98799b0ea9ec33d4e49616d74f8a1265a73459d5",
+      "results/T18/t18_report.md": "c577a9a363eaf1734fa1b65dbb9b98af6fe05fd58002d64f27e9056f3cad1575"
+    }
+  }
+}
