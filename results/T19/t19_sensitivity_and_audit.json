@@ -1,0 +1,142 @@
+{
+  "ticket": "SHOR-20/T19",
+  "t07_buggy_accounting": {
+    "reported_in_original_report": 34,
+    "t07_empirically_verified_total": 33,
+    "t07_discrepancy_ref": "DISCREPANCY-T07-BUGGY-COUNT-34",
+    "active_cic_before_merge": 26,
+    "merged_cic_duplicates_in_t18": 3,
+    "active_cic_after_merge_primary": 23,
+    "cic_mapped_1to1_buggy": 20,
+    "cic_unmapped_active_buggy": [
+      "Average Packet Size",
+      "Fwd URG Flags",
+      "URG Flag Count"
+    ],
+    "cic_zero_var_dropped_in_t04_active_on_lycos": [
+      "bwd_bulk_bytes_mean",
+      "bwd_bulk_pkt_mean",
+      "bwd_bulk_rate_mean",
+      "bwd_flag_psh",
+      "fwd_bulk_bytes_mean",
+      "fwd_bulk_pkt_mean",
+      "fwd_bulk_rate_mean"
+    ],
+    "lycos_clean_counterpart_all_primary": 27,
+    "lycos_is_buggy_all_false": true
+  },
+  "consistency_checks": {
+    "max_abs_diff_vs_t18_csv": 2.220446049250313e-16,
+    "max_bugtype_decomposition_sum_err_pct": 2.842170943040401e-14,
+    "all_checks_pass": true
+  },
+  "cic_full_range_pct": "33.17%–37.57%",
+  "lycos_full_range_pct": "35.77%–43.60%",
+  "cic_matched64_range_pct": "31.14%–34.76%",
+  "lycos_matched64_range_pct": "35.71%–42.35%",
+  "cic_init_win_range_pct": "15.64%–23.03%",
+  "lycos_init_win_range_pct": "5.47%–11.90%",
+  "raw70_vs_merged67_cic_sensitivity": {
+    "XGBoost": {
+      "merged_67_pct": 37.56542699936419,
+      "raw_70_pct": 37.56542699936422,
+      "delta_raw_minus_merged_pp": 2.842170943040401e-14
+    },
+    "LightGBM": {
+      "merged_67_pct": 33.166828106190856,
+      "raw_70_pct": 33.166828106190884,
+      "delta_raw_minus_merged_pp": 2.842170943040401e-14
+    },
+    "CatBoost": {
+      "merged_67_pct": 37.35406566094347,
+      "raw_70_pct": 38.49228747586045,
+      "delta_raw_minus_merged_pp": 1.1382218149169816
+    }
+  },
+  "seed42_bootstrap_diff_cic_minus_lycos": {
+    "primary_full__XGBoost": {
+      "point_diff_pp": -3.311331145664944,
+      "ci_lo_pp": -3.3983901385454156,
+      "ci_hi_pp": -3.2247584629731687
+    },
+    "primary_full__LightGBM": {
+      "point_diff_pp": -10.799159806492774,
+      "ci_lo_pp": -10.937184205930556,
+      "ci_hi_pp": -10.663112198653863
+    },
+    "primary_full__CatBoost": {
+      "point_diff_pp": 3.585708190575481,
+      "ci_lo_pp": 3.4584726512736985,
+      "ci_hi_pp": 3.707086171846138
+    },
+    "matched_64__XGBoost": {
+      "point_diff_pp": -6.269113006500774,
+      "ci_lo_pp": -6.3585766386294065,
+      "ci_hi_pp": -6.179393796272187
+    },
+    "matched_64__LightGBM": {
+      "point_diff_pp": -11.565925284163214,
+      "ci_lo_pp": -11.704960231700728,
+      "ci_hi_pp": -11.427560790489235
+    },
+    "matched_64__CatBoost": {
+      "point_diff_pp": 0.3692417075962453,
+      "ci_lo_pp": 0.24091204072630265,
+      "ci_hi_pp": 0.4955381362791447
+    },
+    "mapped20_over_all__XGBoost": {
+      "point_diff_pp": -6.13202241753973,
+      "ci_lo_pp": -6.223386787853167,
+      "ci_hi_pp": -6.040820667862554
+    },
+    "mapped20_over_all__LightGBM": {
+      "point_diff_pp": -10.885619485129503,
+      "ci_lo_pp": -11.025130634658446,
+      "ci_hi_pp": -10.749646118450377
+    },
+    "mapped20_over_all__CatBoost": {
+      "point_diff_pp": 0.3035163272954655,
+      "ci_lo_pp": 0.17847211404453978,
+      "ci_hi_pp": 0.42248353375264913
+    },
+    "raw70_unmerged_sensitivity__XGBoost": {
+      "point_diff_pp": -3.311331145664944,
+      "ci_lo_pp": -3.3983901385454156,
+      "ci_hi_pp": -3.2247584629731687
+    },
+    "raw70_unmerged_sensitivity__LightGBM": {
+      "point_diff_pp": -10.799159806492774,
+      "ci_lo_pp": -10.937184205930556,
+      "ci_hi_pp": -10.663112198653863
+    },
+    "raw70_unmerged_sensitivity__CatBoost": {
+      "point_diff_pp": 4.390772995627714,
+      "ci_lo_pp": 4.265016049631734,
+      "ci_hi_pp": 4.513053664990065
+    },
+    "clean_init_win_ref__XGBoost": {
+      "point_diff_pp": 14.222531204827693,
+      "ci_lo_pp": 14.149426946603297,
+      "ci_hi_pp": 14.29882877087947
+    },
+    "clean_init_win_ref__LightGBM": {
+      "point_diff_pp": 7.434160401425882,
+      "ci_lo_pp": 7.381707763081555,
+      "ci_hi_pp": 7.492308303531738
+    },
+    "clean_init_win_ref__CatBoost": {
+      "point_diff_pp": 15.192233275838026,
+      "ci_lo_pp": 15.106316900197529,
+      "ci_hi_pp": 15.283589627459364
+    }
+  },
+  "quantitative_findings_vi": [
+    "**Tỷ trọng nhóm 23/67 đặc trưng lỗi CIC vs nhóm đối ứng sạch 27/73 trên LYCOS (Primary Full-Space):** Trên **CIC-IDS2017**, 23 đặc trưng có lỗi tính toán CICFlowMeter chiếm **33.17%–37.57%** tổng `mean(|SHAP|)` (và **31.14%–34.76%** trên không gian đối xứng Matched-64 20/64). Trên **LYCOS-IDS2017**, 27 đặc trưng đối ứng **đã được LycoSTand sửa sạch** (`lycos_is_buggy=False`, tuân thủ T16 Phần A.5) chiếm **35.77%–43.60%** tổng `mean(|SHAP|)` (và **35.71%–42.35%** trên Matched-64 20/64).",
+    "**Kết quả quan trọng & trung thực (không ép giả thuyết một chiều):** Tổng tỷ trọng gộp giữa CIC và nhóm đối ứng sạch trên LYCOS **không chênh lệch lớn về mặt con số tổng** (thậm chí trên LightGBM và XGBoost, nhóm đối ứng sạch LYCOS cao hơn CIC vì các đặc trưng bị CICFlowMeter phá hỏng nay hoạt động trở lại trên LYCOS). Tuy nhiên, phân rã theo `bug_type`, theo lớp lưu lượng và dịch chuyển thứ hạng cho thấy **sự tái cấu trúc cơ chế giải thích rất rõ rệt**:",
+    "**(a) Trên CIC-IDS2017, tỷ trọng lỗi tập trung áp đảo vào nhóm `negative_value_bug`** (`26.38%–31.29%` vs `16.31%–26.55%` trên LYCOS) và `Average Packet Size` (`N_vs_N+1`, riêng CatBoost 3.53%), trong khi các đặc trưng bị lỗi gán cờ (`SYN Flag Count`) và `Subflow` bị vô hiệu hóa gần như 0% trên XGBoost/LightGBM.",
+    "**(b) Phân rã theo lớp — sự lệ thuộc đặc trưng lỗi cực mạnh ở lớp thiểu số `Bot` trên CIC:** Trên lớp `Bot` (nơi CIC sụp đổ chỉ đạt 39–47% F1 ở T14 so với 97.7–99.7% trên LYCOS), nhóm 23 đặc trưng lỗi CIC chiếm tới **42.31%** (XGBoost) và **51.51%** (LightGBM) tổng SHAP của lớp `Bot`, cao hơn gấp ~2× so với nhóm đối ứng sạch trên LYCOS (**17.79%** và **26.76%**, chênh +24.52 pp và +24.75 pp).",
+    "**(c) Dịch chuyển thứ hạng trên 20 cặp lỗi T07 phân cực 2 chiều rõ rệt:** Nhóm tụt hạng mạnh nhất khi chuyển sang LYCOS sạch (CIC phụ thuộc mạnh vào bản lỗi hơn): `Packet Length Std`→`pkt_len_std` (TB -28.0 bậc), `Flow Packets/s`→`pkt_per_s` (TB -17.7 bậc), `Flow IAT Mean`→`iat_mean` (TB -15.0 bậc), `Flow Bytes/s`→`bytes_per_s` (TB -14.7 bậc). Ngược lại, nhóm tăng hạng mạnh nhất khi được LycoSTand sửa lỗi: `SYN Flag Count`→`flag_SYN` (TB +35.7 bậc), `Packet Length Variance`→`pkt_len_var` (TB +35.0 bậc), `Subflow Fwd Packets`→`fwd_subflow_pkt_mean` (TB +33.0 bậc), `Subflow Bwd Bytes`→`bwd_subflow_bytes_mean` (TB +29.0 bậc) — khẳng định nhiều đặc trưng bị CICFlowMeter tính sai (gán nhầm cờ SYN, chia N+1 `Packet Length Mean`/`Variance`, lỗi `Subflow`, hoặc phương sai 0 ở `bwd_flag_psh`/`*_bulk_*`) thực chất mang thông tin phân loại thật khi trích xuất đúng.",
+    "**(d) Bối cảnh đặc trưng sạch `Init_Win_bytes_{forward,backward}` (T07 `flag_buggy=False`):** Hai cột cửa sổ TCP khởi tạo chiếm tới **15.64%–23.03%** tổng `mean(|SHAP|)` trên CIC-IDS2017 (đặc biệt CatBoost 23.03%, XGBoost 19.70%) so với chỉ **5.47%–11.90%** trên LYCOS-IDS2017 — gấp ~1.8× đến 3.6× trên CIC, là ứng viên quan trọng cho phân tích đường tắt testbed/môi trường ở T20 (Ablation) và T22.",
+    "**(e) Độ nhạy gộp cột trùng (Raw-70 vs Merged-67 trên CIC):** XGBoost và LightGBM thay đổi `0.00 pp` (cột trùng đứng sau nhận SHAP=0); CatBoost giảm nhẹ `-1.14 pp` (`38.49% → 37.35%`) vì gộp `Avg Bwd Segment Size` (trùng) vào cột sạch `Bwd Packet Length Mean` và triệt tiêu dấu `Fwd Header Length + Fwd Header Length.1` (3.73%)."
+  ]
+}

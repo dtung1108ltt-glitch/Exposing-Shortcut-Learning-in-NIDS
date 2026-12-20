@@ -1,0 +1,61 @@
+dataset,model,category,category_label,is_t07_buggy_group,n_features,mean_5seed_share_pct,std_5seed_share_pct,seed42_share_pct
+CIC-IDS2017,XGBoost,negative_value_bug,Negative-value / overflow (10),True,10,31.293782723233925,3.972054645195637e-15,31.293782723233928
+CIC-IDS2017,XGBoost,off_by_one_pkt_len,Off-by-one pkt len N+1 (3),True,3,1.553384963185827,0.0,1.553384963185827
+CIC-IDS2017,XGBoost,N_vs_N+1,Average Packet Size N vs N+1 (1 CIC),True,1,2.3162797191794415,0.0,2.3162797191794415
+CIC-IDS2017,XGBoost,subflow_equals_total,Subflow == Total (4),True,4,0.0015834570713310768,2.42434975903054e-19,0.0015834570713310766
+CIC-IDS2017,XGBoost,flag_misassignment,TCP flag misassignment (2),True,2,0.0,0.0,0.0
+CIC-IDS2017,XGBoost,truncation_bug,Down/Up int truncation (1),True,1,0.41744590676522575,6.206335383118183e-17,0.4174459067652258
+CIC-IDS2017,XGBoost,unmapped_lycos_zero_var,"CIC URG (LYCOS zero-var, 2 CIC)",True,2,1.9829502299284418,2.482534153247273e-16,1.9829502299284416
+CIC-IDS2017,XGBoost,unmapped_cic_zero_var,"LYCOS Bulk/BwdPSH (CIC zero-var, 7 LYC)",True,0,0.0,0.0,0.0
+CIC-IDS2017,XGBoost,clean_init_win,"Clean: Init_Win fwd+bwd (2, T07 clean)",False,2,19.695839873943477,0.0,19.695839873943477
+CIC-IDS2017,XGBoost,clean_other,Clean: Other features,False,42,42.73873312669231,0.0,42.73873312669231
+CIC-IDS2017,LightGBM,negative_value_bug,Negative-value / overflow (10),True,10,26.376503743890577,1.0918066164059466,28.232265712818325
+CIC-IDS2017,LightGBM,off_by_one_pkt_len,Off-by-one pkt len N+1 (3),True,3,2.946432727659903,0.16357164466541843,3.0131443244054856
+CIC-IDS2017,LightGBM,N_vs_N+1,Average Packet Size N vs N+1 (1 CIC),True,1,1.4862957054269264,0.11832568228006875,1.4799643030921799
+CIC-IDS2017,LightGBM,subflow_equals_total,Subflow == Total (4),True,4,0.0,0.0,0.0
+CIC-IDS2017,LightGBM,flag_misassignment,TCP flag misassignment (2),True,2,0.0,0.0,0.0
+CIC-IDS2017,LightGBM,truncation_bug,Down/Up int truncation (1),True,1,0.9086571336177064,0.08169958914175715,0.8965412518891277
+CIC-IDS2017,LightGBM,unmapped_lycos_zero_var,"CIC URG (LYCOS zero-var, 2 CIC)",True,2,1.4489387955957387,0.18771952145108303,1.28106550601009
+CIC-IDS2017,LightGBM,unmapped_cic_zero_var,"LYCOS Bulk/BwdPSH (CIC zero-var, 7 LYC)",True,0,0.0,0.0,0.0
+CIC-IDS2017,LightGBM,clean_init_win,"Clean: Init_Win fwd+bwd (2, T07 clean)",False,2,15.63957870328953,0.4629708155097668,15.312558579784538
+CIC-IDS2017,LightGBM,clean_other,Clean: Other features,False,42,51.19359319051963,0.9613560464995669,49.78446032200026
+CIC-IDS2017,CatBoost,negative_value_bug,Negative-value / overflow (10),True,10,27.35724580355669,1.269862063709163,27.407848249638786
+CIC-IDS2017,CatBoost,off_by_one_pkt_len,Off-by-one pkt len N+1 (3),True,3,2.5948957221637823,0.7697974743995758,2.7606663977714034
+CIC-IDS2017,CatBoost,N_vs_N+1,Average Packet Size N vs N+1 (1 CIC),True,1,3.529900283421449,0.24789355854458855,3.6051995560867156
+CIC-IDS2017,CatBoost,subflow_equals_total,Subflow == Total (4),True,4,2.3388721243452033,0.4053149323771269,1.792185767147758
+CIC-IDS2017,CatBoost,flag_misassignment,TCP flag misassignment (2),True,2,0.0,0.0,0.0
+CIC-IDS2017,CatBoost,truncation_bug,Down/Up int truncation (1),True,1,0.3552615194067427,0.2104974334844627,0.24692838877248816
+CIC-IDS2017,CatBoost,unmapped_lycos_zero_var,"CIC URG (LYCOS zero-var, 2 CIC)",True,2,1.1778902080495972,0.12972904068079028,1.374071596201429
+CIC-IDS2017,CatBoost,unmapped_cic_zero_var,"LYCOS Bulk/BwdPSH (CIC zero-var, 7 LYC)",True,0,0.0,0.0,0.0
+CIC-IDS2017,CatBoost,clean_init_win,"Clean: Init_Win fwd+bwd (2, T07 clean)",False,2,23.02654727868683,0.9754949683049509,24.043693104361342
+CIC-IDS2017,CatBoost,clean_other,Clean: Other features,False,42,39.6193870603697,1.2171300308638424,38.76940694002007
+LYCOS-IDS2017,XGBoost,negative_value_bug,Negative-value / overflow (10),True,10,26.547960733290996,0.0,26.547960733290996
+LYCOS-IDS2017,XGBoost,off_by_one_pkt_len,Off-by-one pkt len N+1 (3),True,3,5.9735293136529855,0.0,5.9735293136529855
+LYCOS-IDS2017,XGBoost,N_vs_N+1,Average Packet Size N vs N+1 (1 CIC),True,0,0.0,0.0,0.0
+LYCOS-IDS2017,XGBoost,subflow_equals_total,Subflow == Total (4),True,4,3.6511668489447886,0.0,3.6511668489447886
+LYCOS-IDS2017,XGBoost,flag_misassignment,TCP flag misassignment (2),True,2,1.601196961160245,0.0,1.601196961160245
+LYCOS-IDS2017,XGBoost,truncation_bug,Down/Up int truncation (1),True,1,1.6243656107469764,0.0,1.6243656107469764
+LYCOS-IDS2017,XGBoost,unmapped_lycos_zero_var,"CIC URG (LYCOS zero-var, 2 CIC)",True,0,0.0,0.0,0.0
+LYCOS-IDS2017,XGBoost,unmapped_cic_zero_var,"LYCOS Bulk/BwdPSH (CIC zero-var, 7 LYC)",True,7,1.4785386772331135,0.0,1.4785386772331135
+LYCOS-IDS2017,XGBoost,clean_init_win,"Clean: Init_Win fwd+bwd (2, T07 clean)",False,2,5.473308669115776,0.0,5.473308669115776
+LYCOS-IDS2017,XGBoost,clean_other,Clean: Other features,False,44,53.64993318585515,0.0,53.64993318585515
+LYCOS-IDS2017,LightGBM,negative_value_bug,Negative-value / overflow (10),True,10,19.510830031904923,0.925813244872118,20.53450255840238
+LYCOS-IDS2017,LightGBM,off_by_one_pkt_len,Off-by-one pkt len N+1 (3),True,3,8.542270990467998,0.26326042087363016,8.987583147248197
+LYCOS-IDS2017,LightGBM,N_vs_N+1,Average Packet Size N vs N+1 (1 CIC),True,0,0.0,0.0,0.0
+LYCOS-IDS2017,LightGBM,subflow_equals_total,Subflow == Total (4),True,4,5.564155974729875,0.44562520901619435,6.151046469550584
+LYCOS-IDS2017,LightGBM,flag_misassignment,TCP flag misassignment (2),True,2,4.239517199149245,0.16552572553996492,4.13944557397572
+LYCOS-IDS2017,LightGBM,truncation_bug,Down/Up int truncation (1),True,1,2.773652477060163,0.3898350767267211,3.2149930250655014
+LYCOS-IDS2017,LightGBM,unmapped_lycos_zero_var,"CIC URG (LYCOS zero-var, 2 CIC)",True,0,0.0,0.0,0.0
+LYCOS-IDS2017,LightGBM,unmapped_cic_zero_var,"LYCOS Bulk/BwdPSH (CIC zero-var, 7 LYC)",True,7,2.971570076997131,0.18429268633259413,2.67457013046551
+LYCOS-IDS2017,LightGBM,clean_init_win,"Clean: Init_Win fwd+bwd (2, T07 clean)",False,2,8.914247917169199,0.8007203727043127,7.878398178358731
+LYCOS-IDS2017,LightGBM,clean_other,Clean: Other features,False,44,47.48375533252147,0.9954222984603931,46.41946091693338
+LYCOS-IDS2017,CatBoost,negative_value_bug,Negative-value / overflow (10),True,10,16.30882225009518,2.0253954839134454,15.662787620218994
+LYCOS-IDS2017,CatBoost,off_by_one_pkt_len,Off-by-one pkt len N+1 (3),True,3,5.802608810981603,0.5639119991501701,5.341395534153481
+LYCOS-IDS2017,CatBoost,N_vs_N+1,Average Packet Size N vs N+1 (1 CIC),True,0,0.0,0.0,0.0
+LYCOS-IDS2017,CatBoost,subflow_equals_total,Subflow == Total (4),True,4,8.636148503901584,0.28417489903801074,9.093103914417833
+LYCOS-IDS2017,CatBoost,flag_misassignment,TCP flag misassignment (2),True,2,0.6318401680285944,0.36694299534158104,0.19329777693336336
+LYCOS-IDS2017,CatBoost,truncation_bug,Down/Up int truncation (1),True,1,2.383698676547465,1.6839278128027697,1.6135276303111241
+LYCOS-IDS2017,CatBoost,unmapped_lycos_zero_var,"CIC URG (LYCOS zero-var, 2 CIC)",True,0,0.0,0.0,0.0
+LYCOS-IDS2017,CatBoost,unmapped_cic_zero_var,"LYCOS Bulk/BwdPSH (CIC zero-var, 7 LYC)",True,7,2.004695406088465,0.18543130101050087,1.6970792890080526
+LYCOS-IDS2017,CatBoost,clean_init_win,"Clean: Init_Win fwd+bwd (2, T07 clean)",False,2,11.898724808079859,2.438333578145891,8.851459828523444
+LYCOS-IDS2017,CatBoost,clean_other,Clean: Other features,False,44,52.33346137627725,3.4358920231439236,57.547348406433706
