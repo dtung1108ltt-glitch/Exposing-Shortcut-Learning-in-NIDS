@@ -315,30 +315,44 @@ def plot_shortcut_share_comparison(
     )
     fig.patch.set_facecolor("white")
 
-    # ---- Left panel: Grouped bars (Full-space vs Matched-64, CIC vs LYCOS clean counterparts) ----
+    # ---- Left panel: Grouped bars (Primary Matched-64, Sensitivity Full-Space, Sensitivity Init_Win Buggy) ----
     models = list(MODEL_ORDER)
     x = np.arange(len(models))
-    width = 0.19
+    width = 0.135
 
     series_specs = [
-        ("CIC-IDS2017", "primary_full", "CIC-IDS2017: Full (23/67 buggy)", "#DC2626", ""),
+        ("CIC-IDS2017", "primary_matched_64", "PRIMARY — CIC: Matched-64 (20/64 buggy)", "#DC2626", ""),
         (
             "LYCOS-IDS2017",
-            "primary_full",
-            "LYCOS-IDS2017: Full (27/73 clean counterparts*)",
+            "primary_matched_64",
+            "PRIMARY — LYCOS: Matched-64 (20/64 clean*)",
             "#0284C7",
             "",
         ),
-        ("CIC-IDS2017", "matched_64", "CIC-IDS2017: Matched-64 (20/64 buggy)", "#F87171", "//"),
+        ("CIC-IDS2017", "sensitivity_full_space", "Sens. Full — CIC (23/67 buggy)", "#F87171", "//"),
         (
             "LYCOS-IDS2017",
-            "matched_64",
-            "LYCOS-IDS2017: Matched-64 (20/64 clean counterparts*)",
+            "sensitivity_full_space",
+            "Sens. Full — LYCOS (27/73 clean*)",
             "#38BDF8",
             "//",
         ),
+        (
+            "CIC-IDS2017",
+            "sensitivity_initwin_buggy_matched64",
+            "Sens. Init_Win Buggy — CIC (22/64)",
+            "#991B1B",
+            "..",
+        ),
+        (
+            "LYCOS-IDS2017",
+            "sensitivity_initwin_buggy_matched64",
+            "Sens. Init_Win Buggy — LYCOS (22/64 clean*)",
+            "#0369A1",
+            "..",
+        ),
     ]
-    offsets = [-1.5 * width, -0.5 * width, 0.5 * width, 1.5 * width]
+    offsets = [-2.5 * width, -1.5 * width, -0.5 * width, 0.5 * width, 1.5 * width, 2.5 * width]
 
     max_y = 0.0
     for (ds, defn, label, color, hatch), off in zip(series_specs, offsets):
@@ -352,13 +366,13 @@ def plot_shortcut_share_comparison(
             ].iloc[0]
             means.append(float(r["mean_5seed_pct"]))
             stds.append(float(r["std_5seed_pct"]))
-        bars = ax1.bar(
+        ax1.bar(
             x + off,
             means,
-            width=width * 0.92,
+            width=width * 0.90,
             color=color,
             edgecolor="#1F2937",
-            linewidth=0.7,
+            linewidth=0.65,
             hatch=hatch,
             label=label,
             zorder=3,
@@ -372,41 +386,42 @@ def plot_shortcut_share_comparison(
                     yerr=sd,
                     fmt="none",
                     ecolor="#111827",
-                    elinewidth=1.1,
-                    capsize=3,
+                    elinewidth=1.0,
+                    capsize=2.5,
                     zorder=4,
                 )
-            y_txt = mu + (sd if sd > 1e-6 else 0.0) + 0.8
-            max_y = max(max_y, y_txt + 3.0)
+            y_txt = mu + (sd if sd > 1e-6 else 0.0) + 0.7
+            max_y = max(max_y, y_txt + 4.0)
             ax1.text(
                 xi,
                 y_txt,
                 f"{_fmt_zero(mu, 1)}%",
                 ha="center",
                 va="bottom",
-                fontsize=7.8,
+                fontsize=6.6,
                 fontweight="bold",
                 color="#111827",
+                rotation=90,
             )
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(
-        ["XGBoost\n(GPU det., std=0)", "LightGBM\n(5 seeds)", "CatBoost\n(5 seeds)"],
-        fontsize=9.5,
+        ["XGBoost\n(GPU det., 1 thực nghiệm)", "LightGBM\n(5 seeds)", "CatBoost\n(5 seeds)"],
+        fontsize=9.2,
         fontweight="bold",
     )
     ax1.set_ylabel("Share of Total mean(|SHAP|) (%)", fontsize=10.0, fontweight="bold")
-    ax1.set_ylim(0, max(64.0, max_y + 12.0))
+    ax1.set_ylim(0, max(82.0, max_y + 18.0))
     ax1.grid(axis="y", linestyle="--", alpha=0.45, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.set_title(
-        "A. T07-Buggy (CIC) vs Clean Counterpart (LYCOS) SHAP Share",
-        fontsize=11.0,
+        "A. Primary (Matched-64) & Sensitivity Scenarios (Full-Space, Init_Win Buggy)",
+        fontsize=10.6,
         fontweight="bold",
         pad=10,
     )
-    ax1.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", framealpha=0.95)
+    ax1.legend(loc="upper left", ncol=2, fontsize=6.9, frameon=True, facecolor="white", framealpha=0.95)
 
     # ---- Right panel: 100% Stacked Horizontal Breakdown by bug_type + Init_Win + Other clean ----
     row_order: list[tuple[str, str, str]] = []
@@ -461,7 +476,7 @@ def plot_shortcut_share_comparison(
         r = summary_df[
             (summary_df["dataset"] == ds)
             & (summary_df["model"] == m)
-            & (summary_df["share_definition"] == "primary_full")
+            & (summary_df["share_definition"] == "sensitivity_full_space")
         ].iloc[0]
         tot_b = float(r["mean_5seed_pct"])
         yi = y_pos[idx_r]
@@ -1003,6 +1018,7 @@ def plot_per_class_shortcut_heatmap(
 
 def _build_report_md(
     summary_df: pd.DataFrame,
+    diff_df: pd.DataFrame,
     bugtype_df: pd.DataFrame,
     per_class_df: pd.DataFrame,
     pairs_df: pd.DataFrame,
@@ -1016,10 +1032,11 @@ def _build_report_md(
     lines: list[str] = []
     lines.append("# T19 (SHOR-20): Chỉ số Tỷ trọng Đường tắt (Shortcut SHAP Share) và Dịch chuyển Thứ hạng Đặc trưng")
     lines.append("")
-    lines.append(f"- **Thời điểm hoàn tất:** `{now_vn_iso()}`")
+    lines.append(f"- **Thời điểm cập nhật (bổ sung Phần A):** `{now_vn_iso()}`")
     lines.append(
-        "- **Đầu vào khóa chuẩn:** `results/T07/mapping.csv` (33 đặc trưng CIC lỗi thực nghiệm — DISCREPANCY-T07-BUGGY-COUNT-34), "
-        "`results/T17/shap_aggregation_convention.json` + 30 mảng `.npy`, `results/T18/t18_merged_importance_{summary,all_seeds}.csv` (67 CIC sau gộp 3 cặp trùng / 73 LYCOS)."
+        "- **Đầu vào khóa chuẩn (0 huấn luyện lại):** `results/T07/mapping.csv` (giữ nguyên gán nhãn gốc T07), "
+        "`results/T17/shap_aggregation_convention.json` + 30 mảng `.npy` (N=20,000 mẫu test phân tầng), "
+        "`results/T18/t18_merged_importance_{summary,all_seeds}.csv` (67 CIC sau gộp 3 cặp trùng / 73 LYCOS)."
     )
     lines.append(
         f"- **Tài nguyên:** Thời gian `{dur_sec:.2f}s` | Peak RAM `{peak_ram_mb:.2f} MiB` | "
@@ -1027,44 +1044,48 @@ def _build_report_md(
         f"ổ `D:` trống `{disk_info['free_disk_d_gb']:.3f} GiB`."
     )
     lines.append("")
-    lines.append("## 1. Định nghĩa và công thức khóa trong `run_config.json`")
+    lines.append("## 1. Định nghĩa, kết quả chính (Matched-64) và các kịch bản độ nhạy (khóa trong `run_config.json`)")
     lines.append("")
     lines.append(
-        "- **Kế thừa T07, T17, T18:** Từ 33 đặc trưng CICFlowMeter có bằng chứng lỗi thực nghiệm ở T07 (`26` hoạt động T05 + `7` phương sai 0 bị loại ở T04; chênh `-1` so với con số `34` trong báo cáo gốc), sau bước gộp chính xác có dấu 3 cặp cột trùng ở T18 (`70 → 67` đặc trưng chuẩn CIC; `Fwd Header Length.1` gộp vào cột lỗi `Fwd Header Length`, còn `Avg Fwd/Bwd Segment Size` gộp vào 2 cột sạch `Fwd/Bwd Packet Length Mean`):"
+        "- **Kết quả chính (`primary_matched_64`, PHẦN A.3):** Chuyển nhãn **Primary** sang không gian đối xứng **Matched-64** (`20/64` đặc trưng lỗi phía CIC theo T07 so với đúng `20/64` đặc trưng đối ứng sạch phía LYCOS trên cùng 64 cặp ánh xạ 1-1): "
+        "$\\text{Share}_{\\text{matched64}}(m, d, s) = 100 \\times \\frac{\\sum_{p \\in \\mathcal{P}_{20}} I_{m,d,s}(p_d)}{\\sum_{p \\in \\mathcal{M}_{64}} I_{m,d,s}(p_d)}$. "
+        "**Lý do:** Cùng số đặc trưng tử số và mẫu số (`20/64` vs `20/64`) giúp so sánh công bằng hai bộ dữ liệu, loại bỏ độ lệch cơ học do khác số cột (`23/67` vs `27/73`)."
     )
     lines.append(
-        "  - **CIC-IDS2017 (`B_cic_23`, 23/67 đặc trưng):** `20` đặc trưng ánh xạ 1-1 bị lỗi (`B_mapped_20`) + `3` đặc trưng hoạt động không ánh xạ (`Average Packet Size` [`N_vs_N+1`], `Fwd URG Flags`, `URG Flag Count` [`unmapped_lycos_zero_var`])."
+        "- **Kịch bản độ nhạy 1 (`sensitivity_full_space`):** Toàn bộ không gian mô hình sau gộp T18: `23/67` đặc trưng lỗi hoạt động trên CIC (`20` ánh xạ 1-1 + `Average Packet Size` [`N_vs_N+1`], `Fwd URG Flags`, `URG Flag Count`) so với `27/73` đặc trưng đối ứng sạch trên LYCOS (`20` ánh xạ 1-1 + `7` cột hoạt động mà đối ứng CIC phương sai 0 ở T04). Tuân thủ **T16 Phần A.5**, toàn bộ `73/73` cột LYCOS có `lycos_is_buggy=False`."
     )
     lines.append(
-        "  - **LYCOS-IDS2017 (`L_counterpart_27`, 27/73 đặc trưng đối ứng sạch):** Tuân thủ nghiêm **T16 Phần A.5**, toàn bộ `73/73` đặc trưng LYCOS đều sạch (`lycos_is_buggy=False`) và **không gọi là đường tắt lỗi trên LYCOS**. Ta đo tỷ trọng `mean(|SHAP|)` mà mô hình LYCOS phân bổ cho **nhóm đặc trưng đối ứng đã sửa lỗi** (`20` ánh xạ 1-1 `L_mapped_20` + `7` cột hoạt động trên LYCOS mà đối ứng CIC phương sai 0 ở T04: `bwd_flag_psh` và 6 cột `*_bulk_*`)."
+        "- **Kịch bản độ nhạy 2 (`sensitivity_initwin_buggy`, PHẦN A.2 — KHÔNG phải kết quả chính):** Coi thêm `Init_Win_bytes_forward` và `Init_Win_bytes_backward` là đặc trưng lỗi phía CIC (`Matched-64`: `22/64` vs `22/64`; `Full-Space`: `25/67` vs `29/73`), dùng để kiểm tra độ nhạy với bất định gán nhãn T07 ở Mục 1.1."
     )
     lines.append(
-        "- **Hai thước đo song song (chống sai lệch mẫu số 67 vs 73):**"
+        "- **Kịch bản độ nhạy 3 (`sensitivity_raw70_unmerged`):** CIC thô 70 cột trước gộp T18 (`26/70`) so với sau gộp (`23/67`)."
     )
     lines.append(
-        "  1. **Primary Full-Space Share:** $\\text{Share}_{\\text{full}}(m, d, s) = 100 \\times \\frac{\\sum_{f \\in G_d} I_{m,d,s}(f)}{\\sum_{f \\in \\mathcal{F}_d} I_{m,d,s}(f)}$ với $G_{\\text{CIC}} = B_{\\text{cic},23}$ (mẫu số 67) và $G_{\\text{LYCOS}} = L_{\\text{counterpart},27}$ (mẫu số 73)."
+        "- **Bất định (PHẦN A.4):** Báo cáo đồng thời (a) **CI 95% bootstrap theo hàng mẫu SHAP** (`B = 1,000` lần trên `N = 20,000` mẫu, seed 42) cho từng tỷ trọng; và (b) với **LightGBM** và **CatBoost**, báo cáo **chênh lệch `CIC − LYCOS` qua 5 seed (`mean ± std`)**. **XGBoost** chạy GPU tất định (`subsample=1.0, colsample_bytree=1.0, tree_method='hist'`) nên **chỉ có 1 kết quả thực (`std = 0.00%`)** — tuyệt đối không dùng `std` của XGBoost làm bằng chứng thống kê."
     )
-    lines.append(
-        "  2. **Matched-64 Apples-to-Apples Share (20 vs 20 trên đúng 64 cặp ánh xạ 1-1):** $\\text{Share}_{\\text{matched64}}(m, d, s) = 100 \\times \\frac{\\sum_{p \\in \\mathcal{P}_{20}} I_{m,d,s}(p_d)}{\\sum_{p \\in \\mathcal{M}_{64}} I_{m,d,s}(p_d)}$."
-    )
-    lines.append(
-        "- **Tách bạch phương sai (T16 Phần A.1 & A.2):** Báo cáo riêng cột `5-seed mean ± std` (seeds `42..46`) và cột `Seed-42 Bootstrap 95% CI` (`B = 1,000` lần lấy mẫu lại trên `N = 20,000` mẫu kiểm thử T17). Lưu ý **XGBoost** chạy tất định trên GPU (`subsample=1.0, colsample_bytree=1.0, tree_method='hist'`) nên `std = 0.00%` phản ánh tính tất định, không phải bằng chứng ổn định ngẫu nhiên."
-    )
+    lines.append("")
+    lines.append("### 1.1. Kiểm tra nguồn gốc `flag_buggy=False` của `Init_Win_bytes_forward/backward` trong T07 (PHẦN A.1)")
+    lines.append("")
+    iw_audit = audit["init_win_t07_audit"]
+    lines.append(f"- **Kết luận kiểm tra mã nguồn `src/t07_feature_mapping.py` (dòng 339–357) và `results/T07/error_flags_config.json`:** {iw_audit['finding_vi']}")
+    lines.append(f"- **Xử lý theo quy tắc dự án:** Ghi nhận **`DISCREPANCY-T19-INIT-WIN-T07-LABEL`** và **GIỮ NGUYÊN gán nhãn gốc của T07 (`flag_buggy=False`, không tự sửa `results/T07/mapping.csv`)**; báo cáo tác động qua kịch bản độ nhạy `sensitivity_initwin_buggy` bên dưới và chuyển rà soát cuối sang T22 (`SHOR-23`).")
     lines.append("")
     lines.append("## 2. Bảng Shortcut SHAP Share theo mô hình và bộ dữ liệu (ACCEPTANCE 1)")
     lines.append("")
-    lines.append("### 2.1. Bảng tổng hợp chính (Primary Full-Space, Matched-64, Mapped-20/All và Độ nhạy Raw-70)")
+    lines.append("### 2.1. Bảng kết quả chính (`primary_matched_64`) và các kịch bản độ nhạy kèm bất định đầy đủ")
     lines.append("")
     lines.append(
-        "| Định nghĩa tỷ trọng | Mô hình | CIC-IDS2017 5-seed Mean ± Std | CIC Seed-42 [95% Boot CI] | LYCOS Đối ứng sạch 5-seed Mean ± Std | LYCOS Seed-42 [95% Boot CI] | Chênh lệch `CIC − LYCOS` (5-seed, pp) | Seed-42 Δ [95% Boot CI] (pp) |"
+        "| Kịch bản | Mô hình | CIC 5-seed Mean ± Std | CIC Seed-42 [95% Boot CI] | LYCOS Đối ứng sạch* 5-seed Mean ± Std | LYCOS Seed-42 [95% Boot CI] | Δ `CIC − LYCOS` qua seed (Mean ± Std, pp) | Seed-42 Δ [95% Boot CI] (pp) |"
     )
     lines.append("|---|---|---:|---:|---:|---:|---:|---:|")
 
     def_titles = [
-        ("primary_full", "**Primary Full-Space** (CIC 23/67 vs LYCOS 27/73)"),
-        ("matched_64", "**Matched-64** (CIC 20/64 vs LYCOS 20/64)"),
-        ("mapped20_over_all", "Mapped-20 / All (CIC 20/67 vs LYCOS 20/73)"),
-        ("raw70_unmerged_sensitivity", "Sensitivity: CIC Raw Unmerged (26/70 vs LYCOS 27/73)"),
+        ("primary_matched_64", "**PRIMARY: Matched-64** (20/64 vs 20/64)"),
+        ("sensitivity_full_space", "Sensitivity: Full-Space (CIC 23/67 vs LYCOS 27/73)"),
+        ("sensitivity_initwin_buggy_matched64", "Sensitivity: `sensitivity_initwin_buggy` Matched-64 (22/64 vs 22/64)"),
+        ("sensitivity_initwin_buggy_full", "Sensitivity: `sensitivity_initwin_buggy` Full (25/67 vs 29/73)"),
+        ("sensitivity_mapped20_over_all", "Sensitivity: Mapped-20 / All (20/67 vs 20/73)"),
+        ("sensitivity_raw70_unmerged", "Sensitivity: CIC Raw Unmerged (26/70 vs LYCOS 27/73)"),
     ]
     for def_key, def_label in def_titles:
         for m in MODEL_ORDER:
@@ -1073,23 +1094,31 @@ def _build_report_md(
                 & (summary_df["model"] == m)
                 & (summary_df["dataset"] == "CIC-IDS2017")
             ].iloc[0]
-            rl_key = "primary_full" if def_key == "raw70_unmerged_sensitivity" else def_key
+            rl_key = "sensitivity_full_space" if def_key == "sensitivity_raw70_unmerged" else def_key
             rl = summary_df[
                 (summary_df["share_definition"] == rl_key)
                 & (summary_df["model"] == m)
                 & (summary_df["dataset"] == "LYCOS-IDS2017")
             ].iloc[0]
-            diff_5s = float(rc["mean_5seed_pct"]) - float(rl["mean_5seed_pct"])
-            diff_key = f"{def_key}__{m}"
-            d_info = audit["seed42_bootstrap_diff_cic_minus_lycos"][diff_key]
+            dr = diff_df[(diff_df["scenario"] == def_key) & (diff_df["model"] == m)].iloc[0]
+            if m == "XGBoost":
+                diff_seed_str = f"**{_fmt_signed(dr['diff_5seed_mean_pp'])} pp** *(1 thực nghiệm, GPU det.)*"
+                cic_5s_str = f"**{_fmt_zero(rc['mean_5seed_pct'])}%** *(det.)*"
+                lyc_5s_str = f"**{_fmt_zero(rl['mean_5seed_pct'])}%** *(det.)*"
+            else:
+                diff_seed_str = (
+                    f"**{_fmt_signed(dr['diff_5seed_mean_pp'])} ± {_fmt_zero(dr['diff_5seed_paired_std_pp'])} pp** "
+                    f"*(indep std {_fmt_zero(dr['diff_5seed_indep_std_pp'])})*"
+                )
+                cic_5s_str = f"**{_fmt_zero(rc['mean_5seed_pct'])}% ± {_fmt_zero(rc['std_5seed_pct'])}%**"
+                lyc_5s_str = f"**{_fmt_zero(rl['mean_5seed_pct'])}% ± {_fmt_zero(rl['std_5seed_pct'])}%**"
             lines.append(
-                f"| {def_label} | {m} | "
-                f"**{_fmt_zero(rc['mean_5seed_pct'])}% ± {_fmt_zero(rc['std_5seed_pct'])}%** | "
+                f"| {def_label} | {m} | {cic_5s_str} | "
                 f"{_fmt_zero(rc['seed42_pct'])}% [{_fmt_zero(rc['seed42_boot_ci_lo'])}%, {_fmt_zero(rc['seed42_boot_ci_hi'])}%] | "
-                f"**{_fmt_zero(rl['mean_5seed_pct'])}% ± {_fmt_zero(rl['std_5seed_pct'])}%** | "
+                f"{lyc_5s_str} | "
                 f"{_fmt_zero(rl['seed42_pct'])}% [{_fmt_zero(rl['seed42_boot_ci_lo'])}%, {_fmt_zero(rl['seed42_boot_ci_hi'])}%] | "
-                f"**{_fmt_signed(diff_5s)} pp** | "
-                f"{_fmt_signed(d_info['point_diff_pp'])} [{_fmt_signed(d_info['ci_lo_pp'])}, {_fmt_signed(d_info['ci_hi_pp'])}] |"
+                f"{diff_seed_str} | "
+                f"{_fmt_signed(dr['seed42_diff_pp'])} [{_fmt_signed(dr['seed42_boot_ci_lo_pp'])}, {_fmt_signed(dr['seed42_boot_ci_hi_pp'])}] |"
             )
 
     lines.append("")
@@ -1112,12 +1141,11 @@ def _build_report_md(
                 vals.append(f"{_fmt_zero(v)}%")
         lines.append(f"| {BUG_TYPE_LABELS[cat]} | " + " | ".join(vals) + " |")
 
-    # Total T07-buggy / counterpart row
     tot_vals = []
     for m in MODEL_ORDER:
         for ds in ("CIC-IDS2017", "LYCOS-IDS2017"):
             r = summary_df[
-                (summary_df["share_definition"] == "primary_full")
+                (summary_df["share_definition"] == "sensitivity_full_space")
                 & (summary_df["model"] == m)
                 & (summary_df["dataset"] == ds)
             ].iloc[0]
@@ -1125,10 +1153,22 @@ def _build_report_md(
     lines.append(f"| **Tổng nhóm T07-buggy (CIC 23) / Đối ứng sạch (LYCOS 27)** | " + " | ".join(tot_vals) + " |")
 
     lines.append("")
-    lines.append("### 2.3. Phân rã Shortcut SHAP Share theo từng lớp lưu lượng (Primary Full-Space, 5-seed mean ± std)")
+    lines.append("### 2.3. Phân rã theo từng lớp lưu lượng (Full-Space 23/67 vs 27/73, 5-seed mean ± std)")
     lines.append("")
-    lines.append("| Lớp | XGB CIC | XGB LYCOS* | LGB CIC | LGB LYCOS* | CB CIC | CB LYCOS* |")
+    lines.append(
+        "> **Lưu ý độ tin cậy lớp thiểu số (PHẦN A.5):** Trong mẫu kiểm thử phân tầng `N=20,000` (T17), lớp **`Bot`** chỉ có support rất nhỏ (**16** mẫu trên CIC, **8** mẫu trên LYCOS; toàn tập test T08 chỉ có `392` / `147`), đồng thời Bot F1 trên CIC rất thấp (`39.18%–47.06%`). Tương tự **`Web Attack`** chỉ có `17` / `22` mẫu trong mẫu SHAP (`436` / `553` toàn test). Do đó mọi con số theo lớp `Bot` (và `Web Attack`) **không đáng tin** và **không được dùng làm bằng chứng chính**."
+    )
+    lines.append("")
+    lines.append("| Lớp (support trong mẫu SHAP CIC/LYCOS; toàn test CIC/LYCOS) | XGB CIC | XGB LYCOS* | LGB CIC | LGB LYCOS* | CB CIC | CB LYCOS* |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|")
+    cls_support_note = {
+        "Benign": "Benign (15,583 / 15,191)",
+        "DoS/DDoS": "DoS/DDoS (3,014 / 2,960)",
+        "PortScan": "PortScan (1,260 / 1,743)",
+        "Brute Force": "Brute Force (110 / 76)",
+        "Web Attack": "Web Attack (17 / 22; test 436/553 — mẫu nhỏ)",
+        "Bot": "Bot (16 / 8; test 392/147 — KHÔNG đáng tin)",
+    }
     for cname in TARGET_CLASSES:
         row_cells = []
         for m in MODEL_ORDER:
@@ -1140,17 +1180,19 @@ def _build_report_md(
                 ].iloc[0]
                 if bool(r["class_shap_zero_all_seeds"]):
                     row_cells.append("N/A (SHAP=0)")
+                elif m == "XGBoost":
+                    row_cells.append(f"{_fmt_zero(r['mean_5seed_pct'])}% (det.)")
                 else:
                     row_cells.append(f"{_fmt_zero(r['mean_5seed_pct'])}% ± {_fmt_zero(r['std_5seed_pct'])}%")
-        lines.append(f"| {cname} | " + " | ".join(row_cells) + " |")
+        lines.append(f"| {cls_support_note[cname]} | " + " | ".join(row_cells) + " |")
 
     lines.append("")
     lines.append("## 3. Dịch chuyển thứ hạng trên 64 cặp đặc trưng ánh xạ 1-1 (ACCEPTANCE 2)")
     lines.append("")
     lines.append(
         "- **Quy ước dấu:** `Δrank64 = rank64_CIC − rank64_LYCOS` (trên không gian đối xứng `1..64`). "
-        "Giá trị **âm (`< 0`)** nghĩa là đặc trưng **tụt hạng trên LYCOS** (tức CIC phụ thuộc nhiều hơn vào phiên bản lỗi/CIC); "
-        "giá trị **dương (`> 0`)** nghĩa là đặc trưng **tăng hạng trên LYCOS** (tức sau khi LycoSTand sửa lỗi tính toán, đặc trưng trở nên hữu ích hơn)."
+        "Giá trị **âm (`< 0`)** nghĩa là đặc trưng **tụt hạng trên LYCOS** (CIC đặt trọng số cao hơn vào bản CIC); "
+        "giá trị **dương (`> 0`)** nghĩa là đặc trưng **tăng hạng trên LYCOS** (sau khi LycoSTand sửa lỗi, đặc trưng lên hạng cao hơn)."
     )
     lines.append("")
     lines.append("### 3.1. Bảng đầy đủ 20 cặp ánh xạ 1-1 thuộc nhóm lỗi T07 (sắp theo trung bình `Δrank64` 3 mô hình)")
@@ -1198,13 +1240,20 @@ def _build_report_md(
         )
 
     lines.append("")
-    lines.append("## 4. Nhận định định lượng khách quan cho RQ2")
+    lines.append("## 4. Kết luận định lượng cho RQ2 (đã chỉnh theo PHẦN A.5)")
     lines.append("")
     for bullet in audit["quantitative_findings_vi"]:
         lines.append(f"- {bullet}")
 
     lines.append("")
-    lines.append("## 5. Danh mục biểu đồ 300 DPI (ACCEPTANCE 2)")
+    lines.append("## 5. Sai lệch (`DISCREPANCY`) ghi nhận chính thức tại T19 (chuyển `SHOR-23/T22`)")
+    lines.append("")
+    for d in audit["discrepancies"]:
+        lines.append(f"- **`{d['id']}`:** {d['summary_vi']}")
+        lines.append(f"  - *Bằng chứng:* `{d['evidence']}` | *Trạng thái:* `{d['status']}`")
+
+    lines.append("")
+    lines.append("## 6. Danh mục biểu đồ 300 DPI (ACCEPTANCE 2)")
     lines.append("")
     lines.append("| File biểu đồ | Loại | DPI | Kích thước (KiB) | SHA-256 (8 ký tự) |")
     lines.append("|---|---|---:|---:|---|")
@@ -1213,6 +1262,87 @@ def _build_report_md(
             f"| `{pr['path']}` | `{pr['plot_type']}` | {pr['dpi']} | {pr['size_bytes']/1024:.1f} | `{pr['sha256'][:8]}` |"
         )
 
+    return "\n".join(lines) + "\n"
+
+
+def _build_jira_part_a_supplement_md(
+    summary_df: pd.DataFrame,
+    diff_df: pd.DataFrame,
+    audit: dict[str, Any],
+    commit_hash: str,
+) -> str:
+    def _row(defn: str, m: str, ds: str) -> pd.Series:
+        return summary_df[
+            (summary_df["share_definition"] == defn)
+            & (summary_df["model"] == m)
+            & (summary_df["dataset"] == ds)
+        ].iloc[0]
+
+    def _drow(defn: str, m: str) -> pd.Series:
+        return diff_df[(diff_df["scenario"] == defn) & (diff_df["model"] == m)].iloc[0]
+
+    lines: list[str] = []
+    lines.append("**Bổ sung PHẦN A cho SHOR-20 (T19) — giữ nguyên trạng thái Done (không huấn luyện lại mô hình):**")
+    lines.append("")
+    lines.append("1. **Kiểm tra `Init_Win_bytes_forward/backward` trong T07 (A.1):**")
+    lines.append(
+        "   - Đối chiếu `src/t07_feature_mapping.py` (dòng 339–357) và `results/T07/error_flags_config.json`: `flag_buggy=False` được gán **do không có bằng chứng trong bộ quy tắc kiểm tra cấp CSV của T07** (chỉ loại trừ mã sentinel `-1` khỏi `negative_value_bug`; chưa kiểm chứng lỗi ghi đè cửa sổ TCP bởi gói cuối ở cấp PCAP/mã nguồn CICFlowMeter theo Rosay và cộng sự, trong khi T16 B.2 đã ghi nhận lệch lớn `Init_Win_bwd` trên DDoS Train: CIC 229 vs LYCOS 29,200)."
+    )
+    lines.append(
+        "   - Ghi nhận **`DISCREPANCY-T19-INIT-WIN-T07-LABEL`** và **GIỮ NGUYÊN gán nhãn gốc của T07** (không tự sửa `results/T07/mapping.csv`)."
+    )
+    lines.append("")
+    lines.append("2. **Đổi nhãn Primary sang `Matched-64` (A.3), giữ Full-Space làm độ nhạy, bổ sung `sensitivity_initwin_buggy` (A.2) & Bất định (A.4):**")
+    for defn, title in [
+        ("primary_matched_64", "**PRIMARY Matched-64 (20/64 vs 20/64)**"),
+        ("sensitivity_full_space", "Sensitivity Full-Space (23/67 vs 27/73)"),
+        ("sensitivity_initwin_buggy_matched64", "Sensitivity `sensitivity_initwin_buggy` Matched-64 (22/64 vs 22/64 — KHÔNG phải kết quả chính)"),
+        ("sensitivity_initwin_buggy_full", "Sensitivity `sensitivity_initwin_buggy` Full (25/67 vs 29/73 — KHÔNG phải kết quả chính)"),
+    ]:
+        lines.append(f"   - {title}:")
+        for m in MODEL_ORDER:
+            rc = _row(defn, m, "CIC-IDS2017")
+            rl = _row(defn, m, "LYCOS-IDS2017")
+            dr = _drow(defn, m)
+            if m == "XGBoost":
+                lines.append(
+                    f"     * {m} (1 thực nghiệm GPU tất định, không dùng std làm bằng chứng): "
+                    f"CIC `{_fmt_zero(rc['mean_5seed_pct'])}%` [boot {_fmt_zero(rc['seed42_boot_ci_lo'])}%, {_fmt_zero(rc['seed42_boot_ci_hi'])}%] vs "
+                    f"LYCOS đối ứng sạch `{_fmt_zero(rl['mean_5seed_pct'])}%` [boot {_fmt_zero(rl['seed42_boot_ci_lo'])}%, {_fmt_zero(rl['seed42_boot_ci_hi'])}%]; "
+                    f"Δ = `{_fmt_signed(dr['diff_5seed_mean_pp'])} pp` [boot {_fmt_signed(dr['seed42_boot_ci_lo_pp'])}, {_fmt_signed(dr['seed42_boot_ci_hi_pp'])}]."
+                )
+            else:
+                lines.append(
+                    f"     * {m}: CIC `{_fmt_zero(rc['mean_5seed_pct'])}% ± {_fmt_zero(rc['std_5seed_pct'])}%` (s42 boot [{_fmt_zero(rc['seed42_boot_ci_lo'])}%, {_fmt_zero(rc['seed42_boot_ci_hi'])}%]) vs "
+                    f"LYCOS đối ứng sạch `{_fmt_zero(rl['mean_5seed_pct'])}% ± {_fmt_zero(rl['std_5seed_pct'])}%` (s42 boot [{_fmt_zero(rl['seed42_boot_ci_lo'])}%, {_fmt_zero(rl['seed42_boot_ci_hi'])}%]); "
+                    f"Δ qua 5 seed = `{_fmt_signed(dr['diff_5seed_mean_pp'])} ± {_fmt_zero(dr['diff_5seed_paired_std_pp'])} pp` (indep std `{_fmt_zero(dr['diff_5seed_indep_std_pp'])} pp`; s42 boot [{_fmt_signed(dr['seed42_boot_ci_lo_pp'])}, {_fmt_signed(dr['seed42_boot_ci_hi_pp'])}])."
+                )
+    lines.append("")
+    lines.append("3. **Diễn giải lại `t19_report.md` (A.5) & Ghi nhận `DISCREPANCY` (A.6):**")
+    lines.append(
+        "   - Chỉ số tổng Shortcut SHAP Share **không phân biệt được hai bộ dữ liệu** (Primary Matched-64: `-6.27`, `-11.21`, `-1.45 pp`; Full-Space: `-3.31`, `-10.44`, `+1.59 pp`, dấu không nhất quán). Bằng chứng hỗ trợ chỉ nằm ở phân rã theo loại lỗi (`negative_value_bug`) và dịch chuyển thứ hạng, nhưng có cả chiều ngược lại (`SYN Flag Count` tăng hạng mạnh ở LYCOS, mâu thuẫn mô tả báo cáo gốc). Nhận định theo lớp `Bot` được gắn cờ **không đáng tin** do support rất nhỏ (`16` CIC / `8` LYCOS trong mẫu SHAP; `392` / `147` toàn test) và Bot F1 trên CIC thấp (`39–47%`)."
+    )
+    iw_m64_parts = []
+    iw_full_parts = []
+    for m in MODEL_ORDER:
+        d_m64 = _drow("sensitivity_initwin_buggy_matched64", m)
+        d_full = _drow("sensitivity_initwin_buggy_full", m)
+        iw_m64_parts.append(f"{m} `{_fmt_signed(d_m64['diff_5seed_mean_pp'])} pp`")
+        iw_full_parts.append(f"{m} `{_fmt_signed(d_full['diff_5seed_mean_pp'])} pp`")
+    lines.append(
+        "   - Trong kịch bản độ nhạy `sensitivity_initwin_buggy` (coi 2 cột `Init_Win` là lỗi phía CIC — KHÔNG phải kết quả chính), chênh lệch `CIC − LYCOS` là: "
+        f"Matched-64 (22/64 vs 22/64) = {', '.join(iw_m64_parts)}; Full-Space (25/67 vs 29/73) = {', '.join(iw_full_parts)}."
+    )
+    lines.append(
+        "   - Ghi nhận **`DISCREPANCY-T19-RQ2-UNREPRODUCED`**: *\"RQ2 báo cáo gốc (SYN Flag Count, Init_Win_bytes_backward nằm Top SHAP CIC) chưa được tái lập; chuyển T22 viết lại\"*."
+    )
+    lines.append("")
+    lines.append(
+        f"**Artifact cập nhật (commit `{commit_hash}`, nhánh `shor-20-shortcut-share`, pytest PASS):** "
+        "`results/T19/t19_shortcut_share_summary.csv`, `results/T19/t19_diff_cic_minus_lycos_uncertainty.csv`, "
+        "`results/T19/t19_sensitivity_and_audit.json`, `results/T19/t19_report.md`, `results/T19/run_config.json`, "
+        "`results/T19/plots/shortcut_share_comparison.png`, `.agents/agent_Information_Of_Data.txt`."
+    )
     return "\n".join(lines) + "\n"
 
 
@@ -1358,21 +1488,27 @@ def main() -> None:
                 # Feature masks in merged space
                 all_mask = np.ones(len(feat_cols), dtype=bool)
                 if is_cic:
-                    primary_mask = np.array([f in meta["b_cic_active_23"] for f in feat_cols], dtype=bool)
+                    full_mask = np.array([f in meta["b_cic_active_23"] for f in feat_cols], dtype=bool)
                     mapped20_mask = np.array([f in meta["b_mapped_20_cic"] for f in feat_cols], dtype=bool)
                     mapped64_mask = np.array([f in meta["mapped_64_cic"] for f in feat_cols], dtype=bool)
                     init_win_mask = np.array([f in INIT_WIN_CIC for f in feat_cols], dtype=bool)
                 else:
-                    primary_mask = np.array([f in meta["l_counterpart_all_27"] for f in feat_cols], dtype=bool)
+                    full_mask = np.array([f in meta["l_counterpart_all_27"] for f in feat_cols], dtype=bool)
                     mapped20_mask = np.array([f in meta["b_mapped_20_lycos"] for f in feat_cols], dtype=bool)
                     mapped64_mask = np.array([f in meta["mapped_64_lycos"] for f in feat_cols], dtype=bool)
                     init_win_mask = np.array([f in INIT_WIN_LYCOS for f in feat_cols], dtype=bool)
 
+                # Part A.2 sensitivity masks: treat Init_Win_bytes_{forward,backward} as buggy on CIC (counterparts on LYCOS)
+                initwin_m64_mask = mapped20_mask | init_win_mask
+                initwin_full_mask = full_mask | init_win_mask
+
                 tot_all = float(glob_imp.sum())
                 tot_m64 = float(glob_imp[mapped64_mask].sum())
 
-                s_primary = 100.0 * float(glob_imp[primary_mask].sum()) / tot_all
                 s_matched64 = 100.0 * float(glob_imp[mapped20_mask].sum()) / tot_m64
+                s_full = 100.0 * float(glob_imp[full_mask].sum()) / tot_all
+                s_initwin_m64 = 100.0 * float(glob_imp[initwin_m64_mask].sum()) / tot_m64
+                s_initwin_full = 100.0 * float(glob_imp[initwin_full_mask].sum()) / tot_all
                 s_mapped20_all = 100.0 * float(glob_imp[mapped20_mask].sum()) / tot_all
                 s_init_win = 100.0 * float(glob_imp[init_win_mask].sum()) / tot_all
 
@@ -1403,20 +1539,23 @@ def main() -> None:
                         "model": m_name,
                         "seed": seed,
                         "n_features_total": len(feat_cols),
-                        "n_primary_group": int(primary_mask.sum()),
+                        "n_primary_matched64_group": int(mapped20_mask.sum()),
+                        "n_full_space_group": int(full_mask.sum()),
                         "total_mean_abs_shap": tot_all,
-                        "primary_full_share_pct": s_primary,
-                        "matched_64_share_pct": s_matched64,
-                        "mapped20_over_all_share_pct": s_mapped20_all,
-                        "raw70_unmerged_share_pct": s_raw70 if is_cic else "",
+                        "primary_matched_64_share_pct": s_matched64,
+                        "sensitivity_full_space_share_pct": s_full,
+                        "sensitivity_initwin_buggy_matched64_share_pct": s_initwin_m64,
+                        "sensitivity_initwin_buggy_full_share_pct": s_initwin_full,
+                        "sensitivity_mapped20_over_all_share_pct": s_mapped20_all,
+                        "sensitivity_raw70_unmerged_share_pct": s_raw70 if is_cic else "",
                         "clean_init_win_share_pct": s_init_win,
                     }
                 )
 
-                # Per-class primary full-space share
+                # Per-class full-space share
                 for cid, cname in enumerate(TARGET_CLASSES):
                     cls_tot = float(pc_imp[:, cid].sum())
-                    cls_num = float(pc_imp[primary_mask, cid].sum())
+                    cls_num = float(pc_imp[full_mask, cid].sum())
                     is_zero = cls_tot <= 1e-15
                     per_class_seed_rows.append(
                         {
@@ -1475,12 +1614,14 @@ def main() -> None:
                         }
                     )
 
-                # Seed-42 sample-level bootstrap 95% CI
+                # Seed-42 sample-level bootstrap 95% CI (B=1,000 rows of N=20,000 SHAP sample)
                 if seed == BOOTSTRAP_SEED:
                     for def_name, n_m, d_m in [
-                        ("primary_full", primary_mask, all_mask),
-                        ("matched_64", mapped20_mask, mapped64_mask),
-                        ("mapped20_over_all", mapped20_mask, all_mask),
+                        ("primary_matched_64", mapped20_mask, mapped64_mask),
+                        ("sensitivity_full_space", full_mask, all_mask),
+                        ("sensitivity_initwin_buggy_matched64", initwin_m64_mask, mapped64_mask),
+                        ("sensitivity_initwin_buggy_full", initwin_full_mask, all_mask),
+                        ("sensitivity_mapped20_over_all", mapped20_mask, all_mask),
                         ("clean_init_win_ref", init_win_mask, all_mask),
                     ]:
                         pt, lo, hi, b_arr = _sample_bootstrap_share(sample_abs, n_m, d_m, boot_idx)
@@ -1494,7 +1635,7 @@ def main() -> None:
                         pt_r, lo_r, hi_r, b_arr_r = _sample_bootstrap_share(
                             raw_sample_abs, raw_bug_mask, raw_all_mask, boot_idx
                         )
-                        boot_store[("raw70_unmerged_sensitivity", m_name, ds_name)] = {
+                        boot_store[("sensitivity_raw70_unmerged", m_name, ds_name)] = {
                             "point": pt_r,
                             "ci_lo": lo_r,
                             "ci_hi": hi_r,
@@ -1512,14 +1653,16 @@ def main() -> None:
     # ---- Step 2: Aggregate summary tables ----
     summary_rows: list[dict[str, Any]] = []
     def_col_map = [
-        ("primary_full", "primary_full_share_pct", True),
-        ("matched_64", "matched_64_share_pct", True),
-        ("mapped20_over_all", "mapped20_over_all_share_pct", True),
-        ("raw70_unmerged_sensitivity", "raw70_unmerged_share_pct", False),
-        ("clean_init_win_ref", "clean_init_win_share_pct", True),
+        ("primary_matched_64", "primary_matched_64_share_pct", True, True),
+        ("sensitivity_full_space", "sensitivity_full_space_share_pct", True, False),
+        ("sensitivity_initwin_buggy_matched64", "sensitivity_initwin_buggy_matched64_share_pct", True, False),
+        ("sensitivity_initwin_buggy_full", "sensitivity_initwin_buggy_full_share_pct", True, False),
+        ("sensitivity_mapped20_over_all", "sensitivity_mapped20_over_all_share_pct", True, False),
+        ("sensitivity_raw70_unmerged", "sensitivity_raw70_unmerged_share_pct", False, False),
+        ("clean_init_win_ref", "clean_init_win_share_pct", True, False),
     ]
 
-    for def_name, col_name, include_lycos in def_col_map:
+    for def_name, col_name, include_lycos, is_primary_flag in def_col_map:
         for ds_name, _ in DATASET_SPECS:
             if ds_name == "LYCOS-IDS2017" and not include_lycos:
                 continue
@@ -1527,15 +1670,20 @@ def main() -> None:
                 sub = per_seed_df[(per_seed_df["dataset"] == ds_name) & (per_seed_df["model"] == m_name)]
                 vals = sub[col_name].astype(float).to_numpy()
                 binfo = boot_store[(def_name, m_name, ds_name)]
-                if def_name == "primary_full":
+                if def_name == "primary_matched_64":
+                    n_num, n_den = 20, 64
+                elif def_name == "sensitivity_full_space":
                     n_num = 23 if ds_name == "CIC-IDS2017" else 27
                     n_den = 67 if ds_name == "CIC-IDS2017" else 73
-                elif def_name == "matched_64":
-                    n_num, n_den = 20, 64
-                elif def_name == "mapped20_over_all":
+                elif def_name == "sensitivity_initwin_buggy_matched64":
+                    n_num, n_den = 22, 64
+                elif def_name == "sensitivity_initwin_buggy_full":
+                    n_num = 25 if ds_name == "CIC-IDS2017" else 29
+                    n_den = 67 if ds_name == "CIC-IDS2017" else 73
+                elif def_name == "sensitivity_mapped20_over_all":
                     n_num = 20
                     n_den = 67 if ds_name == "CIC-IDS2017" else 73
-                elif def_name == "raw70_unmerged_sensitivity":
+                elif def_name == "sensitivity_raw70_unmerged":
                     n_num, n_den = 26, 70
                 else:
                     n_num = 2
@@ -1544,14 +1692,23 @@ def main() -> None:
                 summary_rows.append(
                     {
                         "share_definition": def_name,
+                        "is_primary": is_primary_flag,
                         "dataset": ds_name,
                         "group_semantics": (
-                            "cic_t07_buggy_features"
-                            if (ds_name == "CIC-IDS2017" and def_name != "clean_init_win_ref")
+                            "cic_t07_buggy_plus_initwin_sensitivity"
+                            if (ds_name == "CIC-IDS2017" and "initwin_buggy" in def_name)
                             else (
-                                "lycos_clean_counterparts_of_t07_buggy"
-                                if (ds_name == "LYCOS-IDS2017" and def_name != "clean_init_win_ref")
-                                else "clean_init_win_context_t07_non_buggy"
+                                "lycos_clean_counterparts_plus_initwin_sensitivity"
+                                if (ds_name == "LYCOS-IDS2017" and "initwin_buggy" in def_name)
+                                else (
+                                    "cic_t07_buggy_features"
+                                    if (ds_name == "CIC-IDS2017" and def_name != "clean_init_win_ref")
+                                    else (
+                                        "lycos_clean_counterparts_of_t07_buggy"
+                                        if (ds_name == "LYCOS-IDS2017" and def_name != "clean_init_win_ref")
+                                        else "clean_init_win_context_t07_non_buggy"
+                                    )
+                                )
                             )
                         ),
                         "lycos_is_buggy": False,
@@ -1566,7 +1723,7 @@ def main() -> None:
                         "seed42_boot_ci_lo": float(binfo["ci_lo"]),
                         "seed42_boot_ci_hi": float(binfo["ci_hi"]),
                         "deterministic_gpu_note": (
-                            "XGBoost GPU deterministic across seeds 42..46 (std=0 is not stochastic stability)"
+                            "XGBoost GPU deterministic (only 1 true realization across seeds 42..46; do NOT use std=0 as evidence)"
                             if m_name == "XGBoost"
                             else ""
                         ),
@@ -1574,20 +1731,95 @@ def main() -> None:
                 )
     summary_df = pd.DataFrame(summary_rows)
 
-    # Bootstrap CI for difference (CIC - LYCOS) on seed 42
+    # Part A.4: Across-seed CIC - LYCOS difference uncertainty table + Seed-42 bootstrap CI
+    diff_rows: list[dict[str, Any]] = []
     diff_boot_audit: dict[str, dict[str, float]] = {}
-    for def_name in ("primary_full", "matched_64", "mapped20_over_all", "raw70_unmerged_sensitivity", "clean_init_win_ref"):
-        lyc_key = "primary_full" if def_name == "raw70_unmerged_sensitivity" else def_name
+    scenario_col_pairs = [
+        ("primary_matched_64", "primary_matched_64_share_pct", "primary_matched_64_share_pct", "primary_matched_64"),
+        ("sensitivity_full_space", "sensitivity_full_space_share_pct", "sensitivity_full_space_share_pct", "sensitivity_full_space"),
+        (
+            "sensitivity_initwin_buggy_matched64",
+            "sensitivity_initwin_buggy_matched64_share_pct",
+            "sensitivity_initwin_buggy_matched64_share_pct",
+            "sensitivity_initwin_buggy_matched64",
+        ),
+        (
+            "sensitivity_initwin_buggy_full",
+            "sensitivity_initwin_buggy_full_share_pct",
+            "sensitivity_initwin_buggy_full_share_pct",
+            "sensitivity_initwin_buggy_full",
+        ),
+        (
+            "sensitivity_mapped20_over_all",
+            "sensitivity_mapped20_over_all_share_pct",
+            "sensitivity_mapped20_over_all_share_pct",
+            "sensitivity_mapped20_over_all",
+        ),
+        (
+            "sensitivity_raw70_unmerged",
+            "sensitivity_raw70_unmerged_share_pct",
+            "sensitivity_full_space_share_pct",
+            "sensitivity_full_space",
+        ),
+        ("clean_init_win_ref", "clean_init_win_share_pct", "clean_init_win_share_pct", "clean_init_win_ref"),
+    ]
+    for scen_name, cic_col, lyc_col, lyc_boot_key in scenario_col_pairs:
         for m_name in MODEL_ORDER:
-            bc = boot_store[(def_name, m_name, "CIC-IDS2017")]
-            bl = boot_store[(lyc_key, m_name, "LYCOS-IDS2017")]
+            cic_s = (
+                per_seed_df[(per_seed_df["dataset"] == "CIC-IDS2017") & (per_seed_df["model"] == m_name)]
+                .sort_values("seed")[cic_col]
+                .astype(float)
+                .to_numpy()
+            )
+            lyc_s = (
+                per_seed_df[(per_seed_df["dataset"] == "LYCOS-IDS2017") & (per_seed_df["model"] == m_name)]
+                .sort_values("seed")[lyc_col]
+                .astype(float)
+                .to_numpy()
+            )
+            d_vec = cic_s - lyc_s
+            d_mean = float(np.mean(d_vec))
+            d_paired_std = float(np.std(d_vec, ddof=1))
+            d_indep_std = float(np.sqrt(np.var(cic_s, ddof=1) + np.var(lyc_s, ddof=1)))
+
+            bc = boot_store[(scen_name, m_name, "CIC-IDS2017")]
+            bl = boot_store[(lyc_boot_key, m_name, "LYCOS-IDS2017")]
             diff_dist = bc["boot_dist"] - bl["boot_dist"]
             lo_d, hi_d = np.percentile(diff_dist, [2.5, 97.5])
-            diff_boot_audit[f"{def_name}__{m_name}"] = {
-                "point_diff_pp": float(bc["point"] - bl["point"]),
+            pt_d = float(bc["point"] - bl["point"])
+
+            diff_boot_audit[f"{scen_name}__{m_name}"] = {
+                "point_diff_pp": pt_d,
                 "ci_lo_pp": float(lo_d),
                 "ci_hi_pp": float(hi_d),
+                "diff_5seed_mean_pp": d_mean,
+                "diff_5seed_paired_std_pp": d_paired_std,
+                "diff_5seed_indep_std_pp": d_indep_std,
             }
+            diff_rows.append(
+                {
+                    "scenario": scen_name,
+                    "is_primary": scen_name == "primary_matched_64",
+                    "model": m_name,
+                    "n_effective_seeds": 1 if m_name == "XGBoost" else len(SEEDS),
+                    "cic_5seed_mean_pct": float(np.mean(cic_s)),
+                    "cic_5seed_std_pct": float(np.std(cic_s, ddof=1)),
+                    "lycos_5seed_mean_pct": float(np.mean(lyc_s)),
+                    "lycos_5seed_std_pct": float(np.std(lyc_s, ddof=1)),
+                    "diff_5seed_mean_pp": d_mean,
+                    "diff_5seed_paired_std_pp": d_paired_std,
+                    "diff_5seed_indep_std_pp": d_indep_std,
+                    "seed42_diff_pp": pt_d,
+                    "seed42_boot_ci_lo_pp": float(lo_d),
+                    "seed42_boot_ci_hi_pp": float(hi_d),
+                    "deterministic_note": (
+                        "XGBoost GPU deterministic (1 realization; std=0 NOT statistical evidence)"
+                        if m_name == "XGBoost"
+                        else "5 independent seeds (42..46)"
+                    ),
+                }
+            )
+    diff_df = pd.DataFrame(diff_rows)
 
     # Breakdown by bug_type summary
     bugtype_rows: list[dict[str, Any]] = []
@@ -1748,10 +1980,10 @@ def main() -> None:
         hi = float(sub["mean_5seed_pct"].max())
         return f"{_fmt_zero(lo)}%–{_fmt_zero(hi)}%"
 
-    cic_full_range = _range_str("primary_full", "CIC-IDS2017")
-    lyc_full_range = _range_str("primary_full", "LYCOS-IDS2017")
-    cic_m64_range = _range_str("matched_64", "CIC-IDS2017")
-    lyc_m64_range = _range_str("matched_64", "LYCOS-IDS2017")
+    cic_full_range = _range_str("sensitivity_full_space", "CIC-IDS2017")
+    lyc_full_range = _range_str("sensitivity_full_space", "LYCOS-IDS2017")
+    cic_m64_range = _range_str("primary_matched_64", "CIC-IDS2017")
+    lyc_m64_range = _range_str("primary_matched_64", "LYCOS-IDS2017")
     cic_iw_range = _range_str("clean_init_win_ref", "CIC-IDS2017")
     lyc_iw_range = _range_str("clean_init_win_ref", "LYCOS-IDS2017")
 
@@ -1768,14 +2000,14 @@ def main() -> None:
     for m_name in MODEL_ORDER:
         m67 = float(
             summary_df[
-                (summary_df["share_definition"] == "primary_full")
+                (summary_df["share_definition"] == "sensitivity_full_space")
                 & (summary_df["model"] == m_name)
                 & (summary_df["dataset"] == "CIC-IDS2017")
             ]["mean_5seed_pct"].iloc[0]
         )
         r70 = float(
             summary_df[
-                (summary_df["share_definition"] == "raw70_unmerged_sensitivity")
+                (summary_df["share_definition"] == "sensitivity_raw70_unmerged")
                 & (summary_df["model"] == m_name)
                 & (summary_df["dataset"] == "CIC-IDS2017")
             ]["mean_5seed_pct"].iloc[0]
@@ -1798,85 +2030,78 @@ def main() -> None:
         for r in top_climb_bug.to_dict(orient="records")
     )
 
-    cb_iw_cic = float(
-        summary_df[
-            (summary_df["share_definition"] == "clean_init_win_ref")
-            & (summary_df["model"] == "CatBoost")
-            & (summary_df["dataset"] == "CIC-IDS2017")
-        ]["mean_5seed_pct"].iloc[0]
-    )
-    xgb_iw_cic = float(
-        summary_df[
-            (summary_df["share_definition"] == "clean_init_win_ref")
-            & (summary_df["model"] == "XGBoost")
-            & (summary_df["dataset"] == "CIC-IDS2017")
-        ]["mean_5seed_pct"].iloc[0]
-    )
-    bot_xgb_cic = float(
-        per_class_df[
-            (per_class_df["class_name"] == "Bot")
-            & (per_class_df["model"] == "XGBoost")
-            & (per_class_df["dataset"] == "CIC-IDS2017")
-        ]["mean_5seed_pct"].iloc[0]
-    )
-    bot_xgb_lyc = float(
-        per_class_df[
-            (per_class_df["class_name"] == "Bot")
-            & (per_class_df["model"] == "XGBoost")
-            & (per_class_df["dataset"] == "LYCOS-IDS2017")
-        ]["mean_5seed_pct"].iloc[0]
-    )
-    bot_lgb_cic = float(
-        per_class_df[
-            (per_class_df["class_name"] == "Bot")
-            & (per_class_df["model"] == "LightGBM")
-            & (per_class_df["dataset"] == "CIC-IDS2017")
-        ]["mean_5seed_pct"].iloc[0]
-    )
-    bot_lgb_lyc = float(
-        per_class_df[
-            (per_class_df["class_name"] == "Bot")
-            & (per_class_df["model"] == "LightGBM")
-            & (per_class_df["dataset"] == "LYCOS-IDS2017")
-        ]["mean_5seed_pct"].iloc[0]
-    )
+    def _d5(scen: str, m: str) -> float:
+        return float(diff_df[(diff_df["scenario"] == scen) & (diff_df["model"] == m)]["diff_5seed_mean_pp"].iloc[0])
+
+    # Part A.1 audit + Part A.5 revised conclusion + Part A.6 DISCREPANCIES
+    init_win_t07_audit = {
+        "features": list(INIT_WIN_CIC),
+        "t07_flag_buggy": False,
+        "t07_kept_unchanged": True,
+        "assignment_reason": "lack_of_csv_level_evidence_in_t07",
+        "code_reference": "src/t07_feature_mapping.py:L339-L357 (sentinel_neg_cols excluded from negative_value_bug); results/T07/error_flags_config.json",
+        "finding_vi": (
+            "`flag_buggy=False` ở T07 cho `Init_Win_bytes_forward` và `Init_Win_bytes_backward` được gán **do không có bằng chứng trong kiểm tra cấp CSV của T07** "
+            "(T07 chỉ loại trừ mã sentinel `-1` khỏi `negative_value_bug` vì `-1` xuất hiện ở cả CIC lẫn LYCOS, chứ KHÔNG kiểm chứng được lỗi ghi đè cửa sổ TCP bởi gói cuối "
+            "ở cấp gói PCAP / mã nguồn CICFlowMeter như Rosay và cộng sự nêu; hơn nữa T16 Phần B.2 đã ghi nhận chênh lệch lớn `Init_Win_bwd` trên tập DDoS Train: CIC 229 vs LYCOS 29,200)."
+        ),
+    }
+
+    discrepancies_t19 = [
+        {
+            "id": "DISCREPANCY-T19-INIT-WIN-T07-LABEL",
+            "summary_vi": (
+                "`Init_Win_bytes_forward` và `Init_Win_bytes_backward` mang nhãn `flag_buggy=False` trong T07 là do thiếu bằng chứng kiểm chứng ở cấp CSV (chỉ loại trừ sentinel `-1`, chưa kiểm tra lỗi ghi đè cửa sổ TCP bởi gói cuối theo Rosay và cộng sự). Giữ nguyên gán nhãn gốc của T07 (không tự sửa `results/T07/mapping.csv`), bổ sung kịch bản độ nhạy `sensitivity_initwin_buggy` và chuyển rà soát sang T22."
+            ),
+            "evidence": "src/t07_feature_mapping.py:L339-L357; results/T07/mapping.csv; results/T19/t19_shortcut_share_summary.csv",
+            "status": "RECORDED_T07_UNCHANGED_DEFERRED_TO_SHOR-23",
+        },
+        {
+            "id": "DISCREPANCY-T19-RQ2-UNREPRODUCED",
+            "summary_vi": (
+                "RQ2 báo cáo gốc (SYN Flag Count, Init_Win_bytes_backward nằm Top SHAP CIC) chưa được tái lập; chuyển T22 viết lại "
+                "(thực đo: `SYN Flag Count` đứng #60/#59/#63 trên CIC và tăng hạng mạnh +36/+52/+19 bậc trên LYCOS; `Init_Win_bytes_backward` đúng Top-3 nhưng `Init_Win_bytes_forward` mới là #1 cả 3/3 mô hình và cả 2 cột hiện mang `flag_buggy=False` ở T07; chỉ số tổng Shortcut SHAP Share không phân biệt được CIC và LYCOS)."
+            ),
+            "evidence": "results/T18/t18_top10_tables.csv; results/T19/t19_shortcut_share_summary.csv; results/T19/t19_rank_shift_64pairs.csv",
+            "status": "RECORDED_DEFERRED_TO_SHOR-23",
+        },
+    ]
 
     quantitative_findings_vi = [
-        f"**Tỷ trọng nhóm 23/67 đặc trưng lỗi CIC vs nhóm đối ứng sạch 27/73 trên LYCOS (Primary Full-Space):** "
-        f"Trên **CIC-IDS2017**, 23 đặc trưng có lỗi tính toán CICFlowMeter chiếm **{cic_full_range}** tổng `mean(|SHAP|)` "
-        f"(và **{cic_m64_range}** trên không gian đối xứng Matched-64 20/64). Trên **LYCOS-IDS2017**, 27 đặc trưng đối ứng **đã được LycoSTand sửa sạch** "
-        f"(`lycos_is_buggy=False`, tuân thủ T16 Phần A.5) chiếm **{lyc_full_range}** tổng `mean(|SHAP|)` (và **{lyc_m64_range}** trên Matched-64 20/64).",
-        f"**Kết quả quan trọng & trung thực (không ép giả thuyết một chiều):** Tổng tỷ trọng gộp giữa CIC và nhóm đối ứng sạch trên LYCOS **không chênh lệch lớn về mặt con số tổng** "
-        f"(thậm chí trên LightGBM và XGBoost, nhóm đối ứng sạch LYCOS cao hơn CIC vì các đặc trưng bị CICFlowMeter phá hỏng nay hoạt động trở lại trên LYCOS). "
-        f"Tuy nhiên, phân rã theo `bug_type`, theo lớp lưu lượng và dịch chuyển thứ hạng cho thấy **sự tái cấu trúc cơ chế giải thích rất rõ rệt**:",
-        f"**(a) Trên CIC-IDS2017, tỷ trọng lỗi tập trung áp đảo vào nhóm `negative_value_bug`** "
-        f"(`{_fmt_zero(neg_cic.min())}%–{_fmt_zero(neg_cic.max())}%` vs `{_fmt_zero(neg_lyc.min())}%–{_fmt_zero(neg_lyc.max())}%` trên LYCOS) và `Average Packet Size` (`N_vs_N+1`, riêng CatBoost 3.53%), "
-        f"trong khi các đặc trưng bị lỗi gán cờ (`SYN Flag Count`) và `Subflow` bị vô hiệu hóa gần như 0% trên XGBoost/LightGBM.",
-        f"**(b) Phân rã theo lớp — sự lệ thuộc đặc trưng lỗi cực mạnh ở lớp thiểu số `Bot` trên CIC:** "
-        f"Trên lớp `Bot` (nơi CIC sụp đổ chỉ đạt 39–47% F1 ở T14 so với 97.7–99.7% trên LYCOS), nhóm 23 đặc trưng lỗi CIC chiếm tới **{_fmt_zero(bot_xgb_cic)}%** (XGBoost) và **{_fmt_zero(bot_lgb_cic)}%** (LightGBM) tổng SHAP của lớp `Bot`, "
-        f"cao hơn gấp ~2× so với nhóm đối ứng sạch trên LYCOS (**{_fmt_zero(bot_xgb_lyc)}%** và **{_fmt_zero(bot_lgb_lyc)}%**, chênh +{_fmt_zero(bot_xgb_cic - bot_xgb_lyc)} pp và +{_fmt_zero(bot_lgb_cic - bot_lgb_lyc)} pp).",
-        f"**(c) Dịch chuyển thứ hạng trên 20 cặp lỗi T07 phân cực 2 chiều rõ rệt:** "
-        f"Nhóm tụt hạng mạnh nhất khi chuyển sang LYCOS sạch (CIC phụ thuộc mạnh vào bản lỗi hơn): {drop_str}. "
-        f"Ngược lại, nhóm tăng hạng mạnh nhất khi được LycoSTand sửa lỗi: {climb_str} — khẳng định nhiều đặc trưng bị CICFlowMeter tính sai (gán nhầm cờ SYN, chia N+1 `Packet Length Mean`/`Variance`, lỗi `Subflow`, hoặc phương sai 0 ở `bwd_flag_psh`/`*_bulk_*`) thực chất mang thông tin phân loại thật khi trích xuất đúng.",
-        f"**(d) Bối cảnh đặc trưng sạch `Init_Win_bytes_{{forward,backward}}` (T07 `flag_buggy=False`):** "
-        f"Hai cột cửa sổ TCP khởi tạo chiếm tới **{cic_iw_range}** tổng `mean(|SHAP|)` trên CIC-IDS2017 (đặc biệt CatBoost {_fmt_zero(cb_iw_cic)}%, XGBoost {_fmt_zero(xgb_iw_cic)}%) so với chỉ **{lyc_iw_range}** trên LYCOS-IDS2017 — gấp ~1.8× đến 3.6× trên CIC, là ứng viên quan trọng cho phân tích đường tắt testbed/môi trường ở T20 (Ablation) và T22.",
-        f"**(e) Độ nhạy gộp cột trùng (Raw-70 vs Merged-67 trên CIC):** XGBoost và LightGBM thay đổi `0.00 pp` (cột trùng đứng sau nhận SHAP=0); "
-        f"CatBoost giảm nhẹ `{_fmt_signed(-raw_vs_merged['CatBoost']['delta_raw_minus_merged_pp'], 2)} pp` (`{_fmt_zero(raw_vs_merged['CatBoost']['raw_70_pct'])}% → {_fmt_zero(raw_vs_merged['CatBoost']['merged_67_pct'])}%`) vì gộp `Avg Bwd Segment Size` (trùng) vào cột sạch `Bwd Packet Length Mean` và triệt tiêu dấu `Fwd Header Length + Fwd Header Length.1` (3.73%).",
+        f"**Kết luận chính về chỉ số tổng (PHẦN A.3 & A.5):** Trên thước đo chính đối xứng **Primary Matched-64 (20/64 vs 20/64)**, chênh lệch `CIC − LYCOS` lần lượt là "
+        f"**{_fmt_signed(_d5('primary_matched_64', 'XGBoost'))} pp** (XGBoost, 1 thực nghiệm GPU tất định), "
+        f"**{_fmt_signed(_d5('primary_matched_64', 'LightGBM'))} pp** (LightGBM), và "
+        f"**{_fmt_signed(_d5('primary_matched_64', 'CatBoost'))} pp** (CatBoost). "
+        f"Trên kịch bản độ nhạy **Full-Space (23/67 vs 27/73)**, chênh lệch `CIC − LYCOS` là "
+        f"**{_fmt_signed(_d5('sensitivity_full_space', 'XGBoost'))} pp**, **{_fmt_signed(_d5('sensitivity_full_space', 'LightGBM'))} pp**, **{_fmt_signed(_d5('sensitivity_full_space', 'CatBoost'))} pp** (dấu không nhất quán). "
+        f"**Do đó, chỉ số tổng Shortcut SHAP Share (với gán nhãn gốc T07) KHÔNG phân biệt được hai bộ dữ liệu CIC-IDS2017 và LYCOS-IDS2017.**",
+        f"**Bằng chứng hỗ trợ và chiều ngược lại (phân rã loại lỗi & dịch chuyển thứ hạng):** Bằng chứng hỗ trợ nằm ở **phân rã theo loại lỗi** — nhóm `negative_value_bug` chiếm tỷ trọng cao hơn trên CIC (`{_fmt_zero(neg_cic.min())}%–{_fmt_zero(neg_cic.max())}%` vs `{_fmt_zero(neg_lyc.min())}%–{_fmt_zero(neg_lyc.max())}%` trên LYCOS) — và ở một nhóm đặc trưng tụt hạng trên LYCOS ({drop_str}). "
+        f"**Tuy nhiên, tồn tại rõ rệt chiều ngược lại**: nhiều đặc trưng bị CICFlowMeter phá hỏng lại **tăng hạng mạnh trên LYCOS sạch** ({climb_str}), đáng chú ý nhất là **`SYN Flag Count → flag_SYN` tăng +36/+52/+19 bậc trên LYCOS**, mâu thuẫn trực tiếp với mô tả của báo cáo gốc vốn coi `SYN Flag Count` là đặc trưng đầu bảng trên CIC.",
+        f"**Kịch bản độ nhạy `sensitivity_initwin_buggy` (PHẦN A.2 — KHÔNG phải kết quả chính):** Khi coi `Init_Win_bytes_forward` và `Init_Win_bytes_backward` là đặc trưng lỗi phía CIC (2 cột này chiếm `{cic_iw_range}` trên CIC vs `{lyc_iw_range}` trên LYCOS), chênh lệch `CIC − LYCOS` thay đổi đáng kể sang "
+        f"Matched-64 (22/64 vs 22/64): XGBoost `{_fmt_signed(_d5('sensitivity_initwin_buggy_matched64', 'XGBoost'))} pp`, LightGBM `{_fmt_signed(_d5('sensitivity_initwin_buggy_matched64', 'LightGBM'))} pp`, CatBoost `{_fmt_signed(_d5('sensitivity_initwin_buggy_matched64', 'CatBoost'))} pp`; "
+        f"Full-Space (25/67 vs 29/73): XGBoost `{_fmt_signed(_d5('sensitivity_initwin_buggy_full', 'XGBoost'))} pp`, LightGBM `{_fmt_signed(_d5('sensitivity_initwin_buggy_full', 'LightGBM'))} pp`, CatBoost `{_fmt_signed(_d5('sensitivity_initwin_buggy_full', 'CatBoost'))} pp`. "
+        f"Điều này cho thấy kết luận về tỷ trọng tổng phụ thuộc mạnh vào trạng thái lỗi của cặp `Init_Win` (đã ghi `DISCREPANCY-T19-INIT-WIN-T07-LABEL`, giữ nguyên nhãn gốc T07).",
+        "**Cảnh báo độ tin cậy lớp `Bot` (PHẦN A.5):** Mặc dù bảng phân rã theo lớp ghi nhận tỷ trọng SHAP lỗi cao ở lớp `Bot` trên CIC, lớp `Bot` có **support quá nhỏ** (`16` mẫu CIC / `8` mẫu LYCOS trong mẫu SHAP `N=20,000`; `392` / `147` trên toàn tập test T08) và **Bot F1 trên CIC rất thấp (`39.18%–47.06%`)** nên **không đáng tin** và **không được dùng làm bằng chứng cho RQ2**.",
+        f"**Độ nhạy gộp cột trùng (Raw-70 vs Merged-67 trên CIC):** XGBoost và LightGBM thay đổi `0.00 pp`; CatBoost giảm `{_fmt_signed(-raw_vs_merged['CatBoost']['delta_raw_minus_merged_pp'], 2)} pp` (`{_fmt_zero(raw_vs_merged['CatBoost']['raw_70_pct'])}% → {_fmt_zero(raw_vs_merged['CatBoost']['merged_67_pct'])}%`).",
     ]
 
     audit: dict[str, Any] = {
         "ticket": "SHOR-20/T19",
+        "primary_definition": "primary_matched_64",
+        "primary_rationale": "Symmetric 64-feature mapped space (20/64 CIC vs 20/64 LYCOS clean counterparts) ensures fair apples-to-apples comparison; Full-Space (23/67 vs 27/73) is retained as sensitivity.",
+        "init_win_t07_audit": init_win_t07_audit,
+        "discrepancies": discrepancies_t19,
         "t07_buggy_accounting": {
             "reported_in_original_report": 34,
             "t07_empirically_verified_total": 33,
             "t07_discrepancy_ref": "DISCREPANCY-T07-BUGGY-COUNT-34",
             "active_cic_before_merge": 26,
             "merged_cic_duplicates_in_t18": 3,
-            "active_cic_after_merge_primary": 23,
+            "active_cic_after_merge": 23,
             "cic_mapped_1to1_buggy": 20,
             "cic_unmapped_active_buggy": sorted(meta["b_unmapped_cic_3"]),
             "cic_zero_var_dropped_in_t04_active_on_lycos": sorted(meta["l_unmapped_cic_zero_var_7"]),
-            "lycos_clean_counterpart_all_primary": 27,
+            "lycos_clean_counterpart_all": 27,
             "lycos_is_buggy_all_false": True,
         },
         "consistency_checks": {
@@ -1897,6 +2122,7 @@ def main() -> None:
 
     # ---- Step 5: Write CSV & JSON artifacts ----
     p_summary = OUT_RES_DIR / "t19_shortcut_share_summary.csv"
+    p_diff = OUT_RES_DIR / "t19_diff_cic_minus_lycos_uncertainty.csv"
     p_per_seed = OUT_RES_DIR / "t19_shortcut_share_per_seed.csv"
     p_bugtype = OUT_RES_DIR / "t19_shortcut_share_by_bug_type.csv"
     p_per_class = OUT_RES_DIR / "t19_shortcut_share_per_class.csv"
@@ -1905,6 +2131,7 @@ def main() -> None:
     p_audit = OUT_RES_DIR / "t19_sensitivity_and_audit.json"
 
     summary_df.to_csv(p_summary, index=False, encoding="utf-8")
+    diff_df.to_csv(p_diff, index=False, encoding="utf-8")
     per_seed_df.to_csv(p_per_seed, index=False, encoding="utf-8")
     bugtype_df.to_csv(p_bugtype, index=False, encoding="utf-8")
     per_class_df.to_csv(p_per_class, index=False, encoding="utf-8")
@@ -1935,11 +2162,12 @@ def main() -> None:
         "min_free_disk_gb": MIN_FREE_DISK_GB,
     }
 
-    # ---- Step 7: Write report, Jira comment draft, and run_config.json (with explicit formulas) ----
+    # ---- Step 7: Write report, Jira comment drafts, and run_config.json ----
     p_report = OUT_RES_DIR / "t19_report.md"
     p_report.write_text(
         _build_report_md(
             summary_df=summary_df,
+            diff_df=diff_df,
             bugtype_df=bugtype_df,
             per_class_df=per_class_df,
             pairs_df=pairs_df,
@@ -1956,21 +2184,29 @@ def main() -> None:
     from src.utils import get_git_commit
 
     commit_now = get_git_commit()
-    p_jira = OUT_RES_DIR / "jira_done_comment.md"
-    p_jira.write_text(
-        _build_jira_comment_md(
+    p_jira_part_a = OUT_RES_DIR / "jira_part_a_supplement_comment.md"
+    p_jira_part_a.write_text(
+        _build_jira_part_a_supplement_md(
             summary_df=summary_df,
+            diff_df=diff_df,
             audit=audit,
-            plot_records=plot_records,
-            dur_sec=dur_sec,
-            peak_ram_mb=peak_ram_mb,
-            disk_info=disk_info,
             commit_hash=commit_now,
         ),
         encoding="utf-8",
     )
 
-    artifact_paths = [p_summary, p_per_seed, p_bugtype, p_per_class, p_pairs, p_sum64, p_audit, p_report, p_jira]
+    artifact_paths = [
+        p_summary,
+        p_diff,
+        p_per_seed,
+        p_bugtype,
+        p_per_class,
+        p_pairs,
+        p_sum64,
+        p_audit,
+        p_report,
+        p_jira_part_a,
+    ]
     artifact_sha256 = {
         str(p.relative_to(PROJECT_ROOT)).replace("\\", "/"): sha256_file(p) for p in artifact_paths
     }
@@ -1978,14 +2214,17 @@ def main() -> None:
     formulas_spec = {
         "base_importance_convention_ref": "results/T17/shap_aggregation_convention.json + T18 signed duplicate merge",
         "global_feature_importance": "I_{m,d,s}(f) = mean_{i=1..20000, c=0..5}(|S_merged_{m,d,s}(i, f, c)|)",
-        "primary_full_cic": "Share_CIC_full(m, s) = 100 * sum_{f in B_cic_23} I_{m,CIC,s}(f) / sum_{f in F_CIC_67} I_{m,CIC,s}(f)",
-        "primary_full_lycos": "Share_LYCOS_counterpart_full(m, s) = 100 * sum_{f in L_counterpart_27} I_{m,LYCOS,s}(f) / sum_{f in F_LYCOS_73} I_{m,LYCOS,s}(f)  [lycos_is_buggy=False per T16 Part A.5]",
-        "matched_64_apples_to_apples": "Share_matched64(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{p in M_64} I_{m,d,s}(p_d)",
-        "mapped20_over_all": "Share_mapped20_all(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{f in F_d} I_{m,d,s}(f)",
-        "raw70_unmerged_cic_sensitivity": "Share_CIC_raw70(m, s) = 100 * sum_{f in B_raw_26} I_raw_{m,CIC,s}(f) / sum_{f in F_CIC_70} I_raw_{m,CIC,s}(f)",
+        "primary_matched_64": "Share_matched64(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{p in M_64} I_{m,d,s}(p_d)  [PRIMARY: symmetric 20/64 vs 20/64; lycos_is_buggy=False]",
+        "sensitivity_full_space_cic": "Share_CIC_full(m, s) = 100 * sum_{f in B_cic_23} I_{m,CIC,s}(f) / sum_{f in F_CIC_67} I_{m,CIC,s}(f)  [SENSITIVITY]",
+        "sensitivity_full_space_lycos": "Share_LYCOS_counterpart_full(m, s) = 100 * sum_{f in L_counterpart_27} I_{m,LYCOS,s}(f) / sum_{f in F_LYCOS_73} I_{m,LYCOS,s}(f)  [SENSITIVITY; lycos_is_buggy=False]",
+        "sensitivity_initwin_buggy_matched64": "Share_initwin_m64(m, d, s) = 100 * sum_{p in P_20 U InitWin_2} I_{m,d,s}(p_d) / sum_{p in M_64} I_{m,d,s}(p_d)  [SENSITIVITY, NOT PRIMARY]",
+        "sensitivity_initwin_buggy_full": "Share_initwin_full(m, d, s) = 100 * sum_{f in G_d U InitWin_2} I_{m,d,s}(f) / sum_{f in F_d} I_{m,d,s}(f)  [SENSITIVITY, NOT PRIMARY]",
+        "sensitivity_mapped20_over_all": "Share_mapped20_all(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{f in F_d} I_{m,d,s}(f)",
+        "sensitivity_raw70_unmerged": "Share_CIC_raw70(m, s) = 100 * sum_{f in B_raw_26} I_raw_{m,CIC,s}(f) / sum_{f in F_CIC_70} I_raw_{m,CIC,s}(f)",
         "per_class_share": "Share_class(m, d, s, c) = 100 * sum_{f in G_d} mean_i(|S_merged(i, f, c)|) / sum_{f in F_d} mean_i(|S_merged(i, f, c)|)",
-        "sample_bootstrap_ci": "B=1,000 resamples with replacement over N=20,000 test samples (seed 42), ratio of resampled sample sums sum_i u_i / sum_i v_i, 2.5th-97.5th percentile; kept separate from 5-seed mean +/- std",
-        "rank_shift_definition": "rank_shift_cic_to_lycos = rank_CIC - rank_LYCOS (positive = climbed in rank on LYCOS; negative = dropped in rank on LYCOS); computed on both full space (67/73) and symmetric Matched-64 space (1..64) using descending competition rank (method='min') and tie-aware average rank (method='average')",
+        "sample_bootstrap_ci": "B=1,000 resamples with replacement over N=20,000 SHAP test rows (seed 42), ratio sum_i u_i / sum_i v_i, 2.5th-97.5th percentile",
+        "across_seed_diff_uncertainty": "For LightGBM & CatBoost: diff_s = Share_CIC(s) - Share_LYCOS(s) across seeds 42..46, reporting mean +/- paired_std (ddof=1) and indep_std = sqrt(var_cic + var_lyc). XGBoost has 1 true GPU-deterministic realization (std=0 not used as evidence).",
+        "rank_shift_definition": "rank_shift_cic_to_lycos = rank_CIC - rank_LYCOS (positive = climbed on LYCOS; negative = dropped on LYCOS)",
         "share_shift_definition": "share_shift_pp_lycos_minus_cic = share_LYCOS_pct - share_CIC_pct",
     }
 
@@ -1994,6 +2233,7 @@ def main() -> None:
         ticket="SHOR-20/T19",
         seed=list(SEEDS),
         params={
+            "primary_share_definition": "primary_matched_64",
             "source_t17_sample_n": SAMPLE_N,
             "bootstrap_n": BOOTSTRAP_N,
             "bootstrap_seed": BOOTSTRAP_SEED,
@@ -2005,6 +2245,8 @@ def main() -> None:
             "lycos_clean_counterpart_features": sorted(meta["l_counterpart_all_27"]),
             "matched_64_buggy_pair_cic_names": sorted(meta["b_mapped_20_cic"]),
             "matched_64_buggy_pair_lycos_names": sorted(meta["b_mapped_20_lycos"]),
+            "sensitivity_initwin_features_cic": list(INIT_WIN_CIC),
+            "sensitivity_initwin_features_lycos": list(INIT_WIN_LYCOS),
             "formulas": formulas_spec,
         },
         extra={
@@ -2019,16 +2261,16 @@ def main() -> None:
         },
     )
 
-    # Sanitize python_executable to relative path (matching T16-T18 hygiene)
     cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
     cfg_data["python_executable"] = ".venv/Scripts/python.exe"
     cfg_path.write_text(json.dumps(cfg_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"[T19] Completed in {dur_sec:.2f}s | peak_ram={peak_ram_mb:.2f} MiB | plots={len(plot_records)}")
-    print(f"[T19] CIC Full (23/67): {cic_full_range} | LYCOS Clean Counterpart (27/73): {lyc_full_range}")
-    print(f"[T19] CIC Matched-64 (20/64): {cic_m64_range} | LYCOS Matched-64 (20/64): {lyc_m64_range}")
-    print(f"[T19] max_t18_err={max_t18_consistency_err:.2e} | max_decomp_err={max_decomp_sum_err:.2e}")
-    print(f"[T19] Disk: {disk_info['total_data_gb']:.3f}/{disk_info['max_total_data_gb']} GiB | D: free={disk_info['free_disk_d_gb']:.3f} GiB")
+    print(f"[T19-PartA] Completed in {dur_sec:.2f}s | peak_ram={peak_ram_mb:.2f} MiB | plots={len(plot_records)}")
+    print(f"[T19-PartA] PRIMARY Matched-64 (20/64): CIC {cic_m64_range} | LYCOS {lyc_m64_range}")
+    print(f"[T19-PartA] Sens Full-Space (23/67 vs 27/73): CIC {cic_full_range} | LYCOS {lyc_full_range}")
+    print(f"[T19-PartA] Sens Init_Win Buggy Matched-64 (22/64): CIC {_range_str('sensitivity_initwin_buggy_matched64','CIC-IDS2017')} | LYCOS {_range_str('sensitivity_initwin_buggy_matched64','LYCOS-IDS2017')}")
+    print(f"[T19-PartA] max_t18_err={max_t18_consistency_err:.2e} | max_decomp_err={max_decomp_sum_err:.2e}")
+    print(f"[T19-PartA] Disk: {disk_info['total_data_gb']:.3f}/{disk_info['max_total_data_gb']} GiB | D: free={disk_info['free_disk_d_gb']:.3f} GiB")
 
 
 if __name__ == "__main__":

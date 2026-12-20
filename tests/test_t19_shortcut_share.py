@@ -1,4 +1,4 @@
-"""Automated verification tests for T19 (SHOR-20): Shortcut SHAP share & cross-dataset rank shift."""
+"""Automated verification tests for T19 (SHOR-20): Shortcut SHAP share (incl. Part A) & cross-dataset rank shift."""
 
 from __future__ import annotations
 
@@ -13,7 +13,12 @@ from src.t03_clean import MAX_TOTAL_DATA_GB, MIN_FREE_DISK_GB, get_dir_size_byte
 from src.t06_sync_labels import TARGET_CLASSES
 from src.t17_treeshap import SEEDS
 from src.t18_shap_plots import PLOT_DPI
-from src.t19_shortcut_share import MODEL_ORDER, load_feature_sets_and_pairs
+from src.t19_shortcut_share import (
+    INIT_WIN_CIC,
+    INIT_WIN_LYCOS,
+    MODEL_ORDER,
+    load_feature_sets_and_pairs,
+)
 from src.utils import PROJECT_ROOT
 
 T17_RES = PROJECT_ROOT / "results/T17"
@@ -48,6 +53,7 @@ def _read_png_dimensions_and_dpi(path: Path) -> tuple[int, int, float, float]:
 def test_t19_artifacts_and_run_config_formulas() -> None:
     expected_files = [
         "t19_shortcut_share_summary.csv",
+        "t19_diff_cic_minus_lycos_uncertainty.csv",
         "t19_shortcut_share_per_seed.csv",
         "t19_shortcut_share_by_bug_type.csv",
         "t19_shortcut_share_per_class.csv",
@@ -55,7 +61,7 @@ def test_t19_artifacts_and_run_config_formulas() -> None:
         "t19_rank_shift_summary_across_models.csv",
         "t19_sensitivity_and_audit.json",
         "t19_report.md",
-        "jira_done_comment.md",
+        "jira_part_a_supplement_comment.md",
         "run_config.json",
     ]
     for name in expected_files:
@@ -66,6 +72,7 @@ def test_t19_artifacts_and_run_config_formulas() -> None:
     cfg_txt = json.dumps(cfg)
     assert "C:\\Users" not in cfg_txt
     assert "D:\\" not in str(cfg.get("python_executable", ""))
+    assert cfg["params"]["primary_share_definition"] == "primary_matched_64"
     assert cfg["params"]["plot_dpi"] == PLOT_DPI
     assert cfg["params"]["cic_merged_features"] == 67
     assert cfg["params"]["lycos_features"] == 73
@@ -74,19 +81,34 @@ def test_t19_artifacts_and_run_config_formulas() -> None:
     assert len(cfg["params"]["lycos_clean_counterpart_features"]) == 27
     formulas = cfg["params"]["formulas"]
     for req_key in [
-        "primary_full_cic",
-        "primary_full_lycos",
-        "matched_64_apples_to_apples",
-        "raw70_unmerged_cic_sensitivity",
+        "primary_matched_64",
+        "sensitivity_full_space_cic",
+        "sensitivity_full_space_lycos",
+        "sensitivity_initwin_buggy_matched64",
+        "sensitivity_initwin_buggy_full",
+        "sensitivity_raw70_unmerged",
         "rank_shift_definition",
         "sample_bootstrap_ci",
+        "across_seed_diff_uncertainty",
     ]:
         assert req_key in formulas and len(str(formulas[req_key])) > 10
 
     report_txt = (T19_RES / "t19_report.md").read_text(encoding="utf-8")
-    jira_txt = (T19_RES / "jira_done_comment.md").read_text(encoding="utf-8")
+    part_a_txt = (T19_RES / "jira_part_a_supplement_comment.md").read_text(encoding="utf-8")
     assert "-0.00%" not in report_txt
-    assert "-0.00%" not in jira_txt
+    assert "-0.00%" not in part_a_txt
+    # Part A.5 & A.6 compliance checks
+    assert "tỷ trọng đường tắt giảm khi sang LYCOS" not in report_txt
+    assert "DISCREPANCY-T19-INIT-WIN-T07-LABEL" in report_txt
+    assert "DISCREPANCY-T19-RQ2-UNREPRODUCED" in report_txt
+    assert "RQ2 báo cáo gốc (SYN Flag Count, Init_Win_bytes_backward nằm Top SHAP CIC) chưa được tái lập; chuyển T22 viết lại" in report_txt
+    assert "không đáng tin" in report_txt.lower()
+
+    # Part A.1: verify T07 mapping.csv was NOT modified (Init_Win still flag_buggy=False)
+    t07_map = pd.read_csv(PROJECT_ROOT / "results/T07/mapping.csv", keep_default_na=False)
+    for col in INIT_WIN_CIC:
+        r = t07_map[t07_map["cic_name"] == col].iloc[0]
+        assert str(r["flag_buggy"]).lower() == "false"
 
 
 def test_t19_ac1_independent_shortcut_share_verification() -> None:
@@ -94,6 +116,7 @@ def test_t19_ac1_independent_shortcut_share_verification() -> None:
     t18_all = pd.read_csv(T18_RES / "t18_merged_importance_all_seeds.csv", keep_default_na=False)
     t17_raw = pd.read_csv(T17_RES / "t17_global_importance_all_seeds.csv", keep_default_na=False)
     sum_df = pd.read_csv(T19_RES / "t19_shortcut_share_summary.csv", keep_default_na=False)
+    diff_df = pd.read_csv(T19_RES / "t19_diff_cic_minus_lycos_uncertainty.csv", keep_default_na=False)
     seed_df = pd.read_csv(T19_RES / "t19_shortcut_share_per_seed.csv", keep_default_na=False)
     bt_df = pd.read_csv(T19_RES / "t19_shortcut_share_by_bug_type.csv", keep_default_na=False)
     pc_df = pd.read_csv(T19_RES / "t19_shortcut_share_per_class.csv", keep_default_na=False)
@@ -101,21 +124,27 @@ def test_t19_ac1_independent_shortcut_share_verification() -> None:
 
     assert len(seed_df) == 30
     assert len(pc_df) == 36
+    assert len(diff_df) == 7 * 3
+    assert audit["primary_definition"] == "primary_matched_64"
+    assert audit["init_win_t07_audit"]["t07_kept_unchanged"] is True
     assert audit["consistency_checks"]["all_checks_pass"] is True
     assert audit["consistency_checks"]["max_abs_diff_vs_t18_csv"] < 1e-6
 
     # Strict T16 Part A.5 compliance: lycos_is_buggy must always be False
     assert not bool(sum_df["lycos_is_buggy"].astype(bool).any())
+    # Primary label strictly on primary_matched_64 only
+    assert set(sum_df.loc[sum_df["is_primary"].astype(bool), "share_definition"]) == {"primary_matched_64"}
 
-    # Independently recompute Primary Full, Matched-64, Mapped-20/All, and Raw-70 shares
+    # Independently recompute Primary Matched-64, Sensitivity Full-Space, Init_Win Buggy, Mapped-20/All, Raw-70
     for ds_name in ("CIC-IDS2017", "LYCOS-IDS2017"):
         is_cic = ds_name == "CIC-IDS2017"
-        primary_set = meta["b_cic_active_23"] if is_cic else meta["l_counterpart_all_27"]
+        full_set = meta["b_cic_active_23"] if is_cic else meta["l_counterpart_all_27"]
         mapped20_set = meta["b_mapped_20_cic"] if is_cic else meta["b_mapped_20_lycos"]
         mapped64_set = meta["mapped_64_cic"] if is_cic else meta["mapped_64_lycos"]
+        iw_set = set(INIT_WIN_CIC) if is_cic else set(INIT_WIN_LYCOS)
 
         for m in MODEL_ORDER:
-            p_vals, m64_vals, m20_vals, r70_vals = [], [], [], []
+            m64_vals, full_vals, iw_m64_vals, iw_full_vals, m20_vals, r70_vals = [], [], [], [], [], []
             for s in SEEDS:
                 sub = t18_all[
                     (t18_all["dataset"] == ds_name)
@@ -124,12 +153,11 @@ def test_t19_ac1_independent_shortcut_share_verification() -> None:
                 ]
                 tot = float(sub["mean_abs_shap"].sum())
                 tot64 = float(sub[sub["feature_name"].isin(mapped64_set)]["mean_abs_shap"].sum())
-                s_p = 100.0 * float(sub[sub["feature_name"].isin(primary_set)]["mean_abs_shap"].sum()) / tot
-                s_64 = 100.0 * float(sub[sub["feature_name"].isin(mapped20_set)]["mean_abs_shap"].sum()) / tot64
-                s_20 = 100.0 * float(sub[sub["feature_name"].isin(mapped20_set)]["mean_abs_shap"].sum()) / tot
-                p_vals.append(s_p)
-                m64_vals.append(s_64)
-                m20_vals.append(s_20)
+                m64_vals.append(100.0 * float(sub[sub["feature_name"].isin(mapped20_set)]["mean_abs_shap"].sum()) / tot64)
+                full_vals.append(100.0 * float(sub[sub["feature_name"].isin(full_set)]["mean_abs_shap"].sum()) / tot)
+                iw_m64_vals.append(100.0 * float(sub[sub["feature_name"].isin(mapped20_set | iw_set)]["mean_abs_shap"].sum()) / tot64)
+                iw_full_vals.append(100.0 * float(sub[sub["feature_name"].isin(full_set | iw_set)]["mean_abs_shap"].sum()) / tot)
+                m20_vals.append(100.0 * float(sub[sub["feature_name"].isin(mapped20_set)]["mean_abs_shap"].sum()) / tot)
 
                 if is_cic:
                     rsub = t17_raw[
@@ -137,14 +165,19 @@ def test_t19_ac1_independent_shortcut_share_verification() -> None:
                         & (t17_raw["model"] == m)
                         & (t17_raw["seed"].astype(int) == s)
                     ]
-                    s_r70 = (
+                    r70_vals.append(
                         100.0
                         * float(rsub[rsub["feature_name"].isin(meta["raw_cic_buggy_26"])]["mean_abs_shap"].sum())
                         / float(rsub["mean_abs_shap"].sum())
                     )
-                    r70_vals.append(s_r70)
 
-            for defn, vals in [("primary_full", p_vals), ("matched_64", m64_vals), ("mapped20_over_all", m20_vals)]:
+            for defn, vals in [
+                ("primary_matched_64", m64_vals),
+                ("sensitivity_full_space", full_vals),
+                ("sensitivity_initwin_buggy_matched64", iw_m64_vals),
+                ("sensitivity_initwin_buggy_full", iw_full_vals),
+                ("sensitivity_mapped20_over_all", m20_vals),
+            ]:
                 row = sum_df[
                     (sum_df["share_definition"] == defn)
                     & (sum_df["dataset"] == ds_name)
@@ -156,25 +189,36 @@ def test_t19_ac1_independent_shortcut_share_verification() -> None:
 
             if is_cic:
                 row_r = sum_df[
-                    (sum_df["share_definition"] == "raw70_unmerged_sensitivity")
+                    (sum_df["share_definition"] == "sensitivity_raw70_unmerged")
                     & (sum_df["dataset"] == ds_name)
                     & (sum_df["model"] == m)
                 ].iloc[0]
                 assert np.isclose(float(row_r["mean_5seed_pct"]), float(np.mean(r70_vals)), atol=1e-6)
 
-            # Bug-type + clean decomposition sums strictly to 100% and T07-buggy subset equals primary_full
             btsub = bt_df[(bt_df["dataset"] == ds_name) & (bt_df["model"] == m)]
             assert np.isclose(float(btsub["mean_5seed_share_pct"].sum()), 100.0, atol=1e-9)
             bug_sum = float(btsub[btsub["is_t07_buggy_group"].astype(bool)]["mean_5seed_share_pct"].sum())
-            assert np.isclose(bug_sum, float(np.mean(p_vals)), atol=1e-7)
+            assert np.isclose(bug_sum, float(np.mean(full_vals)), atol=1e-7)
 
-            # Per-class check
             pcsub = pc_df[(pc_df["dataset"] == ds_name) & (pc_df["model"] == m)]
             assert set(pcsub["class_name"]) == set(TARGET_CLASSES)
             assert ((pcsub["mean_5seed_pct"] >= 0.0) & (pcsub["mean_5seed_pct"] <= 100.0)).all()
             if m == "CatBoost":
                 bot_row = pcsub[pcsub["class_name"] == "Bot"].iloc[0]
                 assert bool(bot_row["class_shap_zero_all_seeds"]) is True
+
+    # Part A.4: verify uncertainty table for LGB & CB across-seed diff std > 0 and XGB n_effective_seeds == 1
+    for scen in ("primary_matched_64", "sensitivity_full_space", "sensitivity_initwin_buggy_matched64"):
+        for m in MODEL_ORDER:
+            r = diff_df[(diff_df["scenario"] == scen) & (diff_df["model"] == m)].iloc[0]
+            assert float(r["seed42_boot_ci_lo_pp"]) <= float(r["seed42_diff_pp"]) <= float(r["seed42_boot_ci_hi_pp"])
+            if m == "XGBoost":
+                assert int(r["n_effective_seeds"]) == 1
+                assert float(r["diff_5seed_paired_std_pp"]) == 0.0
+            else:
+                assert int(r["n_effective_seeds"]) == 5
+                assert float(r["diff_5seed_paired_std_pp"]) > 0.0
+                assert float(r["diff_5seed_indep_std_pp"]) > 0.0
 
 
 def test_t19_ac2_rank_shifts_and_300dpi_plots() -> None:
@@ -186,7 +230,6 @@ def test_t19_ac2_rank_shifts_and_300dpi_plots() -> None:
     assert int(sum64_df["cic_flag_buggy"].astype(bool).sum()) == 20
     assert not bool(pairs_df["lycos_is_buggy"].astype(bool).any())
 
-    # Exact rank shift & share shift arithmetic
     assert np.array_equal(
         pairs_df["rank_full_shift_cic_to_lycos"].to_numpy(dtype=int),
         pairs_df["rank_full_cic"].to_numpy(dtype=int) - pairs_df["rank_full_lycos"].to_numpy(dtype=int),
@@ -206,7 +249,6 @@ def test_t19_ac2_rank_shifts_and_300dpi_plots() -> None:
         assert np.isclose(float(sub["share64_cic_pct"].sum()), 100.0, atol=1e-9)
         assert np.isclose(float(sub["share64_lycos_pct"].sum()), 100.0, atol=1e-9)
 
-    # All 5 plots exist at 300 DPI print resolution
     expected_plots = [
         "shortcut_share_comparison.png",
         "rank_shift_slope_3models.png",
@@ -221,7 +263,6 @@ def test_t19_ac2_rank_shifts_and_300dpi_plots() -> None:
         assert dpi_x >= 299.0 and dpi_y >= 299.0, f"{fname} DPI too low: {dpi_x:.1f}x{dpi_y:.1f}"
         assert w >= 3500 and h >= 1500, f"{fname} dimensions too small: {w}x{h}"
 
-    # Disk budget compliance
     raw_b = get_dir_size_bytes(PROJECT_ROOT / "data/raw")
     proc_b = get_dir_size_bytes(PROJECT_ROOT / "data/processed")
     total_gb = (raw_b + proc_b) / (1024**3)

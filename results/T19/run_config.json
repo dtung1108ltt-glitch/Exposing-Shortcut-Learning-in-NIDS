@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T09:35:12+07:00",
+  "timestamp": "2026-12-20T09:46:31+07:00",
   "ticket": "SHOR-20/T19",
   "seed": [
     42,
@@ -8,7 +8,7 @@
     45,
     46
   ],
-  "git_commit": "37ead80",
+  "git_commit": "20cd506",
   "git_branch": "shor-20-shortcut-share",
   "python_version": "3.12.8",
   "python_executable": ".venv/Scripts/python.exe",
@@ -32,6 +32,7 @@
     "matplotlib": "3.11.2"
   },
   "params": {
+    "primary_share_definition": "primary_matched_64",
     "source_t17_sample_n": 20000,
     "bootstrap_n": 1000,
     "bootstrap_seed": 42,
@@ -137,29 +138,40 @@
       "pkt_len_var",
       "pkt_per_s"
     ],
+    "sensitivity_initwin_features_cic": [
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward"
+    ],
+    "sensitivity_initwin_features_lycos": [
+      "fwd_tcp_init_win_bytes",
+      "bwd_tcp_init_win_bytes"
+    ],
     "formulas": {
       "base_importance_convention_ref": "results/T17/shap_aggregation_convention.json + T18 signed duplicate merge",
       "global_feature_importance": "I_{m,d,s}(f) = mean_{i=1..20000, c=0..5}(|S_merged_{m,d,s}(i, f, c)|)",
-      "primary_full_cic": "Share_CIC_full(m, s) = 100 * sum_{f in B_cic_23} I_{m,CIC,s}(f) / sum_{f in F_CIC_67} I_{m,CIC,s}(f)",
-      "primary_full_lycos": "Share_LYCOS_counterpart_full(m, s) = 100 * sum_{f in L_counterpart_27} I_{m,LYCOS,s}(f) / sum_{f in F_LYCOS_73} I_{m,LYCOS,s}(f)  [lycos_is_buggy=False per T16 Part A.5]",
-      "matched_64_apples_to_apples": "Share_matched64(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{p in M_64} I_{m,d,s}(p_d)",
-      "mapped20_over_all": "Share_mapped20_all(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{f in F_d} I_{m,d,s}(f)",
-      "raw70_unmerged_cic_sensitivity": "Share_CIC_raw70(m, s) = 100 * sum_{f in B_raw_26} I_raw_{m,CIC,s}(f) / sum_{f in F_CIC_70} I_raw_{m,CIC,s}(f)",
+      "primary_matched_64": "Share_matched64(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{p in M_64} I_{m,d,s}(p_d)  [PRIMARY: symmetric 20/64 vs 20/64; lycos_is_buggy=False]",
+      "sensitivity_full_space_cic": "Share_CIC_full(m, s) = 100 * sum_{f in B_cic_23} I_{m,CIC,s}(f) / sum_{f in F_CIC_67} I_{m,CIC,s}(f)  [SENSITIVITY]",
+      "sensitivity_full_space_lycos": "Share_LYCOS_counterpart_full(m, s) = 100 * sum_{f in L_counterpart_27} I_{m,LYCOS,s}(f) / sum_{f in F_LYCOS_73} I_{m,LYCOS,s}(f)  [SENSITIVITY; lycos_is_buggy=False]",
+      "sensitivity_initwin_buggy_matched64": "Share_initwin_m64(m, d, s) = 100 * sum_{p in P_20 U InitWin_2} I_{m,d,s}(p_d) / sum_{p in M_64} I_{m,d,s}(p_d)  [SENSITIVITY, NOT PRIMARY]",
+      "sensitivity_initwin_buggy_full": "Share_initwin_full(m, d, s) = 100 * sum_{f in G_d U InitWin_2} I_{m,d,s}(f) / sum_{f in F_d} I_{m,d,s}(f)  [SENSITIVITY, NOT PRIMARY]",
+      "sensitivity_mapped20_over_all": "Share_mapped20_all(m, d, s) = 100 * sum_{p in P_20} I_{m,d,s}(p_d) / sum_{f in F_d} I_{m,d,s}(f)",
+      "sensitivity_raw70_unmerged": "Share_CIC_raw70(m, s) = 100 * sum_{f in B_raw_26} I_raw_{m,CIC,s}(f) / sum_{f in F_CIC_70} I_raw_{m,CIC,s}(f)",
       "per_class_share": "Share_class(m, d, s, c) = 100 * sum_{f in G_d} mean_i(|S_merged(i, f, c)|) / sum_{f in F_d} mean_i(|S_merged(i, f, c)|)",
-      "sample_bootstrap_ci": "B=1,000 resamples with replacement over N=20,000 test samples (seed 42), ratio of resampled sample sums sum_i u_i / sum_i v_i, 2.5th-97.5th percentile; kept separate from 5-seed mean +/- std",
-      "rank_shift_definition": "rank_shift_cic_to_lycos = rank_CIC - rank_LYCOS (positive = climbed in rank on LYCOS; negative = dropped in rank on LYCOS); computed on both full space (67/73) and symmetric Matched-64 space (1..64) using descending competition rank (method='min') and tie-aware average rank (method='average')",
+      "sample_bootstrap_ci": "B=1,000 resamples with replacement over N=20,000 SHAP test rows (seed 42), ratio sum_i u_i / sum_i v_i, 2.5th-97.5th percentile",
+      "across_seed_diff_uncertainty": "For LightGBM & CatBoost: diff_s = Share_CIC(s) - Share_LYCOS(s) across seeds 42..46, reporting mean +/- paired_std (ddof=1) and indep_std = sqrt(var_cic + var_lyc). XGBoost has 1 true GPU-deterministic realization (std=0 not used as evidence).",
+      "rank_shift_definition": "rank_shift_cic_to_lycos = rank_CIC - rank_LYCOS (positive = climbed on LYCOS; negative = dropped on LYCOS)",
       "share_shift_definition": "share_shift_pp_lycos_minus_cic = share_LYCOS_pct - share_CIC_pct"
     }
   },
   "extra": {
-    "dur_sec": 13.33,
-    "peak_ram_mb": 938.38,
+    "dur_sec": 15.27,
+    "peak_ram_mb": 939.05,
     "disk_info": {
       "raw_gb": 3.422,
       "processed_gb": 3.032,
       "total_data_gb": 6.455,
       "max_total_data_gb": 10.0,
-      "free_disk_d_gb": 22.724,
+      "free_disk_d_gb": 22.717,
       "min_free_disk_gb": 20.0
     },
     "max_t18_consistency_err": 2.220446049250313e-16,
@@ -168,8 +180,8 @@
     "plots": [
       {
         "path": "results/T19/plots/shortcut_share_comparison.png",
-        "sha256": "8374c3b8a092b6fb8754aa1bf36873eb18abf84e4286324b4d771b8a2b2932e2",
-        "size_bytes": 550939,
+        "sha256": "1604f94e45b3e89106a5269114fd36af3eefd1b2d641b5e1c81403581ee7d36e",
+        "size_bytes": 598563,
         "dpi": 300,
         "plot_type": "shortcut_share_comparison"
       },
@@ -203,15 +215,16 @@
       }
     ],
     "artifact_sha256": {
-      "results/T19/t19_shortcut_share_summary.csv": "b189e77a6a99f90c3e5fe4bf9fa43f77e5b905c94e2e74512cf84dc59e7cc1b2",
-      "results/T19/t19_shortcut_share_per_seed.csv": "01785f18876aae9fede2db54686c2c244f1d864a2018d2e323d0d4cc09d240c1",
+      "results/T19/t19_shortcut_share_summary.csv": "69757a92fb6d91108cf585f71018e5456895ed7084e394fb07be137dbbc6a30f",
+      "results/T19/t19_diff_cic_minus_lycos_uncertainty.csv": "b965616e9ccd9c3381fadb155d44547bcc944a33ae1bf6018d0bf1537f0384f6",
+      "results/T19/t19_shortcut_share_per_seed.csv": "f09bd14e5f0446237f308506ac3cd95d944345aca27d6bf35f722e649ae7ae4e",
       "results/T19/t19_shortcut_share_by_bug_type.csv": "e2bb355341d86350055869fc995a705b5333fee29e0cf7ba657ef9dbaf9898cd",
       "results/T19/t19_shortcut_share_per_class.csv": "7b44129d2300657fa16025ff435304290a5e326a2708a7eef38268f27d7e8789",
       "results/T19/t19_rank_shift_64pairs.csv": "197dc1e97b2abe1e2d422c55c021c05d5a92999e6536c8301af3972e3e36d818",
       "results/T19/t19_rank_shift_summary_across_models.csv": "c67fbe2819ff7b5f0a5eeb0bd08167e96564fbfa7818aa79787f5b2096b8a227",
-      "results/T19/t19_sensitivity_and_audit.json": "7e26295f67cf3fd36fa862a5cc4d4e65a756b10a0c1f0db6d1eaad3c57c16700",
-      "results/T19/t19_report.md": "3e0d122b6ad88aac85a034352f398e1eb5c794515d55669e9b392b508c998e40",
-      "results/T19/jira_done_comment.md": "e9df6ce4600df390525c9e017f5c4c7301049f443caf824ec7ddac92f78bf661"
+      "results/T19/t19_sensitivity_and_audit.json": "278a7067f0b4382cd0c41c4026f05192c4b3ae482bc35be0cead5a8de0b5073c",
+      "results/T19/t19_report.md": "4ee869e77308d571b2c6775cbbcf0358d1a53d3ad9be38c11bfa0083eb732bef",
+      "results/T19/jira_part_a_supplement_comment.md": "ca1edb49bc47302646fe00837bf2de64687537060e297c7131ea5ad883e74d15"
     }
   }
 }
