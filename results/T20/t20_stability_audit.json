@@ -1,0 +1,9 @@
+{
+  "n_models_trained": 134,
+  "n_total_evaluations": 222,
+  "n_k0_reused_evals": 21,
+  "total_nan_inf": 0,
+  "all_completed_rounds": true,
+  "max_consistency_diff": 3.3306690738754696e-16,
+  "models_with_extreme_leaves_gt50": []
+}

@@ -1,0 +1,193 @@
+model,importance_source,cic_name,lycos_name,flag_buggy_t07,bug_type_t07,train_imp_mean_5seed,train_imp_std_5seed,train_imp_share64_pct,rank_all64_train,rank_within_group_train,group_name
+XGBoost,T10_train_total_gain,Bwd Packet Length Std,bwd_pkt_len_std,False,none,0.25438053667246785,0.0,28.587109667958178,1,1,clean_44
+XGBoost,T10_train_total_gain,Bwd Packets/s,bwd_pkt_per_s,False,none,0.14828696126961483,0.0,16.664386668862438,2,2,clean_44
+XGBoost,T10_train_total_gain,Init_Win_bytes_backward,bwd_tcp_init_win_bytes,False,none,0.0906812511617895,0.0,10.1906966063505,3,3,clean_44
+XGBoost,T10_train_total_gain,PSH Flag Count,flag_psh,False,none,0.0802988155560279,0.0,9.023925637294104,4,4,clean_44
+XGBoost,T10_train_total_gain,Fwd Header Length,fwd_pkt_hdr_len_tot,True,negative_value_bug,0.06756371298633772,0.0,7.59276357373898,5,1,buggy_20
+XGBoost,T10_train_total_gain,Init_Win_bytes_forward,fwd_tcp_init_win_bytes,False,none,0.04937515762155611,0.0,5.548746237679097,6,5,clean_44
+XGBoost,T10_train_total_gain,Flow IAT Min,iat_min,True,negative_value_bug,0.04743234230864686,0.0,5.330413989696477,7,2,buggy_20
+XGBoost,T10_train_total_gain,Fwd Packet Length Mean,fwd_pkt_len_mean,False,none,0.02202757287026236,0.0,2.475443481636796,8,6,clean_44
+XGBoost,T10_train_total_gain,Max Packet Length,pkt_len_max,False,none,0.021632698579376396,0.0,2.431067780546312,9,7,clean_44
+XGBoost,T10_train_total_gain,Bwd Header Length,bwd_pkt_hdr_len_tot,True,negative_value_bug,0.01537751640011568,0.0,1.7281147115313522,10,3,buggy_20
+XGBoost,T10_train_total_gain,Bwd IAT Min,bwd_iat_min,False,none,0.013188555402429159,1.939479807224432e-18,1.482120780870224,11,8,clean_44
+XGBoost,T10_train_total_gain,Min Packet Length,pkt_len_min,False,none,0.010394454407985336,0.0,1.1681216337799676,12,9,clean_44
+XGBoost,T10_train_total_gain,Bwd Packet Length Max,bwd_pkt_len_max,False,none,0.006183591411151935,0.0,0.6949077477576411,13,10,clean_44
+XGBoost,T10_train_total_gain,FIN Flag Count,flag_fin,False,none,0.00610303087450611,0.0,0.68585441008437,14,11,clean_44
+XGBoost,T10_train_total_gain,Bwd Packet Length Mean,bwd_pkt_len_mean,False,none,0.005679088978347421,0.0,0.638212111515219,15,12,clean_44
+XGBoost,T10_train_total_gain,Fwd IAT Min,fwd_iat_min,True,negative_value_bug,0.005513621901105027,0.0,0.6196170352352467,16,4,buggy_20
+XGBoost,T10_train_total_gain,Flow Duration,flow_duration,True,negative_value_bug,0.005155727774573965,0.0,0.5793971395683275,17,5,buggy_20
+XGBoost,T10_train_total_gain,Flow Bytes/s,bytes_per_s,True,negative_value_bug,0.004102952085163317,0.0,0.4610869320240574,18,6,buggy_20
+XGBoost,T10_train_total_gain,Flow IAT Mean,iat_mean,True,negative_value_bug,0.0039380310292354385,0.0,0.44255321724368446,19,7,buggy_20
+XGBoost,T10_train_total_gain,Bwd IAT Std,bwd_iat_std,False,none,0.0031278638740981747,4.84869951806108e-19,0.3515071898382656,20,13,clean_44
+XGBoost,T10_train_total_gain,Total Length of Bwd Packets,bwd_pkt_len_tot,False,none,0.002988276714313483,0.0,0.3358204808738071,21,14,clean_44
+XGBoost,T10_train_total_gain,Bwd Packet Length Min,bwd_pkt_len_min,False,none,0.002553833520901687,0.0,0.2869980537454616,22,15,clean_44
+XGBoost,T10_train_total_gain,Packet Length Std,pkt_len_std,True,off_by_one_pkt_len,0.002214891581579374,0.0,0.24890799183576012,23,8,buggy_20
+XGBoost,T10_train_total_gain,Fwd IAT Mean,fwd_iat_mean,False,none,0.001952218460418374,0.0,0.21938896722924,24,16,clean_44
+XGBoost,T10_train_total_gain,min_seg_size_forward,fwd_pkt_hdr_len_min,True,negative_value_bug,0.0018402825076166425,2.42434975903054e-19,0.2068096818782911,25,9,buggy_20
+XGBoost,T10_train_total_gain,Fwd IAT Total,fwd_iat_tot,False,none,0.0017756610886142572,0.0,0.1995475712778294,26,17,clean_44
+XGBoost,T10_train_total_gain,Packet Length Mean,pkt_len_mean,True,off_by_one_pkt_len,0.0016354588066403268,0.0,0.18379173530501958,27,10,buggy_20
+XGBoost,T10_train_total_gain,Fwd Packet Length Max,fwd_pkt_len_max,False,none,0.001605220557907256,0.0,0.180393581719817,28,18,clean_44
+XGBoost,T10_train_total_gain,Fwd PSH Flags,fwd_flag_psh,False,none,0.0013930252299008197,0.0,0.15654721677343433,29,19,clean_44
+XGBoost,T10_train_total_gain,Idle Max,idle_max,False,none,0.0012070003596911484,0.0,0.1356418698659438,30,20,clean_44
+XGBoost,T10_train_total_gain,Idle Min,idle_min,False,none,0.0009678309227982736,1.21217487951527e-19,0.10876417312421656,31,21,clean_44
+XGBoost,T10_train_total_gain,Fwd Packet Length Min,fwd_pkt_len_min,False,none,0.0009254607771201565,1.21217487951527e-19,0.10400264530848101,32,22,clean_44
+XGBoost,T10_train_total_gain,Total Length of Fwd Packets,fwd_pkt_len_tot,False,none,0.0009064306111010596,0.0,0.10186404834621485,33,23,clean_44
+XGBoost,T10_train_total_gain,Total Backward Packets,bwd_pkt_cnt,False,none,0.0008763673764492257,1.21217487951527e-19,0.09848556272303173,34,24,clean_44
+XGBoost,T10_train_total_gain,Flow IAT Std,iat_std,False,none,0.0008194775084275502,1.21217487951527e-19,0.09209231850157898,35,25,clean_44
+XGBoost,T10_train_total_gain,Fwd Packet Length Std,fwd_pkt_len_std,False,none,0.0007623216416213381,0.0,0.085669181519758,36,26,clean_44
+XGBoost,T10_train_total_gain,Flow Packets/s,pkt_per_s,True,negative_value_bug,0.0007573917296244376,0.0,0.08511516140189718,37,11,buggy_20
+XGBoost,T10_train_total_gain,act_data_pkt_fwd,fwd_non_empty_pkt_cnt,False,none,0.0006211025250080524,0.0,0.06979907436987749,38,27,clean_44
+XGBoost,T10_train_total_gain,Down/Up Ratio,down_up_ratio,True,truncation_bug,0.0004939139960686323,0.0,0.05550571500811543,39,12,buggy_20
+XGBoost,T10_train_total_gain,Fwd IAT Std,fwd_iat_std,False,none,0.0004922224948692645,0.0,0.055315625267279366,40,28,clean_44
+XGBoost,T10_train_total_gain,Fwd Packets/s,fwd_pkt_per_s,False,none,0.0004332332778094738,0.0,0.048686457645518696,41,29,clean_44
+XGBoost,T10_train_total_gain,Flow IAT Max,iat_max,True,negative_value_bug,0.0003130133063134026,0.0,0.035176219974064955,42,13,buggy_20
+XGBoost,T10_train_total_gain,Total Fwd Packets,fwd_pkt_cnt,False,none,0.00030751568708917436,0.0,0.034558401308645424,43,30,clean_44
+XGBoost,T10_train_total_gain,Idle Mean,idle_mean,False,none,0.00028884821584133886,0.0,0.03246056373519758,44,31,clean_44
+XGBoost,T10_train_total_gain,Bwd IAT Mean,bwd_iat_mean,False,none,0.0002649312551878432,0.0,0.029772792154598816,45,32,clean_44
+XGBoost,T10_train_total_gain,Bwd IAT Max,bwd_iat_max,False,none,0.0002188169249816266,0.0,0.02459049545802836,46,33,clean_44
+XGBoost,T10_train_total_gain,ACK Flag Count,flag_ack,False,none,0.00016473999127905123,0.0,0.018513366859731234,47,34,clean_44
+XGBoost,T10_train_total_gain,Active Min,active_min,False,none,0.00014237664108595843,0.0,0.01600018895360847,48,35,clean_44
+XGBoost,T10_train_total_gain,Fwd IAT Max,fwd_iat_max,False,none,0.00011202542486313279,1.5152185993940876e-20,0.012589340159642007,49,36,clean_44
+XGBoost,T10_train_total_gain,Bwd IAT Total,bwd_iat_tot,False,none,0.00010771594343895364,0.0,0.012105043602615474,50,37,clean_44
+XGBoost,T10_train_total_gain,Active Mean,active_mean,False,none,9.151971201502153e-05,0.0,0.010284922260078464,51,38,clean_44
+XGBoost,T10_train_total_gain,Packet Length Variance,pkt_len_var,True,off_by_one_pkt_len,5.9415216601309025e-05,0.0,0.006677041157099437,52,14,buggy_20
+XGBoost,T10_train_total_gain,Protocol,ip_prot,False,none,3.925623449770343e-05,0.0,0.004411588620012498,53,39,clean_44
+XGBoost,T10_train_total_gain,Active Max,active_max,False,none,3.376032583113514e-05,0.0,0.0037939621858857314,54,40,clean_44
+XGBoost,T10_train_total_gain,Active Std,active_std,False,none,3.0157294117868525e-05,3.788046498485219e-21,0.003389055961252265,55,41,clean_44
+XGBoost,T10_train_total_gain,Idle Std,idle_std,False,none,4.297874194851566e-06,0.0,0.0004829921445818185,56,42,clean_44
+XGBoost,T10_train_total_gain,Subflow Bwd Bytes,bwd_subflow_bytes_mean,True,subflow_equals_total,3.190383865063388e-09,4.624080198346215e-25,3.585331434019361e-07,57,15,buggy_20
+XGBoost,T10_train_total_gain,CWE Flag Count,flag_cwr,True,flag_misassignment,0.0,0.0,0.0,58,16,buggy_20
+XGBoost,T10_train_total_gain,ECE Flag Count,flag_ece,False,none,0.0,0.0,0.0,59,43,clean_44
+XGBoost,T10_train_total_gain,RST Flag Count,flag_rst,False,none,0.0,0.0,0.0,60,44,clean_44
+XGBoost,T10_train_total_gain,SYN Flag Count,flag_SYN,True,flag_misassignment,0.0,0.0,0.0,61,17,buggy_20
+XGBoost,T10_train_total_gain,Subflow Bwd Packets,bwd_subflow_pkt_mean,True,subflow_equals_total,0.0,0.0,0.0,62,18,buggy_20
+XGBoost,T10_train_total_gain,Subflow Fwd Bytes,fwd_subflow_bytes_mean,True,subflow_equals_total,0.0,0.0,0.0,63,19,buggy_20
+XGBoost,T10_train_total_gain,Subflow Fwd Packets,fwd_subflow_pkt_mean,True,subflow_equals_total,0.0,0.0,0.0,64,20,buggy_20
+LightGBM,T11_train_gain,Bwd Packets/s,bwd_pkt_per_s,False,none,0.22517722263139053,0.002049497859382026,23.633028816095408,1,1,clean_44
+LightGBM,T11_train_gain,Bwd Packet Length Std,bwd_pkt_len_std,False,none,0.16958412017297217,0.0016196089832507304,17.798365003198764,2,2,clean_44
+LightGBM,T11_train_gain,Init_Win_bytes_backward,bwd_tcp_init_win_bytes,False,none,0.12996692083613975,0.0007087114558974266,13.640420418044101,3,3,clean_44
+LightGBM,T11_train_gain,Min Packet Length,pkt_len_min,False,none,0.12364359283567232,0.00012101021524722917,12.97676806856425,4,4,clean_44
+LightGBM,T11_train_gain,Init_Win_bytes_forward,fwd_tcp_init_win_bytes,False,none,0.05037501136099386,0.0005691022176276513,5.287009410602524,5,5,clean_44
+LightGBM,T11_train_gain,Bwd Packet Length Min,bwd_pkt_len_min,False,none,0.04493051671585582,0.0012370878453567223,4.715593272975435,6,6,clean_44
+LightGBM,T11_train_gain,Fwd Header Length,fwd_pkt_hdr_len_tot,True,negative_value_bug,0.0355466546875088,0.00020602955936832975,3.730728644436965,7,1,buggy_20
+LightGBM,T11_train_gain,PSH Flag Count,flag_psh,False,none,0.034991327390448745,0.0001906522701390273,3.672445369332945,8,7,clean_44
+LightGBM,T11_train_gain,Fwd Packet Length Max,fwd_pkt_len_max,False,none,0.021492971851733232,9.876352139489903e-05,2.25575223452787,9,8,clean_44
+LightGBM,T11_train_gain,Total Fwd Packets,fwd_pkt_cnt,False,none,0.015291588472124132,0.0007747488941515431,1.6048983408822066,10,9,clean_44
+LightGBM,T11_train_gain,Flow Bytes/s,bytes_per_s,True,negative_value_bug,0.014691486791079827,0.00014588156238525078,1.5419158591064044,11,2,buggy_20
+LightGBM,T11_train_gain,min_seg_size_forward,fwd_pkt_hdr_len_min,True,negative_value_bug,0.011147348716997123,9.694037975592015e-05,1.1699478764915359,12,3,buggy_20
+LightGBM,T11_train_gain,FIN Flag Count,flag_fin,False,none,0.010949096425785195,0.00014057931000252446,1.1491407004534067,13,10,clean_44
+LightGBM,T11_train_gain,Fwd IAT Min,fwd_iat_min,True,negative_value_bug,0.006672987704806755,0.0004327651017802724,0.700350190282363,14,4,buggy_20
+LightGBM,T11_train_gain,Flow IAT Min,iat_min,True,negative_value_bug,0.0064323552258381475,0.00010143975626222267,0.6750950856892008,15,5,buggy_20
+LightGBM,T11_train_gain,Flow IAT Mean,iat_mean,True,negative_value_bug,0.004501630785756584,0.00044354032026267594,0.47245973121073925,16,6,buggy_20
+LightGBM,T11_train_gain,Total Backward Packets,bwd_pkt_cnt,False,none,0.004475399291593671,0.0001304393222724746,0.4697066567647675,17,11,clean_44
+LightGBM,T11_train_gain,Bwd Packet Length Mean,bwd_pkt_len_mean,False,none,0.004319771362178914,0.0002709610417565777,0.45337303608382973,18,12,clean_44
+LightGBM,T11_train_gain,Fwd IAT Total,fwd_iat_tot,False,none,0.0041288747624300265,0.0009289904334197418,0.43333786205494834,19,13,clean_44
+LightGBM,T11_train_gain,Fwd IAT Mean,fwd_iat_mean,False,none,0.0033184497757911035,5.549305501991926e-05,0.34828131486645203,20,14,clean_44
+LightGBM,T11_train_gain,Fwd Packet Length Std,fwd_pkt_len_std,False,none,0.003245962359022983,0.00025246646523447184,0.34067354180101367,21,15,clean_44
+LightGBM,T11_train_gain,Active Min,active_min,False,none,0.0025212538352105984,0.00011103793368422763,0.26461319597036714,22,16,clean_44
+LightGBM,T11_train_gain,Packet Length Std,pkt_len_std,True,off_by_one_pkt_len,0.00233047045351435,0.00019494435466229813,0.24458990451765952,23,7,buggy_20
+LightGBM,T11_train_gain,Down/Up Ratio,down_up_ratio,True,truncation_bug,0.002056837756662281,7.462085731699855e-05,0.21587132750458043,24,8,buggy_20
+LightGBM,T11_train_gain,Total Length of Fwd Packets,fwd_pkt_len_tot,False,none,0.001863393684470191,0.00012562813778158174,0.19556878855772514,25,17,clean_44
+LightGBM,T11_train_gain,Flow Packets/s,pkt_per_s,True,negative_value_bug,0.001695409950397992,0.0003008159141001153,0.17793838890374986,26,9,buggy_20
+LightGBM,T11_train_gain,act_data_pkt_fwd,fwd_non_empty_pkt_cnt,False,none,0.001325978303026581,7.617288632577528e-05,0.13916542303322646,27,18,clean_44
+LightGBM,T11_train_gain,Total Length of Bwd Packets,bwd_pkt_len_tot,False,none,0.0012786211232544025,0.00013925841026797545,0.13419514415188066,28,19,clean_44
+LightGBM,T11_train_gain,Fwd PSH Flags,fwd_flag_psh,False,none,0.0012123337997452504,4.066652857294141e-05,0.12723808957803476,29,20,clean_44
+LightGBM,T11_train_gain,Packet Length Mean,pkt_len_mean,True,off_by_one_pkt_len,0.0011654217018146396,7.400733815599878e-05,0.12231452337865727,30,10,buggy_20
+LightGBM,T11_train_gain,Fwd Packet Length Min,fwd_pkt_len_min,False,none,0.0011578996759157368,0.00010584096481238705,0.1215250640685778,31,21,clean_44
+LightGBM,T11_train_gain,Bwd IAT Min,bwd_iat_min,False,none,0.001079944559766609,0.00010586498538106418,0.11334343945848024,32,22,clean_44
+LightGBM,T11_train_gain,Active Std,active_std,False,none,0.000988663196733228,5.7015467600360656e-05,0.10376318503607035,33,23,clean_44
+LightGBM,T11_train_gain,Flow Duration,flow_duration,True,negative_value_bug,0.0009194076955070438,0.00032106036747101186,0.09649461125660416,34,11,buggy_20
+LightGBM,T11_train_gain,Bwd IAT Total,bwd_iat_tot,False,none,0.0008653007736647265,0.0001373129748314759,0.0908159265827865,35,24,clean_44
+LightGBM,T11_train_gain,Flow IAT Max,iat_max,True,negative_value_bug,0.0008239368344021986,0.00030635253811435757,0.08647465637297148,36,12,buggy_20
+LightGBM,T11_train_gain,Bwd Packet Length Max,bwd_pkt_len_max,False,none,0.0007262806578693254,0.00022534726790062273,0.07622534604264074,37,25,clean_44
+LightGBM,T11_train_gain,Fwd Packets/s,fwd_pkt_per_s,False,none,0.0006868457768498217,0.00025214730765905414,0.07208653631489653,38,26,clean_44
+LightGBM,T11_train_gain,Active Max,active_max,False,none,0.0006731912172168279,3.339111146445733e-05,0.07065344908916994,39,27,clean_44
+LightGBM,T11_train_gain,Bwd Header Length,bwd_pkt_hdr_len_tot,True,negative_value_bug,0.0006482598067140394,2.1947610465742232e-05,0.06803682234534152,40,13,buggy_20
+LightGBM,T11_train_gain,Max Packet Length,pkt_len_max,False,none,0.0006172104873304524,9.962818723089064e-05,0.06477810260833838,41,28,clean_44
+LightGBM,T11_train_gain,Flow IAT Std,iat_std,False,none,0.0005995174176935544,0.00017646101725178582,0.06292116157457103,42,29,clean_44
+LightGBM,T11_train_gain,Fwd Packet Length Mean,fwd_pkt_len_mean,False,none,0.0005612200147495183,3.734527068086307e-05,0.05890173360232173,43,30,clean_44
+LightGBM,T11_train_gain,Idle Mean,idle_mean,False,none,0.0003688092736027958,0.00022968437190565213,0.03870764586596795,44,31,clean_44
+LightGBM,T11_train_gain,Fwd IAT Std,fwd_iat_std,False,none,0.00035793830633496366,7.270917944782129e-05,0.037566705056337,45,32,clean_44
+LightGBM,T11_train_gain,Idle Min,idle_min,False,none,0.00027997696037734414,1.023603643074303e-05,0.029384426609044532,46,33,clean_44
+LightGBM,T11_train_gain,Fwd IAT Max,fwd_iat_max,False,none,0.0002511954484497287,2.8120506386755257e-05,0.026363720105929026,47,34,clean_44
+LightGBM,T11_train_gain,Idle Std,idle_std,False,none,0.00023161801663169963,7.856884480709263e-05,0.024309009576622916,48,35,clean_44
+LightGBM,T11_train_gain,Bwd IAT Mean,bwd_iat_mean,False,none,0.0001706457781330316,3.845474439013243e-05,0.017909789208852073,49,36,clean_44
+LightGBM,T11_train_gain,Bwd IAT Std,bwd_iat_std,False,none,0.0001485216246425892,2.1041862422677395e-05,0.015587792557231354,50,37,clean_44
+LightGBM,T11_train_gain,ACK Flag Count,flag_ack,False,none,0.00014726204033158226,3.215136433732216e-05,0.015455595383953939,51,38,clean_44
+LightGBM,T11_train_gain,Bwd IAT Max,bwd_iat_max,False,none,0.00010542642226920894,8.537516634258204e-05,0.011064821061163257,52,39,clean_44
+LightGBM,T11_train_gain,Active Mean,active_mean,False,none,3.158971664040455e-05,5.622355662422808e-06,0.0033154360593436686,53,40,clean_44
+LightGBM,T11_train_gain,Protocol,ip_prot,False,none,2.110320464980013e-05,1.6327378324126555e-05,0.002214844990859035,54,41,clean_44
+LightGBM,T11_train_gain,Idle Max,idle_max,False,none,1.251045869833528e-05,1.126647190538426e-05,0.001313010381180148,55,42,clean_44
+LightGBM,T11_train_gain,Packet Length Variance,pkt_len_var,True,off_by_one_pkt_len,9.049094185494916e-09,2.0234389733564724e-08,9.497297335239014e-07,56,14,buggy_20
+LightGBM,T11_train_gain,CWE Flag Count,flag_cwr,True,flag_misassignment,0.0,0.0,0.0,57,15,buggy_20
+LightGBM,T11_train_gain,ECE Flag Count,flag_ece,False,none,0.0,0.0,0.0,58,43,clean_44
+LightGBM,T11_train_gain,RST Flag Count,flag_rst,False,none,0.0,0.0,0.0,59,44,clean_44
+LightGBM,T11_train_gain,SYN Flag Count,flag_SYN,True,flag_misassignment,0.0,0.0,0.0,60,16,buggy_20
+LightGBM,T11_train_gain,Subflow Bwd Bytes,bwd_subflow_bytes_mean,True,subflow_equals_total,0.0,0.0,0.0,61,17,buggy_20
+LightGBM,T11_train_gain,Subflow Bwd Packets,bwd_subflow_pkt_mean,True,subflow_equals_total,0.0,0.0,0.0,62,18,buggy_20
+LightGBM,T11_train_gain,Subflow Fwd Bytes,fwd_subflow_bytes_mean,True,subflow_equals_total,0.0,0.0,0.0,63,19,buggy_20
+LightGBM,T11_train_gain,Subflow Fwd Packets,fwd_subflow_pkt_mean,True,subflow_equals_total,0.0,0.0,0.0,64,20,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Init_Win_bytes_forward,fwd_tcp_init_win_bytes,False,none,0.11039464765138081,0.009400738168747674,11.905995672744794,1,1,clean_44
+CatBoost,T12_train_PredictionValuesChange,min_seg_size_forward,fwd_pkt_hdr_len_min,True,negative_value_bug,0.09963848774397509,0.010624244111086461,10.745950362239002,2,1,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Init_Win_bytes_backward,bwd_tcp_init_win_bytes,False,none,0.07837142340324643,0.008316466127200866,8.452310395088535,3,2,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd Header Length,fwd_pkt_hdr_len_tot,True,negative_value_bug,0.056905568419164373,0.008377855995909863,6.137230977838802,4,2,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Fwd IAT Min,fwd_iat_min,True,negative_value_bug,0.05064514647670133,0.0013144838353778398,5.462048275214458,5,3,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Flow Bytes/s,bytes_per_s,True,negative_value_bug,0.0446261237383566,0.005917404828500566,4.812900330078654,6,4,buggy_20
+CatBoost,T12_train_PredictionValuesChange,PSH Flag Count,flag_psh,False,none,0.033219708375424914,0.006641870026701873,3.58272536379354,7,3,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd Packets/s,bwd_pkt_per_s,False,none,0.028889234038414636,0.004958335344474666,3.1156863377694206,8,4,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd Packet Length Mean,bwd_pkt_len_mean,False,none,0.026685964626812265,0.002175225918150435,2.878065070447946,9,5,clean_44
+CatBoost,T12_train_PredictionValuesChange,Flow IAT Min,iat_min,True,negative_value_bug,0.024736901646807186,0.003296899018772513,2.6678598123168715,10,5,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Bwd Header Length,bwd_pkt_hdr_len_tot,True,negative_value_bug,0.023571661039423427,0.014541661279083701,2.542189320817784,11,6,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Flow Duration,flow_duration,True,negative_value_bug,0.023077914701403558,0.003140786125639361,2.488939078265607,12,7,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Bwd Packet Length Std,bwd_pkt_len_std,False,none,0.02268705572708537,0.0013965459386948284,2.446785175373671,13,6,clean_44
+CatBoost,T12_train_PredictionValuesChange,Packet Length Mean,pkt_len_mean,True,off_by_one_pkt_len,0.019606396604568744,0.0075480604112269575,2.1145379608373966,14,8,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Fwd Packet Length Max,fwd_pkt_len_max,False,none,0.019041288992012066,0.0026518537854814087,2.053591448185968,15,7,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd IAT Mean,fwd_iat_mean,False,none,0.01738073171092593,0.0029933447384291826,1.8745013543854905,16,8,clean_44
+CatBoost,T12_train_PredictionValuesChange,Total Length of Bwd Packets,bwd_pkt_len_tot,False,none,0.015220667912692156,0.0061728847986999135,1.6415397862138263,17,9,clean_44
+CatBoost,T12_train_PredictionValuesChange,Flow IAT Std,iat_std,False,none,0.013010059726140883,0.003925298662574851,1.4031270364731965,18,10,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd Packets/s,fwd_pkt_per_s,False,none,0.012466261027022457,0.002404554670108983,1.3444786771886579,19,11,clean_44
+CatBoost,T12_train_PredictionValuesChange,Max Packet Length,pkt_len_max,False,none,0.012187088263078192,0.004285768002183187,1.3143700642243312,20,12,clean_44
+CatBoost,T12_train_PredictionValuesChange,Flow IAT Max,iat_max,True,negative_value_bug,0.011872193674614036,0.0016160184794036065,1.2804088741903314,21,9,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Fwd Packet Length Std,fwd_pkt_len_std,False,none,0.011596531217625747,0.0018859430485615662,1.2506788456983233,22,13,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd Packet Length Mean,fwd_pkt_len_mean,False,none,0.010969160997535853,0.0041603797190621124,1.1830173486555744,23,14,clean_44
+CatBoost,T12_train_PredictionValuesChange,Idle Min,idle_min,False,none,0.010442626456604308,0.001291373780789655,1.1262309183416837,24,15,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd IAT Total,fwd_iat_tot,False,none,0.010267366633456723,0.00481157304381922,1.1073292529041467,25,16,clean_44
+CatBoost,T12_train_PredictionValuesChange,Flow IAT Mean,iat_mean,True,negative_value_bug,0.009332078803626196,0.002399059886539551,1.0064590287434754,26,10,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Flow Packets/s,pkt_per_s,True,negative_value_bug,0.008678523933108185,0.003358687961703896,0.935973533062006,27,11,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Bwd IAT Min,bwd_iat_min,False,none,0.00787047639839546,0.004311823924797731,0.8488260974178156,28,17,clean_44
+CatBoost,T12_train_PredictionValuesChange,Total Length of Fwd Packets,fwd_pkt_len_tot,False,none,0.007447679411278535,0.004083755848766895,0.8032276992512656,29,18,clean_44
+CatBoost,T12_train_PredictionValuesChange,act_data_pkt_fwd,fwd_non_empty_pkt_cnt,False,none,0.007232791178674318,0.00197315909600577,0.7800521339322926,30,19,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd Packet Length Max,bwd_pkt_len_max,False,none,0.007177387640624094,0.004376058096716304,0.7740768960171013,31,20,clean_44
+CatBoost,T12_train_PredictionValuesChange,Packet Length Std,pkt_len_std,True,off_by_one_pkt_len,0.007006419785292593,0.0031449982475843887,0.7556381167007034,32,12,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Total Backward Packets,bwd_pkt_cnt,False,none,0.006705597677080304,0.004224628577167599,0.7231946351113432,33,21,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd Packet Length Min,bwd_pkt_len_min,False,none,0.006684995803824217,0.00609607241781618,0.7209727355984973,34,22,clean_44
+CatBoost,T12_train_PredictionValuesChange,Total Fwd Packets,fwd_pkt_cnt,False,none,0.006038038456354778,0.002317778882156491,0.6511987787691214,35,23,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd Packet Length Min,fwd_pkt_len_min,False,none,0.005964283615432247,0.0029492308338962304,0.6432443639895146,36,24,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd IAT Std,fwd_iat_std,False,none,0.005898506602312317,0.0017286349955643126,0.6361503530910417,37,25,clean_44
+CatBoost,T12_train_PredictionValuesChange,Subflow Fwd Bytes,fwd_subflow_bytes_mean,True,subflow_equals_total,0.005404592905533416,0.002279288594119107,0.5828820609983913,38,13,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Subflow Fwd Packets,fwd_subflow_pkt_mean,True,subflow_equals_total,0.004953490931452289,0.00268158336844839,0.5342309871860338,39,14,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Bwd IAT Total,bwd_iat_tot,False,none,0.004695248761866116,0.0014685067407416202,0.5063797261056715,40,26,clean_44
+CatBoost,T12_train_PredictionValuesChange,Min Packet Length,pkt_len_min,False,none,0.004547042678976818,0.003062074195399258,0.49039579011697443,41,27,clean_44
+CatBoost,T12_train_PredictionValuesChange,Down/Up Ratio,down_up_ratio,True,truncation_bug,0.0038251706633823193,0.002545707096840178,0.41254233184891714,42,15,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Subflow Bwd Bytes,bwd_subflow_bytes_mean,True,subflow_equals_total,0.0036496723917076425,0.0018479430729534257,0.3936149498826162,43,16,buggy_20
+CatBoost,T12_train_PredictionValuesChange,ACK Flag Count,flag_ack,False,none,0.0031543140037030375,0.0007673590586244121,0.3401908487190768,44,28,clean_44
+CatBoost,T12_train_PredictionValuesChange,Active Min,active_min,False,none,0.0027039670535303753,0.0005513245790955773,0.29162120377649,45,29,clean_44
+CatBoost,T12_train_PredictionValuesChange,FIN Flag Count,flag_fin,False,none,0.002533506922647052,0.00029027675630372604,0.2732371822333317,46,30,clean_44
+CatBoost,T12_train_PredictionValuesChange,Packet Length Variance,pkt_len_var,True,off_by_one_pkt_len,0.0024761713499839005,0.0012483319271042153,0.26705357555905207,47,17,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Idle Max,idle_max,False,none,0.002449140903577244,0.0009293434854464057,0.2641383583379571,48,31,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd IAT Max,fwd_iat_max,False,none,0.0023038714591714048,0.0014547758207277088,0.2484711370253818,49,32,clean_44
+CatBoost,T12_train_PredictionValuesChange,Subflow Bwd Packets,bwd_subflow_pkt_mean,True,subflow_equals_total,0.002281874098200913,0.0020227346893006023,0.246098735010444,50,18,buggy_20
+CatBoost,T12_train_PredictionValuesChange,Idle Mean,idle_mean,False,none,0.002062396830077326,0.0011614557404274863,0.22242824499903274,51,33,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd IAT Mean,bwd_iat_mean,False,none,0.0019316335761061288,0.0010028454474777838,0.20832550751078432,52,34,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd IAT Std,bwd_iat_std,False,none,0.0016413533467613223,0.0008657991609324861,0.17701896115197266,53,35,clean_44
+CatBoost,T12_train_PredictionValuesChange,Fwd PSH Flags,fwd_flag_psh,False,none,0.0012009140692738657,0.0010068482253409458,0.12951785268852342,54,36,clean_44
+CatBoost,T12_train_PredictionValuesChange,Bwd IAT Max,bwd_iat_max,False,none,0.0008879927157388011,0.0007291535794029511,0.09576947484267662,55,37,clean_44
+CatBoost,T12_train_PredictionValuesChange,Idle Std,idle_std,False,none,0.0003790307439364885,0.00010648707185118582,0.0408782354321743,56,38,clean_44
+CatBoost,T12_train_PredictionValuesChange,Active Mean,active_mean,False,none,0.00028977870483504154,0.0002713018185277133,0.031252457245162846,57,39,clean_44
+CatBoost,T12_train_PredictionValuesChange,Active Max,active_max,False,none,0.0002726319970136374,9.911594870612329e-05,0.029403195225067947,58,40,clean_44
+CatBoost,T12_train_PredictionValuesChange,Active Std,active_std,False,none,2.3532481520277266e-05,1.9460949049990817e-05,0.0025379638334835837,59,41,clean_44
+CatBoost,T12_train_PredictionValuesChange,Protocol,ip_prot,False,none,4.627835980489736e-06,2.4651456519551593e-06,0.0004991092985946433,60,42,clean_44
+CatBoost,T12_train_PredictionValuesChange,CWE Flag Count,flag_cwr,True,flag_misassignment,0.0,0.0,0.0,61,19,buggy_20
+CatBoost,T12_train_PredictionValuesChange,ECE Flag Count,flag_ece,False,none,0.0,0.0,0.0,62,43,clean_44
+CatBoost,T12_train_PredictionValuesChange,RST Flag Count,flag_rst,False,none,0.0,0.0,0.0,63,44,clean_44
+CatBoost,T12_train_PredictionValuesChange,SYN Flag Count,flag_SYN,True,flag_misassignment,0.0,0.0,0.0,64,20,buggy_20

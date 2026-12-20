@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-12-20T14:14:42+07:00",
+  "ticket": "SHOR-21/T20",
+  "seed": [
+    42,
+    43,
+    44
+  ],
+  "git_commit": "f54ea94",
+  "git_branch": "shor-21-ablation-topk",
+  "python_version": "3.12.8",
+  "python_executable": ".venv/Scripts/python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "feature_space": "64_mapped_1to1_common_features_T07",
+    "ranking_source": {
+      "data_split": "TRAIN_ONLY (ZERO test-set SHAP or test-set data used)",
+      "XGBoost": "T10 CIC-IDS2017 trained models (.ubj, seeds 42..46) importance_type='total_gain' (duplicate-summed)",
+      "LightGBM": "T11 CIC-IDS2017 trained models (.txt, seeds 42..46) importance_type='gain' (duplicate-summed)",
+      "CatBoost": "T12 CIC-IDS2017 trained models (.cbm, seeds 42..46) type='PredictionValuesChange' (duplicate-summed)"
+    },
+    "t07_buggy_label_source": "results/T07/mapping.csv (original T07 labels untouched; 20 mapped buggy + 44 mapped clean)",
+    "variants": [
+      "buggy_top_k",
+      "control_important",
+      "control_random"
+    ],
+    "k_values": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "k0_baseline_source": "reused directly from T16 (data/processed/t16_aux/t16_test_ypred.npz)",
+    "random_draw_seeds_k10": [
+      42,
+      43,
+      44
+    ],
+    "seeds_per_model": {
+      "XGBoost": [
+        42
+      ],
+      "LightGBM": [
+        42,
+        43,
+        44
+      ],
+      "CatBoost": [
+        42,
+        43,
+        44
+      ]
+    },
+    "reduction_applied": "Steps (1)+(2)+(3) applied per Rule B.6 & user DECISION: (1) LGB & CB 5->3 seeds (42..44), XGB 1 seed (42, GPU det.); (2) skip k=1 on LGB seeds 43-44 (k=1 kept on LGB seed 42); (3) LGB control-random 3->1 draw (draw=42) across 3 seeds due to CPU thermal throttling (~870s/pair vs 211s benchmark). XGB (22) & CB (66) retain all k=1,3,5,10 and 3 random draws; total 134 new models.",
+    "benchmark_sec_per_pair": {
+      "XGBoost": {
+        "cic": 36.42,
+        "lycos": 23.04,
+        "pair": 59.46
+      },
+      "LightGBM": {
+        "cic": 136.15,
+        "lycos": 74.91,
+        "pair": 211.06
+      },
+      "CatBoost": {
+        "cic": 23.12,
+        "lycos": 16.14,
+        "pair": 39.26
+      }
+    },
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "plot_dpi": 300,
+    "models_saved_to_disk": false
+  },
+  "extra": {
+    "dur_sec": 13959.78,
+    "peak_ram_mb": 3050.27,
+    "disk_info": {
+      "raw_gb": 3.422,
+      "processed_gb": 3.034,
+      "total_data_gb": 6.456,
+      "max_total_data_gb": 10.0,
+      "free_disk_d_gb": 22.682,
+      "min_free_disk_gb": 20.0,
+      "min_free_disk_stop_gb": 20.5
+    },
+    "ypred_npz_path": "data/processed/t20_aux/t20_test_ypred.npz",
+    "ypred_npz_sha256": "a1dd4e4fa58db9cd23b76dee67be0bfb96a84c67792de8741179a01a363ebaec",
+    "ypred_npz_size_bytes": 1000964,
+    "stability_audit_summary": {
+      "n_models_trained": 134,
+      "total_nan_inf": 0,
+      "all_completed_rounds": true,
+      "max_consistency_diff": 3.3306690738754696e-16
+    },
+    "n_plots": 4,
+    "plots": [
+      {
+        "path": "results/T20/plots/ablation_indomain_curves_f1_mcc.png",
+        "sha256": "aee78de4f00906b489378878f67fd549aa5db6279cc479dbc7064f491ef59c41",
+        "size_bytes": 949560,
+        "dpi": 300,
+        "plot_type": "ablation_indomain_f1_mcc"
+      },
+      {
+        "path": "results/T20/plots/ablation_indomain_curves_5cls_fnr_fpr.png",
+        "sha256": "5157e36d176c55aa8c24193db6b80cd446b05b44984d6e38eace47e5fe72be3b",
+        "size_bytes": 1195471,
+        "dpi": 300,
+        "plot_type": "ablation_indomain_5cls_fnr_fpr"
+      },
+      {
+        "path": "results/T20/plots/ablation_cross_cic_to_lycos_curves.png",
+        "sha256": "b2c64494dddffe9849f68a1fee885b595b6ee5241fba3d70b7e46df51f0a519c",
+        "size_bytes": 1322724,
+        "dpi": 300,
+        "plot_type": "ablation_cross_cic_to_lycos"
+      },
+      {
+        "path": "results/T20/plots/ablation_diff_a_minus_b_summary.png",
+        "sha256": "bf4f06ebe328eb77e2f2fc58a8ddd6aa5c7d4fe0d998baf4bed0028a28cd5e2d",
+        "size_bytes": 304125,
+        "dpi": 300,
+        "plot_type": "ablation_diff_a_minus_b"
+      }
+    ],
+    "artifact_sha256": {
+      "results/T20/t20_train_rankings.csv": "2e0b7af5c32fafe43246058a676c7fef22cb67ff5032f18ed34ad36bd78bfc18",
+      "results/T20/t20_dropped_feature_sets.json": "f1ce44168ba709368e755efe29d2b2d5316b3b974285f30fbd104c44cfd35834",
+      "results/T20/t20_ablation_per_seed.csv": "24f494eaf11d2e1eae1eb6e91a817b3f64a6aaf50b4435efe4bf0b2c6e861b44",
+      "results/T20/t20_ablation_summary.csv": "c16b401f8dd08018ab0712bf8b1734f74cba242f9bde5f1170c3a5953e85ee0b",
+      "results/T20/t20_ablation_diff_a_vs_b.csv": "7537feeb7963198a50d53a171e392a705496db4cd7682627e56f615fa6e7260c",
+      "results/T20/t20_per_class_recall.csv": "52233c47dc66359316e177efab1f6b6cc0b9ad6b56ef1e401b22eb350b3fe498",
+      "results/T20/t20_stability_audit.json": "516eb5e901348cf39e5e6ab97c1f45714c0e068d181d5778148fc03f9d9b865e",
+      "results/T20/t20_report.md": "41f0c0c02a97449633dca007b00c57cc925c8cb3e454f488f47c73f139bf11d4",
+      "results/T20/jira_checkpoint_comment.md": "90dae17be357bcb4def044ef36953d88635b1d47d33cd00918f72244ce7e0661"
+    }
+  }
+}
