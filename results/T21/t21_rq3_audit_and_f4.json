@@ -1,0 +1,168 @@
+{
+  "timestamp": "2026-12-24T22:38:51+07:00",
+  "ticket": "SHOR-22/T21",
+  "consistency_checks": {
+    "max_abs_diff_vs_t18_csv": 2.220446049250313e-16,
+    "all_single_ranking_jaccard_top10_valid": true,
+    "all_bootstrap_jaccard_top10_valid": true,
+    "total_bootstrap_jaccard_checks": 6000,
+    "top10_boundary_ties_detected": 0
+  },
+  "zero_shap_tie_counts_5seed_mean": {
+    "CIC-IDS2017": {
+      "XGBoost": 8,
+      "LightGBM": 9,
+      "CatBoost": 5
+    },
+    "LYCOS-IDS2017": {
+      "XGBoost": 4,
+      "LightGBM": 3,
+      "CatBoost": 3
+    }
+  },
+  "f4_mathematical_proof": {
+    "valid_values_k_over_20_minus_k": {
+      "0": {
+        "ratio": "0/20",
+        "decimal": 0.0
+      },
+      "1": {
+        "ratio": "1/19",
+        "decimal": 0.05263157894736842
+      },
+      "2": {
+        "ratio": "2/18",
+        "decimal": 0.1111111111111111
+      },
+      "3": {
+        "ratio": "3/17",
+        "decimal": 0.17647058823529413
+      },
+      "4": {
+        "ratio": "4/16",
+        "decimal": 0.25
+      },
+      "5": {
+        "ratio": "5/15",
+        "decimal": 0.3333333333333333
+      },
+      "6": {
+        "ratio": "6/14",
+        "decimal": 0.42857142857142855
+      },
+      "7": {
+        "ratio": "7/13",
+        "decimal": 0.5384615384615384
+      },
+      "8": {
+        "ratio": "8/12",
+        "decimal": 0.6666666666666666
+      },
+      "9": {
+        "ratio": "9/11",
+        "decimal": 0.8181818181818182
+      },
+      "10": {
+        "ratio": "10/10",
+        "decimal": 1.0
+      }
+    },
+    "report_dagger_values_check": {
+      "0.50": {
+        "is_valid_top10_jaccard": false,
+        "implied_k_in_k_over_20_minus_k": 6.666666666666667,
+        "nearest_valid_values": [
+          {
+            "k": 6,
+            "ratio": "6/14",
+            "value": 0.42857142857142855
+          },
+          {
+            "k": 7,
+            "ratio": "7/13",
+            "value": 0.5384615384615384
+          }
+        ]
+      },
+      "0.75": {
+        "is_valid_top10_jaccard": false,
+        "implied_k_in_k_over_20_minus_k": 8.571428571428571,
+        "nearest_valid_values": [
+          {
+            "k": 8,
+            "ratio": "8/12",
+            "value": 0.6666666666666666
+          },
+          {
+            "k": 9,
+            "ratio": "9/11",
+            "value": 0.8181818181818182
+          }
+        ]
+      },
+      "0.85": {
+        "is_valid_top10_jaccard": false,
+        "implied_k_in_k_over_20_minus_k": 9.18918918918919,
+        "nearest_valid_values": [
+          {
+            "k": 9,
+            "ratio": "9/11",
+            "value": 0.8181818181818182
+          },
+          {
+            "k": 10,
+            "ratio": "10/10",
+            "value": 1.0
+          }
+        ]
+      }
+    },
+    "f4_status": "CLOSED_CONFIRMED_INVALID"
+  },
+  "discrepancies": [
+    {
+      "id": "DISCREPANCY-T21-F4-INVALID-JACCARD",
+      "item_ref": "F4",
+      "reported": "Bảng RQ3 báo cáo gốc dùng các giá trị † Jaccard@Top-10 = 0.50, 0.75, 0.85",
+      "measured": {
+        "CIC-IDS2017": {
+          "XGB vs LGB": "0.6667 (8/12)",
+          "XGB vs CB": "0.4286 (6/14)",
+          "LGB vs CB": "0.4286 (6/14)"
+        },
+        "LYCOS-IDS2017": {
+          "XGB vs LGB": "0.6667 (8/12)",
+          "XGB vs CB": "0.2500 (4/16)",
+          "LGB vs CB": "0.3333 (5/15)"
+        }
+      },
+      "status": "CONFIRMED_INVALID_REPLACED_DEFERRED_TO_SHOR-23",
+      "hypothesis": "Các số 0.50, 0.75, 0.85 là ước lượng minh họa / điền tay không thỏa tập giá trị hữu tỷ hợp lệ {k/(20-k): k=0..10} của hai tập Top-10."
+    },
+    {
+      "id": "DISCREPANCY-T21-RQ3-DIRECTION-AND-MAGNITUDE",
+      "item_ref": "RQ3",
+      "reported": "Giả thuyết RQ3 báo cáo gốc kỳ vọng LYCOS-IDS2017 có độ đồng thuận giải thích (Spearman & Jaccard@Top-10) cao hơn rõ rệt so với CIC-IDS2017",
+      "measured": {
+        "mean_spearman_cic": 0.8576512855493156,
+        "mean_spearman_lycos": 0.7198623617459607,
+        "delta_mean_spearman_lycos_minus_cic": -0.13778892380335483,
+        "delta_mean_spearman_boot_ci": [
+          -0.13963419258481316,
+          -0.13518382989583327
+        ],
+        "mean_jaccard_cic": 0.5079365079365079,
+        "mean_jaccard_lycos": 0.4166666666666667,
+        "delta_mean_jaccard_lycos_minus_cic": -0.09126984126984122,
+        "delta_mean_jaccard_boot_ci": [
+          -0.09126984126984122,
+          -0.09126984126984122
+        ],
+        "pairs_where_lycos_higher_spearman": [],
+        "pairs_where_lycos_higher_jaccard": []
+      },
+      "status": "RECORDED_OBJECTIVELY_DEFERRED_TO_SHOR-23",
+      "hypothesis": "Kết quả thực đo phản ánh đồng thời ảnh hưởng của cơ chế chia tách cây khác nhau (depth-wise XGB, leaf-wise LGB, oblivious symmetric trees CatBoost) và độ dư thừa đặc trưng tương quan cao trên cả hai bộ dữ liệu."
+    }
+  ]
+}

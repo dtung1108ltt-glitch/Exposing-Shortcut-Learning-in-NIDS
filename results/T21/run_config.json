@@ -1,0 +1,117 @@
+{
+  "timestamp": "2026-12-24T22:38:51+07:00",
+  "ticket": "SHOR-22/T21",
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "git_commit": "7b4bb32",
+  "git_branch": "shor-22-rq3-stability",
+  "python_version": "3.12.8",
+  "python_executable": ".venv/Scripts/python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "source_t17_sample_n": 20000,
+    "primary_feature_space": "t18_signed_duplicate_merged (CIC 67, LYCOS 73)",
+    "sensitivity_feature_spaces": [
+      "sensitivity_matched_64 (64 vs 64)",
+      "sensitivity_raw_unmerged (CIC 70, LYCOS 73)"
+    ],
+    "spearman_method": "scipy.stats.spearmanr (exact average midranks for ties)",
+    "jaccard_top_k_primary": 10,
+    "jaccard_top_k_sensitivity": [
+      5,
+      10,
+      15
+    ],
+    "valid_jaccard_top10_formula": "k / (20 - k), k in {0..10}",
+    "bootstrap_n": 1000,
+    "bootstrap_seed_cic": 42,
+    "bootstrap_seed_lycos": 43,
+    "bootstrap_unit": "paired_sample_rows_N20000 (primary) + feature_resample_spearman (sensitivity)",
+    "intra_model_reference": "all C(5,2)=10 seed pairs in {42..46}; XGBoost flagged GPU-deterministic",
+    "plot_dpi": 300
+  },
+  "extra": {
+    "dur_sec": 20.48,
+    "peak_ram_mb": 1064.81,
+    "disk_info": {
+      "raw_gb": 3.422,
+      "processed_gb": 3.034,
+      "total_data_gb": 6.456,
+      "max_total_data_gb": 10.0,
+      "free_disk_d_gb": 22.515,
+      "min_free_disk_gb": 20.0
+    },
+    "consistency_checks": {
+      "max_abs_diff_vs_t18_csv": 2.220446049250313e-16,
+      "all_single_ranking_jaccard_top10_valid": true,
+      "all_bootstrap_jaccard_top10_valid": true,
+      "total_bootstrap_jaccard_checks": 6000,
+      "top10_boundary_ties_detected": 0
+    },
+    "n_plots": 4,
+    "plots": [
+      {
+        "path": "results/T21/plots/rq3_stability_comparison_cic_vs_lycos.png",
+        "sha256": "37f9f927236653fe160ca3a8d4235e79d8b606fb0a557b2a177d0119126d3619",
+        "size_bytes": 382117,
+        "dpi": 300,
+        "plot_type": "rq3_stability_comparison_cic_vs_lycos"
+      },
+      {
+        "path": "results/T21/plots/rq3_inter_vs_intra_stability_matrix.png",
+        "sha256": "3a777584c81fd5793254d89d33b1cd77c1fb0bc56f7c4d95e55a51019ec2b883",
+        "size_bytes": 437094,
+        "dpi": 300,
+        "plot_type": "rq3_inter_vs_intra_stability_matrix"
+      },
+      {
+        "path": "results/T21/plots/rq3_top10_overlap_and_rank_scatter.png",
+        "sha256": "7ceb0ef03a167587111641acfc92debd25a7cc386da554b82c82d10e99be0066",
+        "size_bytes": 957853,
+        "dpi": 300,
+        "plot_type": "rq3_top10_overlap_and_rank_scatter"
+      },
+      {
+        "path": "results/T21/plots/rq3_bootstrap_distributions_and_sensitivity.png",
+        "sha256": "78b04ff4762352d2e23ee2155dda4d73e84be1a1839df53a556c300f2ef990d3",
+        "size_bytes": 450896,
+        "dpi": 300,
+        "plot_type": "rq3_bootstrap_distributions_and_sensitivity"
+      }
+    ],
+    "artifact_sha256": {
+      "results/T21/t21_rq3_pairwise_summary.csv": "fd2fa22bf76a04c16f666a080bb346cfb1020ac31fd082d5fa751866ec3c54f2",
+      "results/T21/t21_rq3_pairwise_per_seed.csv": "b9139ad0dce95d717682df9e0fa996c2d81e02c8cc8183a9b25022d8077ba881",
+      "results/T21/t21_rq3_intra_model_seeds.csv": "96b1711e2e9a8adfd4094bda9614f6e02f3af8585f9edbdad4a71b5861ff5a6f",
+      "results/T21/t21_rq3_intra_model_summary.csv": "995db2c5298d5e3ecb3212d857e0995447bf88c7417b21ea245cd1990b6c384a",
+      "results/T21/t21_rq3_sensitivity.csv": "f48eba19b32d688982ae819210e9618d1b55d4000106296fadd0f19675e9ae9f",
+      "results/T21/t21_rq3_per_class.csv": "246bf0d4fcd76d6f880432215441478b38fd4d9c4436093fc707e8c1187ba944",
+      "results/T21/t21_rq3_audit_and_f4.json": "6f0068ee2def34c084d62e6fe623235b5457358b8ca18bc32cc97f88ba6296c9",
+      "results/T21/t21_report.md": "f91496d095f6501c948cc5e3b21cc0e104b8c753d4675ff97aa6f01273d6bf94",
+      "results/T21/jira_done_comment.md": "15b71cc247ae46c31849327d0fb95fa73c1d1d61e0f1fdf88556f877ad0f9aa1"
+    }
+  }
+}
