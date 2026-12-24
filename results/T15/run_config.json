@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-17T00:41:20+07:00",
+  "ticket": "SHOR-16/T15",
+  "seed": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "git_commit": "6e60ef8",
+  "git_branch": "shor-16-ablation-appendices",
+  "python_version": "3.12.8",
+  "python_executable": ".venv/Scripts/python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cores": 20,
+    "ram_gb": 15.78,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB"
+  },
+  "libraries": {
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "params": {
+    "primary_filter": "H1_primary_csv_tcp_teardown_v1 (drop is_appendix==True, keep unknown)",
+    "sensitivity_filters": [
+      "H1_zero_data",
+      "drop_appendix_and_unknown",
+      "boundary_tie_test_excluded"
+    ],
+    "models": [
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "MLP",
+      "LDA",
+      "QDA",
+      "SVM tuyến tính (SGD, hinge)"
+    ],
+    "n_primary_runs": 35,
+    "n_sensitivity_runs": 14,
+    "bootstrap_n": 1000,
+    "bootstrap_seed": 42,
+    "hyperparams_source": "Exact fixed hyperparameters from T10 (XGB), T11 (LGB stabilized), T12 (CB lr=0.1), T13 (MLP, LDA, QDA reg_param=0.01, SVM SGD hinge)",
+    "scaler_leakage_guard": "StandardScaler fit strictly on X_train_clean only"
+  },
+  "extra": {
+    "n_train_orig": 2015950,
+    "n_test_orig": 503991,
+    "n_train_h1_no_app": 1514800,
+    "n_test_h1_no_app": 403167,
+    "n_dropped_h1_primary": 601974,
+    "n_dropped_h1_zero_data": 416828,
+    "n_dropped_appendix_and_unknown": 629668,
+    "hypothesis_verdict": "ỦNG HỘ MỘT PHẦN / CHƯA PHỤC HỒI HOÀN TOÀN (loại appendices giúp cải thiện một phần nhưng KHÔNG đủ để đưa các mô hình tuyến tính/bậc hai ngang bằng LYCOS)",
+    "ypred_npz_path": "data/processed/t15_aux/t15_test_ypred.npz",
+    "ypred_npz_sha256": "c3d249daf18b14532e12f050e187f7f9bcaa0f1ba7ca8237b5533f3422ebef25",
+    "ypred_npz_mib": 1.47,
+    "duration_sec": 3171.72,
+    "peak_ram_mb": 5247.66,
+    "total_data_gb": 5.484,
+    "disk_free_d_gb": 24.535,
+    "artifact_hashes": {
+      "t15_comparison_3way.csv": "56350a1e1698dcaeaffa917937180a7ad5f3b8ded2dec89d649a833199837621",
+      "t15_per_class_comparison.csv": "c6b721fd8316771a5963a09078f0acf27a228448a0f47124de480b576dad5e03",
+      "t15_2x2_decomposition.csv": "70073988937e57917e3d7d54de695d5094992300545a04f6cc151e966f45a3f6",
+      "t15_metrics_per_seed.csv": "7c7f122150958a2060ef74f50deaa015fa85d00102976bb58c9f88889894714e",
+      "t15_sensitivity_variants.csv": "6ee013c6d6650f7224cd0f1f529cd1476bd52d6157a1b1eac69dcfcf9762c205",
+      "t15_false_alarms_10m.csv": "bbd46c8d28c92883863f24221aeac7ffd48f6cca3c57f31e0eab915165ecae9d",
+      "t15_confusion_matrices.json": "6c96601c4ea78e85bab508b4aca2f2a215459b1ab2bb1cddaf9cdb8ec78d1efc",
+      "t15_numerical_stability_audit.json": "d64013bcf4c7b214e732d1250988f4ee3e83ff75264ba6f8fa38a57a61498d0a",
+      "t15_residual_bug_diagnostics.json": "27f1ca12bf10b4d055a1a63182d2454696a42d7c7f7c6c3bde920077657a3503",
+      "t15_report.md": "1e11b21ec5cd0ec3fba276b33fbb8bd45b2d717c683de0e561e4067197682280"
+    }
+  }
+}
